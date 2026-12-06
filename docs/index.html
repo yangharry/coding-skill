@@ -70,12 +70,12 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .lead{position:relative;align-self:end;height:3px;margin-bottom:.55em;background:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px) 0 50%/6px 3px repeat-x}
 .lead::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--mustard);transform-origin:left;scale:0 1;transition:scale .55s cubic-bezier(.16,1,.3,1)}
 .item:hover .lead::after,.item.on .lead::after{scale:1 1}
-.desc{grid-column:2/-1;margin-top:4px;color:var(--ink-2);font-size:15px;line-height:1.5;text-wrap:pretty}
+.desc{grid-column:2/-1;margin-top:9px;color:var(--ink-2);font-size:15px;line-height:1.5;text-wrap:pretty}
 .item.on .pick{background:var(--picked)}
 .item.on .mark{background:var(--mustard);border-color:var(--mustard-ink)}
 .item.on .mark svg{opacity:1;scale:1}
-.tag{position:absolute;top:12px;right:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:86px;min-height:34px;padding:0 10px;border-radius:999px;background:var(--mustard);color:var(--mustard-ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .2s}
-.tag::before{content:"";position:absolute;inset:-6px -4px}
+.tag{position:absolute;top:9px;right:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:86px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--mustard);color:var(--mustard-ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.tag::before{content:"";position:absolute;inset:-7px -4px}
 .tag svg{width:14px;height:14px}
 .tag:hover{background:#FFC414}
 .tag:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
