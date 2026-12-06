@@ -4,3 +4,4 @@
 .impeccable/build/
 .impeccable/config.local.json
 .gstack/
+*-test-outcome-*.md
