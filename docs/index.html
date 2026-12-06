@@ -14,13 +14,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light dark;--wall:light-dark(#C8321A,#1A0C08);--sign:light-dark(#A92812,#C8321A);--plate:light-dark(#FFFFFF,#261A16);--plate-2:light-dark(#FBF3EE,#33251F);--ink:light-dark(#1A1410,#F7EEE8);--ink-2:light-dark(#5C4B43,#CDBBB2);--dot:light-dark(#BFAEA5,#6E5A53);--on-wall:#FFF7F2;--on-wall-2:#FFEFE8;--mustard:#FFD23F;--mustard-ink:#1A1410;--picked:light-dark(#FFF4CC,#3B3014);--stamp:light-dark(#C8321A,#FF8E73);--shadow:light-dark(rgba(80,14,0,.3),rgba(0,0,0,.55))}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--wall:#C8321A;--sign:#A92812;--plate:#FFFFFF;--plate-2:#FBF3EE;--paper:#FFF8E6;--ink:#1A1410;--ink-2:#5C4B43;--dot:#BFAEA5;--on-wall:#FFF7F2;--on-wall-2:#FFEFE8;--mustard:#FFD23F;--mustard-ink:#1A1410;--stamp:#C8321A;--shadow:rgba(80,14,0,.3)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wall);color:var(--on-wall);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;padding-bottom:150px;scrollbar-color:var(--mustard) var(--wall)}
+body{margin:0;background:var(--wall);color:var(--on-wall);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;padding-bottom:150px;scrollbar-color:var(--mustard) var(--wall)}
 ::selection{background:var(--mustard);color:var(--mustard-ink)}
 a{color:inherit;text-underline-offset:3px}
 code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -35,7 +33,7 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
 .search{position:relative;flex:1 1 300px;max-width:520px}
 .search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;color:#7A655C;pointer-events:none}
-.search input{width:100%;height:50px;border:0;border-radius:12px;padding:0 52px 0 44px;font:inherit;font-size:16px;background:#FFFFFF;color:#1A1410;caret-color:#C8321A;box-shadow:0 8px 18px -6px rgba(50,6,0,.45);-webkit-appearance:none;appearance:none}
+.search input{width:100%;height:50px;border:0;border-radius:12px;padding:0 52px 0 44px;font:inherit;font-size:16px;background:#FFFFFF;color:#1A1410;caret-color:#C8321A;box-shadow:0 8px 18px -6px rgba(0,0,0,.3);-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:#7A655C}
 .search input:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
 .search kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #D8C9C1;border-radius:6px;padding:5px 8px;color:#5C4B43;background:#FBF3EE}
@@ -67,11 +65,11 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .name{font-weight:800;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
 .cmd{display:inline-block;margin-left:6px;padding:4px 6px;border:1px solid var(--dot);border-radius:5px;background:var(--plate-2);vertical-align:2px;white-space:nowrap}
 .opt{margin-left:6px;font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.lead{position:relative;align-self:end;height:3px;margin-bottom:.55em;background:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px) 0 50%/6px 3px repeat-x}
+.lead{position:relative;align-self:end;height:3px;margin-bottom:.55em;background:radial-gradient(circle,var(--ink-2) 1.4px,transparent 1.9px) 0 50%/7px 3px repeat-x}
 .lead::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--mustard);transform-origin:left;scale:0 1;transition:scale .55s cubic-bezier(.16,1,.3,1)}
-.item:hover .lead::after,.item.on .lead::after{scale:1 1}
+.item.on .lead::after{scale:1 1}
+@media (hover:hover){.item:hover .lead::after{scale:1 1}}
 .desc{grid-column:2/-1;margin-top:9px;color:var(--ink-2);font-size:15px;line-height:1.5;text-wrap:pretty}
-.item.on .pick{background:var(--picked)}
 .item.on .mark{background:var(--mustard);border-color:var(--mustard-ink)}
 .item.on .mark svg{opacity:1;scale:1}
 .tag{position:absolute;top:9px;right:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:86px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--mustard);color:var(--mustard-ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .2s}
@@ -79,7 +77,7 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .tag svg{width:14px;height:14px}
 .tag:hover{background:#FFC414}
 .tag:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@container (max-width:340px){.pick{grid-template-columns:22px minmax(0,1fr) 86px}.lead{display:none}}
+@container (max-width:240px){.pick{grid-template-columns:22px minmax(0,1fr) 86px}.lead{display:none}}
 .empty{padding-top:48px}
 .empty .display{margin:0;font-size:clamp(34px,5vw,48px)}
 .empty p{margin:10px 0 0;color:var(--on-wall-2)}
@@ -87,8 +85,8 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .foot{padding-top:24px;padding-bottom:24px;color:var(--on-wall-2);font-size:14px}
 .foot p{margin:4px 0}
 .foot code{background:rgba(0,0,0,.18);padding:3px 6px;border-radius:5px}
-.slip{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:10;width:min(760px,calc(100% - 24px));background:var(--plate);color:var(--ink);border-radius:0 0 14px 14px;box-shadow:0 22px 44px -12px rgba(0,0,0,.55)}
-.slip::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:linear-gradient(-45deg,var(--plate) 5px,transparent 0) 0 100%/10px 10px repeat-x,linear-gradient(45deg,var(--plate) 5px,transparent 0) 0 100%/10px 10px repeat-x}
+.slip{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:10;width:min(760px,calc(100% - 24px));background:var(--paper);color:var(--ink);border-radius:0 0 14px 14px;box-shadow:0 22px 44px -12px rgba(0,0,0,.55)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:linear-gradient(-45deg,var(--paper) 5px,transparent 0) 0 100%/10px 10px repeat-x,linear-gradient(45deg,var(--paper) 5px,transparent 0) 0 100%/10px 10px repeat-x}
 .slip-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 16px 14px}
 .slip-count{margin:0;font-weight:800}
 .slip-count b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;color:var(--stamp);font-variant-numeric:tabular-nums;margin-right:2px}
@@ -113,7 +111,7 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 <header class="sign">
   <div class="wrap">
     <h1 class="display">coding-skill</h1>
-    <p class="lede">자주 쓰는 스킬과 써볼 스킬 메뉴판. 항목을 눌러 고르면 아래 주문서에서 GitHub 주소를 한 번에 복사할 수 있어요.</p>
+    <p class="lede">자주 쓰는 스킬과 써볼 스킬 메뉴판.</p>
     <div class="tools">
       <div class="search" role="search">
         <label class="sr" for="q">스킬 찾기</label>
@@ -134,7 +132,7 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 
 <div class="empty wrap" id="empty" hidden>
   <p class="display">찾는 메뉴가 없어요</p>
-  <p>“<span id="emptyq"></span>”와 맞는 스킬이 없습니다. 다른 단어로 찾거나 <button class="linkbtn" id="clear" type="button">검색 지우기</button></p>
+  <p>“<span id="emptyq"></span>”에 맞는 스킬이 없어요. 다른 단어로 찾거나 <button class="linkbtn" id="clear" type="button">검색 지우기</button></p>
 </div>
 
 <footer class="foot wrap">
@@ -150,8 +148,8 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
     </div>
     <div class="slip-btns">
       <button class="btn primary" id="copyUrls" type="button" disabled>주소 복사</button>
-      <button class="btn" id="copyList" type="button" disabled>이름 포함</button>
-      <button class="btn ghost" id="pickAll" type="button">보이는 것 전부</button>
+      <button class="btn" id="copyList" type="button" disabled>이름까지 복사</button>
+      <button class="btn ghost" id="pickAll" type="button">보이는 것 전부 고르기</button>
       <button class="btn ghost" id="pickNone" type="button" hidden>비우기</button>
     </div>
     <textarea class="manual" id="manual" readonly hidden aria-label="복사할 내용"></textarea>
@@ -222,7 +220,7 @@ const itemHTML = (it, board) => {
   all.push({ ...it, key, board });
   const id = 'p' + all.length;
   return `<li class="item" data-key="${esc(key)}">
-    <label class="pick" for="${id}"><input type="checkbox" id="${id}" value="${esc(key)}"><span class="mark">${CHECK}</span><span class="name">${esc(it.name)}${it.cmd ? `<code class="cmd">${esc(it.cmd)}</code>` : ''}${it.opt ? '<span class="opt">선택</span>' : ''}</span><span class="lead" aria-hidden="true"></span><span class="desc">${esc(it.desc)}</span></label>
+    <label class="pick" for="${id}"><input type="checkbox" id="${id}" value="${esc(key)}"><span class="mark">${CHECK}</span><span class="name">${esc(it.name)}${it.cmd ? `<code class="cmd">${esc(it.cmd)}</code>` : ''}${it.opt ? '<span class="opt">필요할 때</span>' : ''}</span><span class="lead" aria-hidden="true"></span><span class="desc">${esc(it.desc)}</span></label>
     <a class="tag" href="${esc(it.url)}" target="_blank" rel="noopener" title="${esc(repo(it.url))}" aria-label="${esc(it.name)} 저장소 열기, ${esc(repo(it.url))}">GitHub${ARROW}</a>
   </li>`;
 };
