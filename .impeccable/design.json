@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T11:47:59Z",
+  "title": "Design System: coding-skill 메뉴판",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "primary",
+        "displayName": "Gochujang Wall",
+        "canonical": "#C8321A",
+        "oklch": "oklch(54.9% 0.190 31.8)",
+        "tonalRamp": [
+          "#1E0100",
+          "#490600",
+          "#7D1100",
+          "#B21C01",
+          "#DE4830",
+          "#FE745B",
+          "#FFB6A7",
+          "#FEE9E5"
+        ]
+      },
+      "sign": {
+        "role": "primary",
+        "displayName": "Signboard Brick",
+        "canonical": "#A92812",
+        "oklch": "oklch(48.4% 0.169 32.1)",
+        "tonalRamp": [
+          "#1E0100",
+          "#490600",
+          "#7D1201",
+          "#AB2A15",
+          "#D5533C",
+          "#FC765E",
+          "#FFB6A6",
+          "#FFE9E4"
+        ]
+      },
+      "mustard": {
+        "role": "secondary",
+        "displayName": "Danmuji Yellow",
+        "canonical": "#FFD23F",
+        "oklch": "oklch(87.9% 0.162 90.9)",
+        "tonalRamp": [
+          "#100A00",
+          "#2D2301",
+          "#524000",
+          "#765D01",
+          "#9F7F04",
+          "#C7A009",
+          "#F2C52C",
+          "#FFEEBD"
+        ]
+      },
+      "mustard-press": {
+        "role": "secondary",
+        "displayName": "Pressed Danmuji",
+        "canonical": "#FFC414",
+        "oklch": "oklch(85.0% 0.171 86.1)",
+        "tonalRamp": [
+          "#110A00",
+          "#2F2200",
+          "#543F01",
+          "#795B03",
+          "#A47D07",
+          "#CD9C01",
+          "#FCC106",
+          "#FEEDC7"
+        ]
+      },
+      "mustard-ink": {
+        "role": "secondary",
+        "displayName": "Danmuji Ink",
+        "canonical": "#1A1410",
+        "oklch": "oklch(19.7% 0.013 55.5)",
+        "tonalRamp": [
+          "#0F0A06",
+          "#29231E",
+          "#48413C",
+          "#665F5A",
+          "#89817C",
+          "#ABA39D",
+          "#D1C9C3",
+          "#F6ECE7"
+        ]
+      },
+      "stamp": {
+        "role": "tertiary",
+        "displayName": "Stamp Red",
+        "canonical": "#C8321A",
+        "oklch": "oklch(54.9% 0.190 31.8)",
+        "tonalRamp": [
+          "#1E0100",
+          "#490600",
+          "#7D1100",
+          "#B21C01",
+          "#DE4830",
+          "#FE745B",
+          "#FFB6A7",
+          "#FEE9E5"
+        ]
+      },
+      "bulb": {
+        "role": "tertiary",
+        "displayName": "Bulb Glow",
+        "canonical": "#FFE2B8",
+        "oklch": "oklch(92.6% 0.063 77.0)",
+        "tonalRamp": [
+          "#120900",
+          "#322001",
+          "#553E17",
+          "#755C36",
+          "#997F58",
+          "#BBA078",
+          "#E2C69D",
+          "#FFECD0"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Enamel White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#A4A4A4",
+          "#CACACA",
+          "#EEEEEE"
+        ]
+      },
+      "plate-2": {
+        "role": "neutral",
+        "displayName": "Warm Enamel",
+        "canonical": "#FBF3EE",
+        "oklch": "oklch(96.9% 0.011 54.5)",
+        "tonalRamp": [
+          "#0F0A07",
+          "#28231F",
+          "#47413D",
+          "#665F5B",
+          "#89827D",
+          "#AAA39E",
+          "#D0C9C4",
+          "#F5EDE8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Receipt Paper",
+        "canonical": "#FFF8E6",
+        "oklch": "oklch(98.0% 0.025 89.2)",
+        "tonalRamp": [
+          "#0F0B02",
+          "#292416",
+          "#484233",
+          "#666051",
+          "#898373",
+          "#ABA493",
+          "#D1CAB9",
+          "#F5EEDC"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Signpaint Black",
+        "canonical": "#1A1410",
+        "oklch": "oklch(19.7% 0.013 55.5)",
+        "tonalRamp": [
+          "#0F0A06",
+          "#29231E",
+          "#48413C",
+          "#665F5A",
+          "#89817C",
+          "#ABA39D",
+          "#D1C9C3",
+          "#F6ECE7"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soy Brown",
+        "canonical": "#5C4B43",
+        "oklch": "oklch(42.8% 0.027 46.6)",
+        "tonalRamp": [
+          "#140803",
+          "#2F2019",
+          "#4F3E36",
+          "#6E5C54",
+          "#917F76",
+          "#B3A097",
+          "#DAC6BC",
+          "#FFEAE0"
+        ]
+      },
+      "field-hint": {
+        "role": "neutral",
+        "displayName": "Hint Brown",
+        "canonical": "#7A655C",
+        "oklch": "oklch(52.5% 0.031 44.5)",
+        "tonalRamp": [
+          "#160703",
+          "#311F18",
+          "#513D35",
+          "#705B52",
+          "#947E74",
+          "#B69F95",
+          "#DDC5BB",
+          "#FFE9E0"
+        ]
+      },
+      "dot": {
+        "role": "neutral",
+        "displayName": "Leader Dust",
+        "canonical": "#BFAEA5",
+        "oklch": "oklch(76.3% 0.023 49.8)",
+        "tonalRamp": [
+          "#130804",
+          "#2E211A",
+          "#4D3F37",
+          "#6C5D55",
+          "#8F7F77",
+          "#B1A198",
+          "#D8C7BD",
+          "#FCEAE1"
+        ]
+      },
+      "on-wall": {
+        "role": "neutral",
+        "displayName": "Lamp White",
+        "canonical": "#FFF7F2",
+        "oklch": "oklch(98.1% 0.011 54.5)",
+        "tonalRamp": [
+          "#0F0A07",
+          "#28231F",
+          "#47413D",
+          "#665F5B",
+          "#89827D",
+          "#AAA39E",
+          "#D0C9C4",
+          "#F5EDE8"
+        ]
+      },
+      "on-wall-2": {
+        "role": "neutral",
+        "displayName": "Blush Lamp",
+        "canonical": "#FFEFE8",
+        "oklch": "oklch(96.3% 0.020 45.3)",
+        "tonalRamp": [
+          "#120905",
+          "#2C211C",
+          "#4C3F3A",
+          "#6B5D57",
+          "#8E807A",
+          "#B0A19B",
+          "#D6C7C0",
+          "#FBEBE4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The masthead word only; big enough to be the picture."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The two group boards and the empty-state line."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Plate (category) titles."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "The order slip's picked-count numeral, in stamp red, tabular."
+      },
+      "item-name": {
+        "displayName": "Item name",
+        "purpose": "Skill names on the menu plates."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one line under the masthead, max 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base size and the search input."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Item descriptions, in soy brown."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Footer and the slip's picked-names line."
+      },
+      "label-lg": {
+        "displayName": "Label large",
+        "purpose": "Group chips."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Order slip buttons."
+      },
+      "label-sm": {
+        "displayName": "Label small",
+        "purpose": "Price tags and chip count badges."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "The 신메뉴 stamp; the 필요할 때 note at weight 700."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Typed things only: commands, file names, the / key cap, the copy fallback box."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate-hang",
+        "value": "0 12px 26px -10px rgba(80,14,0,.3)",
+        "purpose": "Every menu plate; red-brown because it falls on red paint. Declared as --shadow."
+      },
+      {
+        "name": "field-lift",
+        "value": "0 8px 18px -6px rgba(0,0,0,.3)",
+        "purpose": "The search field on the signboard."
+      },
+      {
+        "name": "slip-float",
+        "value": "0 22px 44px -12px rgba(0,0,0,.55)",
+        "purpose": "The fixed order slip; the deepest shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-serve",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Exponential ease-out for the selection marks: leader fill and check pop."
+      },
+      {
+        "name": "duration-leader",
+        "value": "550ms",
+        "purpose": "Leader fills danmuji yellow from the left (scaleX 0 to 1) on selection, and as a hover preview on hover-capable pointers. The one authored moment."
+      },
+      {
+        "name": "duration-check",
+        "value": "350ms",
+        "purpose": "Check glyph scales 0.3 to 1 on ease-serve; its opacity fades in over 150ms."
+      },
+      {
+        "name": "duration-state",
+        "value": "200ms",
+        "purpose": "Default-ease colour transitions on chips, pick rows, tags and buttons."
+      },
+      {
+        "name": "feedback-hold",
+        "value": "1600ms",
+        "purpose": "How long a copy button reads 복사했어요 before restoring its label."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "Under prefers-reduced-motion: reduce every transition is removed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wrap-max",
+        "value": "1240px",
+        "purpose": "Content wrap maximum; gutter max(5vw, 16px) plus safe-area insets."
+      },
+      {
+        "name": "board-column",
+        "value": "320px",
+        "purpose": "Minimum column width for the boards (columns: 3 320px); three, two or one columns."
+      },
+      {
+        "name": "slip-stack",
+        "value": "600px",
+        "purpose": "At or below: slip goes one column, names line hides, primary button stretches, buttons pad 0 12px."
+      },
+      {
+        "name": "plate-narrow",
+        "value": "240px (container)",
+        "purpose": "Plate inline size at or below which the leader drops out."
+      },
+      {
+        "name": "hover-none",
+        "value": "(hover: none)",
+        "purpose": "Touch-only: the / key cap hides and the search input pads 16px on the right."
+      },
+      {
+        "name": "hover-hover",
+        "value": "(hover: hover)",
+        "purpose": "Hover-capable pointers get the leader-fill preview on item hover."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Signboard",
+      "kind": "custom",
+      "refersTo": "signboard",
+      "description": "Full-bleed masthead band: display word, lede, and the marquee bulb strip along its lower edge.",
+      "html": "<header class=\"ds-sign\"><div class=\"ds-sign-in\"><h1 class=\"ds-sign-title\">coding-skill</h1><p class=\"ds-sign-lede\">자주 쓰는 스킬과 써볼 스킬 메뉴판.</p></div><div class=\"ds-sign-bulbs\" aria-hidden=\"true\"></div></header>",
+      "css": ".ds-sign{background:var(--sign,#A92812);color:var(--on-wall,#FFF7F2);padding-top:clamp(28px,5vw,56px);font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;word-break:keep-all}.ds-sign-in{padding:0 max(5vw,16px)}.ds-sign-title{margin:0;font-family:\"Black Han Sans\",\"Pretendard Variable\",sans-serif;font-weight:400;font-size:clamp(52px,12vw,96px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}.ds-sign-lede{margin:12px 0 0;font-size:17px;line-height:1.55;color:var(--on-wall-2,#FFEFE8);max-width:46ch}.ds-sign-bulbs{height:24px;margin-top:32px;border-top:1px solid rgba(255,239,232,.3);background:radial-gradient(circle,#FFE2B8 0 3.5px,transparent 4.5px) 12px 50%/26px 24px repeat-x}"
+    },
+    {
+      "name": "Group Chips",
+      "kind": "nav",
+      "refersTo": "chip",
+      "description": "The only navigation: outlined pills on the red sign with live count badges; hover fills danmuji yellow.",
+      "html": "<div class=\"ds-chip-ground\"><nav class=\"ds-chips\" aria-label=\"대분류\"><a class=\"ds-chip\" href=\"#using\">사용하는 것 <b>9</b></a><a class=\"ds-chip\" href=\"#trying\">사용해볼 것 <b>10</b></a></nav></div>",
+      "css": ".ds-chip-ground{background:var(--sign,#A92812);padding:20px}.ds-chips{display:flex;gap:8px;flex-wrap:wrap}.ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--on-wall,#FFF7F2);border-radius:999px;color:var(--on-wall,#FFF7F2);text-decoration:none;font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-size:16px;font-weight:800;transition:background-color .2s,color .2s,border-color .2s}.ds-chip b{font-variant-numeric:tabular-nums;background:var(--on-wall,#FFF7F2);color:var(--sign,#A92812);border-radius:999px;padding:1px 9px;font-size:14px}.ds-chip:hover{background:var(--mustard,#FFD23F);border-color:var(--mustard,#FFD23F);color:var(--mustard-ink,#1A1410)}.ds-chip:hover b{background:var(--mustard-ink,#1A1410);color:var(--mustard,#FFD23F)}.ds-chip:focus-visible{outline:3px solid var(--mustard,#FFD23F);outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Borderless enamel field lifted off the sign; wall-red caret, danmuji focus ring, / key cap on pointer devices.",
+      "html": "<div class=\"ds-search-ground\"><div class=\"ds-search\" role=\"search\"><label class=\"ds-search-sr\" for=\"ds-q\">스킬 찾기</label><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M13 13l4.5 4.5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input id=\"ds-q\" type=\"search\" placeholder=\"이름, 명령어, 설명으로 찾기\" autocomplete=\"off\"><kbd aria-hidden=\"true\">/</kbd></div></div>",
+      "css": ".ds-search-ground{background:var(--sign,#A92812);padding:20px}.ds-search{position:relative;max-width:520px}.ds-search-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ds-search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;color:#7A655C;pointer-events:none}.ds-search input{width:100%;height:50px;border:0;border-radius:12px;padding:0 52px 0 44px;font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-size:16px;background:var(--plate,#FFFFFF);color:var(--ink,#1A1410);caret-color:var(--wall,#C8321A);box-shadow:0 8px 18px -6px rgba(0,0,0,.3);-webkit-appearance:none;appearance:none}.ds-search input::placeholder{color:#7A655C}.ds-search input:focus-visible{outline:3px solid var(--mustard,#FFD23F);outline-offset:3px}.ds-search kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #D8C9C1;border-radius:6px;padding:5px 8px;color:var(--ink-2,#5C4B43);background:var(--plate-2,#FBF3EE)}@media (hover:none){.ds-search kbd{display:none}.ds-search input{padding-right:16px}}"
+    },
+    {
+      "name": "Menu Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "White enamel plate on the red wall: lettered title over a 3px ink rule, 신메뉴 stamp, and menu items with dotted leaders and price-position tags. The second item shows the selected mark.",
+      "html": "<div class=\"ds-plate-wall\"><article class=\"ds-plate\"><div class=\"ds-plate-head\"><h3 class=\"ds-plate-title\">디자인</h3><span class=\"ds-plate-stamp\">신메뉴</span></div><ul class=\"ds-plate-items\"><li class=\"ds-plate-item\"><label class=\"ds-plate-pick\"><input type=\"checkbox\"><span class=\"ds-plate-mark\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5l3.2 3L13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-plate-name\">gstack<code class=\"ds-plate-cmd\">/qa</code></span><span class=\"ds-plate-lead\" aria-hidden=\"true\"></span><span class=\"ds-plate-desc\">실제 브라우저로 사이트를 열어 버그를 재현하고 고친 뒤 테스트까지 추가.</span></label><a class=\"ds-plate-tag\" href=\"https://github.com/garrytan/gstack\" aria-label=\"gstack 저장소 열기\">GitHub<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 11L11 5M6 5h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></li><li class=\"ds-plate-item is-on\"><label class=\"ds-plate-pick\"><input type=\"checkbox\" checked><span class=\"ds-plate-mark\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5l3.2 3L13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-plate-name\">impeccable</span><span class=\"ds-plate-lead\" aria-hidden=\"true\"></span><span class=\"ds-plate-desc\">에이전트에게 디자인 어휘를 주는 스킬. 다듬기, 비평, 점검.</span></label><a class=\"ds-plate-tag\" href=\"https://github.com/pbakaus/impeccable\" aria-label=\"impeccable 저장소 열기\">GitHub<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 11L11 5M6 5h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></li></ul></article></div>",
+      "css": ".ds-plate-wall{background:var(--wall,#C8321A);padding:24px}.ds-plate{max-width:360px;background:var(--plate,#FFFFFF);color:var(--ink,#1A1410);border-radius:8px;padding:18px 20px 12px;box-shadow:0 12px 26px -10px var(--shadow,rgba(80,14,0,.3));font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}.ds-plate-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-bottom:10px;border-bottom:3px solid var(--ink,#1A1410);margin-bottom:4px}.ds-plate-title{margin:0;font-family:\"Black Han Sans\",\"Pretendard Variable\",sans-serif;font-weight:400;font-size:24px;line-height:1.05;letter-spacing:-.01em}.ds-plate-stamp{flex:none;display:grid;place-items:center;width:54px;height:54px;margin:-6px -2px -6px 0;border-radius:50%;border:2px solid var(--stamp,#C8321A);outline:1px solid var(--stamp,#C8321A);outline-offset:2px;color:var(--stamp,#C8321A);font-weight:800;font-size:13px;rotate:-12deg}.ds-plate-items{list-style:none;margin:0;padding:0}.ds-plate-item{position:relative;padding:12px 0;border-top:1px dashed var(--dot,#BFAEA5)}.ds-plate-item:first-child{border-top:0}.ds-plate-pick{position:relative;display:grid;grid-template-columns:22px minmax(0,max-content) minmax(0,1fr) 86px;column-gap:10px;align-items:center;margin:-6px -8px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background-color .2s}.ds-plate-pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.ds-plate-pick:hover{background:var(--plate-2,#FBF3EE)}.ds-plate-pick:has(input:focus-visible){outline:3px solid var(--ink,#1A1410);outline-offset:1px}.ds-plate-mark{align-self:start;margin-top:1px;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink-2,#5C4B43);border-radius:6px;background:var(--plate,#FFFFFF);color:var(--mustard-ink,#1A1410)}.ds-plate-mark svg{width:14px;height:14px;opacity:0;scale:.3;transition:opacity .15s,scale .35s cubic-bezier(.16,1,.3,1)}.ds-plate-name{font-weight:800;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.ds-plate-cmd{display:inline-block;margin-left:6px;padding:4px 6px;border:1px solid var(--dot,#BFAEA5);border-radius:5px;background:var(--plate-2,#FBF3EE);font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:2px;white-space:nowrap}.ds-plate-lead{position:relative;align-self:start;height:3px;margin-top:16px;background:radial-gradient(circle,var(--ink-2,#5C4B43) 1.4px,transparent 1.9px) 0 50%/7px 3px repeat-x}.ds-plate-lead::after{content:\"\";position:absolute;inset:0;border-radius:2px;background:var(--mustard,#FFD23F);transform-origin:left;scale:0 1;transition:scale .55s cubic-bezier(.16,1,.3,1)}.ds-plate-item.is-on .ds-plate-lead::after{scale:1 1}@media (hover:hover){.ds-plate-item:hover .ds-plate-lead::after{scale:1 1}}.ds-plate-desc{grid-column:2/-1;margin-top:9px;color:var(--ink-2,#5C4B43);font-size:15px;line-height:1.5}.ds-plate-item.is-on .ds-plate-mark{background:var(--mustard,#FFD23F);border-color:var(--mustard-ink,#1A1410)}.ds-plate-item.is-on .ds-plate-mark svg{opacity:1;scale:1}.ds-plate-tag{position:absolute;top:9px;right:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:86px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--mustard,#FFD23F);color:var(--mustard-ink,#1A1410);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .2s}.ds-plate-tag::before{content:\"\";position:absolute;inset:-7px -4px}.ds-plate-tag svg{width:14px;height:14px}.ds-plate-tag:hover{background:var(--mustard-press,#FFC414)}.ds-plate-tag:focus-visible{outline:3px solid var(--ink,#1A1410);outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-plate *,.ds-plate *::before,.ds-plate *::after{transition:none!important}}"
+    },
+    {
+      "name": "Price Tag",
+      "kind": "custom",
+      "refersTo": "price-tag",
+      "description": "The link in the price position: an 86px danmuji pill reading GitHub with an arrow; 44px hit area via an invisible extension.",
+      "html": "<div class=\"ds-tag-ground\"><a class=\"ds-price-tag\" href=\"https://github.com/vercel-labs/agent-browser\" aria-label=\"agent-browser 저장소 열기, vercel-labs/agent-browser\">GitHub<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 11L11 5M6 5h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ".ds-tag-ground{background:var(--plate,#FFFFFF);padding:20px}.ds-price-tag{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:86px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--mustard,#FFD23F);color:var(--mustard-ink,#1A1410);font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .2s}.ds-price-tag::before{content:\"\";position:absolute;inset:-7px -4px}.ds-price-tag svg{width:14px;height:14px}.ds-price-tag:hover{background:var(--mustard-press,#FFC414)}.ds-price-tag:focus-visible{outline:3px solid var(--ink,#1A1410);outline-offset:2px}"
+    },
+    {
+      "name": "신메뉴 Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Board-level state mark: a 54px double-ringed stamp-red circle turned -12°, only on the 사용해볼 것 plates.",
+      "html": "<div class=\"ds-stamp-ground\"><span class=\"ds-stamp\">신메뉴</span></div>",
+      "css": ".ds-stamp-ground{background:var(--plate,#FFFFFF);padding:20px}.ds-stamp{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--stamp,#C8321A);outline:1px solid var(--stamp,#C8321A);outline-offset:2px;color:var(--stamp,#C8321A);font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-weight:800;font-size:13px;rotate:-12deg}"
+    },
+    {
+      "name": "Order Slip (주문서)",
+      "kind": "custom",
+      "refersTo": "order-slip",
+      "description": "Receipt-paper slip with a torn zigzag top edge, fixed at the bottom of the page; counts picked items and copies their GitHub URLs.",
+      "html": "<div class=\"ds-slip-ground\"><aside class=\"ds-slip\" aria-label=\"주문서\"><div class=\"ds-slip-in\"><div><p class=\"ds-slip-count\"><b>2</b>개 골랐어요</p><p class=\"ds-slip-names\">gstack /qa, impeccable</p></div><div class=\"ds-slip-btns\"><button class=\"ds-slip-btn ds-slip-primary\" type=\"button\">주소 복사</button><button class=\"ds-slip-btn\" type=\"button\">이름까지 복사</button><button class=\"ds-slip-btn ds-slip-ghost\" type=\"button\">비우기</button></div></div></aside></div>",
+      "css": ".ds-slip-ground{background:var(--wall,#C8321A);padding:28px 12px 16px}.ds-slip{position:relative;max-width:760px;margin:0 auto;background:var(--paper,#FFF8E6);color:var(--ink,#1A1410);border-radius:0 0 14px 14px;box-shadow:0 22px 44px -12px rgba(0,0,0,.55);font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}.ds-slip::before{content:\"\";position:absolute;left:0;right:0;top:-9px;height:10px;background:linear-gradient(-45deg,var(--paper,#FFF8E6) 5px,transparent 0) 0 100%/10px 10px repeat-x,linear-gradient(45deg,var(--paper,#FFF8E6) 5px,transparent 0) 0 100%/10px 10px repeat-x}.ds-slip-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 16px 14px}.ds-slip-count{margin:0;font-weight:800}.ds-slip-count b{font-family:\"Black Han Sans\",sans-serif;font-weight:400;font-size:24px;color:var(--stamp,#C8321A);font-variant-numeric:tabular-nums;margin-right:2px}.ds-slip-names{margin:0;font-size:14px;color:var(--ink-2,#5C4B43);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-slip-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.ds-slip-btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink,#1A1410);background:transparent;color:var(--ink,#1A1410);font:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background-color .2s,opacity .2s}.ds-slip-primary{background:var(--mustard,#FFD23F);border-color:var(--mustard,#FFD23F);color:var(--mustard-ink,#1A1410);min-width:7.5em}.ds-slip-primary:hover{background:var(--mustard-press,#FFC414);border-color:var(--mustard-press,#FFC414)}.ds-slip-ghost{border-color:transparent;text-decoration:underline;text-underline-offset:3px}.ds-slip-btn:focus-visible{outline:3px solid var(--ink,#1A1410);outline-offset:2px}@media (max-width:600px){.ds-slip-in{grid-template-columns:minmax(0,1fr)}.ds-slip-names{display:none}.ds-slip-btns{justify-content:flex-start}.ds-slip-primary{flex:1}.ds-slip-btn{padding:0 12px}}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Danmuji pill for the slip's main action (주소 복사); pressed danmuji on hover, ink focus ring, 40% when disabled.",
+      "html": "<div class=\"ds-btn-ground\"><button class=\"ds-btn-primary\" type=\"button\">주소 복사</button> <button class=\"ds-btn-primary\" type=\"button\" disabled>주소 복사</button></div>",
+      "css": ".ds-btn-ground{background:var(--paper,#FFF8E6);padding:20px}.ds-btn-primary{min-height:44px;min-width:7.5em;padding:0 16px;border-radius:999px;border:2px solid var(--mustard,#FFD23F);background:var(--mustard,#FFD23F);color:var(--mustard-ink,#1A1410);font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background-color .2s,opacity .2s}.ds-btn-primary:hover:not(:disabled){background:var(--mustard-press,#FFC414);border-color:var(--mustard-press,#FFC414)}.ds-btn-primary:focus-visible{outline:3px solid var(--ink,#1A1410);outline-offset:2px}.ds-btn-primary:disabled{opacity:.4;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Transparent pill with a 2px ink border (이름까지 복사).",
+      "html": "<div class=\"ds-btn2-ground\"><button class=\"ds-btn-secondary\" type=\"button\">이름까지 복사</button></div>",
+      "css": ".ds-btn2-ground{background:var(--paper,#FFF8E6);padding:20px}.ds-btn-secondary{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink,#1A1410);background:transparent;color:var(--ink,#1A1410);font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background-color .2s,opacity .2s}.ds-btn-secondary:focus-visible{outline:3px solid var(--ink,#1A1410);outline-offset:2px}.ds-btn-secondary:disabled{opacity:.4;cursor:not-allowed}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Borderless underlined text action on the slip (보이는 것 전부 고르기 / 비우기).",
+      "html": "<div class=\"ds-btn3-ground\"><button class=\"ds-btn-ghost\" type=\"button\">보이는 것 전부 고르기</button></div>",
+      "css": ".ds-btn3-ground{background:var(--paper,#FFF8E6);padding:20px}.ds-btn-ghost{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid transparent;background:transparent;color:var(--ink,#1A1410);font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}.ds-btn-ghost:focus-visible{outline:3px solid var(--ink,#1A1410);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Snack-Bar Wall Menu",
+    "overview": "The page is the wall of a Korean 분식집. A gochujang-red painted field carries a deeper red signboard across the top, its marquee bulbs lit, and below it white enamel menu plates hang in columns. Categories are plates, skills are menu items, and each item's GitHub link sits where the price would, at the end of a dotted leader. The reader's only question is \"which skill, and where is it?\", so the field is loud and the plates are calm: everything that is read sits on white enamel or receipt paper, and the red is only ground and signage.\n\nDensity is a real menu's: many short lines per plate, names in heavy sans, a one-line description under each, plates flowing like newspaper columns and sized to their content. Interaction borrows the counter: you pick items the way you order, with a checkbox mark and a leader that fills yellow, and a torn receipt, the 주문서, rides at the bottom of the screen to count the order and copy the links. One yellow, danmuji yellow, belongs to everything you can act on.\n\nThe world is painted, so it is light-only; there is no dark theme. It refuses the default docs layout: no sidebar tree, no grey cards, no pale ground.",
+    "keyCharacteristics": [
+      "Loud red field, calm white plates: reading happens only on enamel or paper.",
+      "Hand-painted hangul signage (Black Han Sans) over a calm workhorse sans (Pretendard).",
+      "One control colour, danmuji yellow, for tags, primary buttons, chip hover, selection and text selection.",
+      "Menu grammar: name, dotted leader, price-position link tag.",
+      "State is a mark (checked box, filled leader, 신메뉴 stamp), never a row tint.",
+      "Objects hung on the wall cast soft downward shadows; the paint itself is flat."
+    ],
+    "rules": [
+      {
+        "name": "The One Yellow Rule",
+        "body": "Danmuji yellow is spent only on things you can act on or have acted on: tags, the primary button, chip hover, the checked box, the filled leader, selection and focus on red. Nothing decorative is yellow, and no control is any other hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Ink Rule",
+        "body": "There is no neutral grey anywhere. Every secondary tone comes from the soy-brown family on plates and paper, or the blush family on the red; shadows are tinted or black-alpha, never grey fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ring Follows the Ground Rule",
+        "body": "Focus is a 3px ring: danmuji yellow on the red field and signboard, signpaint black on enamel and paper, where yellow would read only 1.4:1. The direction asked for yellow everywhere; the build chose legibility, and that choice is the rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signpaint Rule",
+        "body": "Black Han Sans is signage only: masthead, group boards, plate titles, the empty-state headline and the slip's count numeral. It never sets a skill name, a description or a control label, and it is never synthesised bold; the face has one weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two-Weight Rule",
+        "body": "Pretendard runs at 400 for reading and 800 for anything you pick or press (names, chips, tags, buttons, the stamp). The single in-between is the 700 \"필요할 때\" note.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Typed Rule",
+        "body": "Monospace appears only for things a person types or pastes: commands, file names, the \"/\" shortcut, the copy fallback box.",
+        "section": "typography"
+      },
+      {
+        "name": "The Menu Board Rule",
+        "body": "Plates flow in columns and size to their content. There is no uniform card grid, no equal-height row and no sidebar; the wall is read top to bottom, column by column.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hung Plate Rule",
+        "body": "Only objects hung on the wall cast shadows, always offset downward with a soft blur and negative spread. The paint is flat; there are no hard offset shadows, no zero-offset halos and no shadow on hover.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill Means Press Rule",
+        "body": "Full pills (999px) belong only to controls that act, the price tags, group chips and slip buttons, plus the count badges inside the chips. Nothing static is a pill; containers use the 8px to 14px ladder.",
+        "section": "shapes"
+      },
+      {
+        "name": "The State Is a Mark Rule",
+        "body": "Selection shows as marks, the checked danmuji box and the filled leader, never as a tinted row; board status shows as the rotated 신메뉴 stamp. Hover may warm a row, but only a mark means chosen.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep Gochujang Wall (#C8321A) as the page ground and Signboard Brick (#A92812) as the masthead band, and put everything that is read on Enamel White plates or Receipt Paper.",
+      "Do put each entry's link in the price position: an 86px danmuji pill tag at the end of a dotted soy-brown leader.",
+      "Do mark selection with the danmuji pick box and a leader that fills from the left over 0.55s on cubic-bezier(.16,1,.3,1).",
+      "Do switch the focus ring by ground: 3px danmuji on red, 3px signpaint on enamel and paper.",
+      "Do keep every standalone control at a 44px target; small tags extend their hit area invisibly. Inline text links inside a sentence are the only exception.",
+      "Do theme the browser surfaces from the palette: danmuji text selection, wall-red caret, danmuji-on-red scrollbar, 3px underline offset, tabular numerals for counts.",
+      "Do turn every transition off under `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't add a dark theme; the wall is painted, and the page declares `color-scheme: light`.",
+      "Don't tint a selected row or recolour its text to show selection; selection is a mark.",
+      "Don't use danmuji yellow decoratively or add a second accent; the bulbs are Bulb Glow (#FFE2B8), not the control yellow.",
+      "Don't use a danmuji focus ring on white or paper; it reads 1.4:1 there.",
+      "Don't set names, descriptions or controls in Black Han Sans, and don't fake a bold of it.",
+      "Don't introduce neutral greys; secondary tones come from the soy-brown and blush families.",
+      "Don't fall back to the default docs layout: sidebar tree, grey cards, pale ground.",
+      "Don't use hard offset (zero-blur) shadows or glows; hung objects cast soft downward shadows only."
+    ]
+  }
+}

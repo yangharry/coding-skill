@@ -81,7 +81,9 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .empty{padding-top:48px}
 .empty .display{margin:0;font-size:clamp(34px,5vw,48px)}
 .empty p{margin:10px 0 0;color:var(--on-wall-2)}
-.linkbtn{font:inherit;font-weight:800;color:var(--on-wall);background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn{min-height:44px;font:inherit;font-weight:800;color:var(--on-wall);background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:focus-visible,.foot a:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:2px}
+.manual:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .foot{padding-top:24px;padding-bottom:24px;color:var(--on-wall-2);font-size:14px}
 .foot p{margin:4px 0}
 .foot code{background:rgba(0,0,0,.18);padding:3px 6px;border-radius:5px}
