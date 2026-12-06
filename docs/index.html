@@ -60,12 +60,12 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .pick:hover{background:var(--plate-2)}
 .pick:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:1px}
-.mark{display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink-2);border-radius:6px;background:var(--plate);color:var(--mustard-ink)}
+.mark{align-self:start;margin-top:1px;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink-2);border-radius:6px;background:var(--plate);color:var(--mustard-ink)}
 .mark svg{width:14px;height:14px;opacity:0;scale:.3;transition:opacity .15s,scale .35s cubic-bezier(.16,1,.3,1)}
 .name{font-weight:800;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
 .cmd{display:inline-block;margin-left:6px;padding:4px 6px;border:1px solid var(--dot);border-radius:5px;background:var(--plate-2);vertical-align:2px;white-space:nowrap}
 .opt{margin-left:6px;font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.lead{position:relative;align-self:end;height:3px;margin-bottom:.55em;background:radial-gradient(circle,var(--ink-2) 1.4px,transparent 1.9px) 0 50%/7px 3px repeat-x}
+.lead{position:relative;align-self:start;height:3px;margin-top:16px;background:radial-gradient(circle,var(--ink-2) 1.4px,transparent 1.9px) 0 50%/7px 3px repeat-x}
 .lead::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--mustard);transform-origin:left;scale:0 1;transition:scale .55s cubic-bezier(.16,1,.3,1)}
 .item.on .lead::after{scale:1 1}
 @media (hover:hover){.item:hover .lead::after{scale:1 1}}
