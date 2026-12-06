@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>coding-skill 메뉴판</title>
+<meta name="description" content="자주 쓰는 Claude Code 스킬과 써볼 스킬을 분류별로 모은 메뉴판. 골라서 GitHub 주소를 한 번에 복사할 수 있어요.">
+<meta property="og:title" content="coding-skill 메뉴판">
+<meta property="og:description" content="자주 쓰는 스킬과 써볼 스킬을 분류별로 모은 메뉴판">
+<meta name="theme-color" content="#A92812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8321A'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 18h8' stroke='%231A1410' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#C8321A,#1A0C08);--sign:light-dark(#A92812,#C8321A);--plate:light-dark(#FFFFFF,#261A16);--plate-2:light-dark(#FBF3EE,#33251F);--ink:light-dark(#1A1410,#F7EEE8);--ink-2:light-dark(#5C4B43,#CDBBB2);--dot:light-dark(#BFAEA5,#6E5A53);--on-wall:#FFF7F2;--on-wall-2:#FFEFE8;--mustard:#FFD23F;--mustard-ink:#1A1410;--picked:light-dark(#FFF4CC,#3B3014);--stamp:light-dark(#C8321A,#FF8E73);--shadow:light-dark(rgba(80,14,0,.3),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--on-wall);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;padding-bottom:150px;scrollbar-color:var(--mustard) var(--wall)}
+::selection{background:var(--mustard);color:var(--mustard-ink)}
+a{color:inherit;text-underline-offset:3px}
+code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--mustard);color:var(--mustard-ink);padding:10px 14px;border-radius:8px;font-weight:800}
+.skip:focus{top:12px}
+.display{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.sign{background:var(--sign);padding-top:clamp(28px,5vw,56px)}
+.sign h1{margin:0;font-size:clamp(52px,12vw,96px);color:var(--on-wall)}
+.lede{margin:12px 0 0;font-size:17px;color:var(--on-wall-2);max-width:46ch;text-wrap:pretty}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.search{position:relative;flex:1 1 300px;max-width:520px}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;color:#7A655C;pointer-events:none}
+.search input{width:100%;height:50px;border:0;border-radius:12px;padding:0 52px 0 44px;font:inherit;font-size:16px;background:#FFFFFF;color:#1A1410;caret-color:#C8321A;box-shadow:0 8px 18px -6px rgba(50,6,0,.45);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#7A655C}
+.search input:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.search kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #D8C9C1;border-radius:6px;padding:5px 8px;color:#5C4B43;background:#FBF3EE}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--on-wall);border-radius:999px;color:var(--on-wall);text-decoration:none;font-weight:800;transition:background-color .2s,color .2s,border-color .2s}
+.chip b{font-variant-numeric:tabular-nums;background:var(--on-wall);color:var(--sign);border-radius:999px;padding:1px 9px;font-size:14px}
+.chip:hover{background:var(--mustard);border-color:var(--mustard);color:var(--mustard-ink)}
+.chip:hover b{background:var(--mustard-ink);color:var(--mustard)}
+.chip:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.bulbs{height:24px;margin-top:32px;border-top:1px solid rgba(255,239,232,.3);background:radial-gradient(circle,#FFE2B8 0 3.5px,transparent 4.5px) 12px 50%/26px 24px repeat-x}
+.group{padding-top:clamp(36px,5vw,60px)}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:24px}
+.group-head h2{margin:0;font-size:clamp(34px,5vw,48px);color:var(--on-wall)}
+.group-head p{margin:0;color:var(--on-wall-2)}
+.boards{columns:3 320px;column-gap:24px}
+.plate{break-inside:avoid;margin:0 0 24px;background:var(--plate);color:var(--ink);border-radius:8px;padding:18px 20px 12px;box-shadow:0 12px 26px -10px var(--shadow);container-type:inline-size}
+.plate-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:4px}
+.plate-head h3{margin:0;font-size:24px}
+.stamp{flex:none;display:grid;place-items:center;width:54px;height:54px;margin:-6px -2px -6px 0;border-radius:50%;border:2px solid var(--stamp);outline:1px solid var(--stamp);outline-offset:2px;color:var(--stamp);font-weight:800;font-size:13px;rotate:-12deg}
+.items{list-style:none;margin:0;padding:0}
+.item{position:relative;padding:12px 0;border-top:1px dashed var(--dot)}
+.item:first-child{border-top:0}
+.pick{position:relative;display:grid;grid-template-columns:22px minmax(0,max-content) minmax(16px,1fr) 86px;column-gap:10px;align-items:center;margin:-6px -8px;padding:6px 8px;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pick:hover{background:var(--plate-2)}
+.pick:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:1px}
+.mark{display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink-2);border-radius:6px;background:var(--plate);color:var(--mustard-ink)}
+.mark svg{width:14px;height:14px;opacity:0;scale:.3;transition:opacity .15s,scale .35s cubic-bezier(.16,1,.3,1)}
+.name{font-weight:800;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.cmd{display:inline-block;margin-left:6px;padding:4px 6px;border:1px solid var(--dot);border-radius:5px;background:var(--plate-2);vertical-align:2px;white-space:nowrap}
+.opt{margin-left:6px;font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.lead{position:relative;align-self:end;height:3px;margin-bottom:.55em;background:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px) 0 50%/6px 3px repeat-x}
+.lead::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--mustard);transform-origin:left;scale:0 1;transition:scale .55s cubic-bezier(.16,1,.3,1)}
+.item:hover .lead::after,.item.on .lead::after{scale:1 1}
+.desc{grid-column:2/-1;margin-top:4px;color:var(--ink-2);font-size:15px;line-height:1.5;text-wrap:pretty}
+.item.on .pick{background:var(--picked)}
+.item.on .mark{background:var(--mustard);border-color:var(--mustard-ink)}
+.item.on .mark svg{opacity:1;scale:1}
+.tag{position:absolute;top:12px;right:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:86px;min-height:34px;padding:0 10px;border-radius:999px;background:var(--mustard);color:var(--mustard-ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.tag::before{content:"";position:absolute;inset:-6px -4px}
+.tag svg{width:14px;height:14px}
+.tag:hover{background:#FFC414}
+.tag:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@container (max-width:340px){.pick{grid-template-columns:22px minmax(0,1fr) 86px}.lead{display:none}}
+.empty{padding-top:48px}
+.empty .display{margin:0;font-size:clamp(34px,5vw,48px)}
+.empty p{margin:10px 0 0;color:var(--on-wall-2)}
+.linkbtn{font:inherit;font-weight:800;color:var(--on-wall);background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.foot{padding-top:24px;padding-bottom:24px;color:var(--on-wall-2);font-size:14px}
+.foot p{margin:4px 0}
+.foot code{background:rgba(0,0,0,.18);padding:3px 6px;border-radius:5px}
+.slip{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:10;width:min(760px,calc(100% - 24px));background:var(--plate);color:var(--ink);border-radius:0 0 14px 14px;box-shadow:0 22px 44px -12px rgba(0,0,0,.55)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:linear-gradient(-45deg,var(--plate) 5px,transparent 0) 0 100%/10px 10px repeat-x,linear-gradient(45deg,var(--plate) 5px,transparent 0) 0 100%/10px 10px repeat-x}
+.slip-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 16px 14px}
+.slip-count{margin:0;font-weight:800}
+.slip-count b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;color:var(--stamp);font-variant-numeric:tabular-nums;margin-right:2px}
+.slip-names{margin:0;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background-color .2s,opacity .2s}
+.btn.primary{background:var(--mustard);border-color:var(--mustard);color:var(--mustard-ink);min-width:7.5em}
+.btn.primary:hover:not(:disabled){background:#FFC414;border-color:#FFC414}
+.btn.ghost{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.manual{grid-column:1/-1;width:100%;height:96px;padding:10px;border:2px solid var(--ink);border-radius:8px;background:var(--plate-2);color:var(--ink);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+@media (hover:none){.search kbd{display:none}.search input{padding-right:16px}}
+.slip:not(.has) #copyUrls,.slip:not(.has) #copyList,.slip:not(.has) .slip-count{display:none}
+.slip:not(.has) .slip-names{white-space:normal;font-size:15px}
+@media (max-width:600px){.slip.has .slip-in{grid-template-columns:minmax(0,1fr)}.slip.has .slip-names{display:none}.slip-btns{justify-content:flex-start}.slip.has .btn.primary{flex:1}.btn{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#using">목록으로 건너뛰기</a>
+<header class="sign">
+  <div class="wrap">
+    <h1 class="display">coding-skill</h1>
+    <p class="lede">자주 쓰는 스킬과 써볼 스킬 메뉴판. 항목을 눌러 고르면 아래 주문서에서 GitHub 주소를 한 번에 복사할 수 있어요.</p>
+    <div class="tools">
+      <div class="search" role="search">
+        <label class="sr" for="q">스킬 찾기</label>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="이름, 명령어, 설명으로 찾기" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <nav class="chips" aria-label="대분류">
+        <a class="chip" href="#using">사용하는 것 <b data-count="using">0</b></a>
+        <a class="chip" href="#trying">사용해볼 것 <b data-count="trying">0</b></a>
+      </nav>
+    </div>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<main id="menu"></main>
+
+<div class="empty wrap" id="empty" hidden>
+  <p class="display">찾는 메뉴가 없어요</p>
+  <p>“<span id="emptyq"></span>”와 맞는 스킬이 없습니다. 다른 단어로 찾거나 <button class="linkbtn" id="clear" type="button">검색 지우기</button></p>
+</div>
+
+<footer class="foot wrap">
+  <p>목록은 <code>docs/index.html</code> 안의 <code>MENU</code>에 한 줄씩 들어 있어요. <a href="https://github.com/yangharry/coding-skill/edit/main/docs/index.html" target="_blank" rel="noopener">GitHub에서 고치기</a></p>
+  <p>2026년 12월 6일 정리 · ‘사용해볼 것’은 ~/.claude/skills에 설치된 스킬 기준</p>
+</footer>
+
+<aside class="slip" id="slip" aria-label="주문서">
+  <div class="slip-in">
+    <div>
+      <p class="slip-count"><b id="pickN">0</b>개 골랐어요</p>
+      <p class="slip-names" id="pickNames"></p>
+    </div>
+    <div class="slip-btns">
+      <button class="btn primary" id="copyUrls" type="button" disabled>주소 복사</button>
+      <button class="btn" id="copyList" type="button" disabled>이름 포함</button>
+      <button class="btn ghost" id="pickAll" type="button">보이는 것 전부</button>
+      <button class="btn ghost" id="pickNone" type="button" hidden>비우기</button>
+    </div>
+    <textarea class="manual" id="manual" readonly hidden aria-label="복사할 내용"></textarea>
+    <p class="sr" id="status" aria-live="polite"></p>
+  </div>
+</aside>
+
+<script>
+{
+const MENU = [
+  { id: 'using', title: '사용하는 것', note: '지금 작업에 쓰고 있는 스킬과 도구.', boards: [
+    { name: 'QA·검증', items: [
+      { name: 'gstack', cmd: '/qa', url: 'https://github.com/garrytan/gstack', desc: '실제 브라우저로 사이트를 열어 버그를 재현하고 고친 뒤 테스트까지 추가. 리뷰·배포 스킬도 함께 들어 있음.' },
+      { name: 'agent-browser', cmd: 'dogfood', url: 'https://github.com/vercel-labs/agent-browser', desc: '웹앱을 직접 돌아다니며 버그와 UX 문제를 찾고, 재현 스크린샷과 영상이 담긴 리포트를 만듦.' },
+      { name: 'ECC', cmd: 'browser-qa', opt: true, url: 'https://github.com/affaan-m/everything-claude-code', desc: '배포 뒤 콘솔 오류, Core Web Vitals, 화면 크기별 스크린샷, 접근성을 점검하고 출시 여부를 판정.' }
+    ]},
+    { name: '기기 제어', items: [
+      { name: 'agent-browser', url: 'https://github.com/vercel-labs/agent-browser', desc: '에이전트용 브라우저 자동화 CLI. 페이지 이동, 클릭, 입력, 스크린샷, 데이터 추출.' },
+      { name: 'agent-desktop', url: 'https://github.com/vercel-labs/agent-desktop', desc: '접근성 트리로 macOS·Windows·Linux 데스크톱 앱의 버튼, 메뉴, 입력창을 조작.' },
+      { name: 'phone-harness', url: 'https://github.com/phone-harness/phone-harness', desc: 'iPhone 미러링이나 adb로 실제 휴대폰을 에이전트가 탭하고 입력하고 화면을 읽음.' }
+    ]},
+    { name: '디자인', items: [
+      { name: 'impeccable', url: 'https://github.com/pbakaus/impeccable', desc: '에이전트에게 디자인 어휘를 주는 스킬. 다듬기, 비평, 점검으로 AI 티 나는 화면을 걸러냄.' }
+    ]},
+    { name: '영상·이미지', items: [
+      { name: 'visual-skills', url: 'https://github.com/smixs/visual-skills', desc: 'AI 영상·이미지 프롬프트를 감독처럼 쓰게 하는 video, image 스킬. Seedance, Kling, Veo 문법 포함.' }
+    ]},
+    { name: '3D', items: [
+      { name: 'cc-blender-skill', url: 'https://github.com/RobLe3/cc-blender-skill', desc: '자연어로 Blender 5.x 모델링, 재질, 조명, 카메라, 렌더, 애니메이션까지 진행하는 스킬 묶음.' }
+    ]}
+  ]},
+  { id: 'trying', title: '사용해볼 것', note: '설치는 해 뒀는데 아직 안 써본 스킬. 저장소별로 묶었어요.', fresh: true, boards: [
+    { name: '디자인', items: [
+      { name: 'hallmark', url: 'https://github.com/Nutlope/hallmark', desc: '생성된 티가 아니라 디자인된 티가 나는 웹사이트와 새 페이지를 만드는 디자인 스킬.' },
+      { name: 'frontend-design', url: 'https://github.com/anthropics/skills', desc: 'Anthropic 공식 스킬. 흔한 AI 느낌을 피한 프로덕션급 프론트엔드 화면 제작.' },
+      { name: 'sleek-design-mobile-apps', url: 'https://github.com/sleekdotdesign/agent-skills', desc: 'Sleek에서 모바일 앱 화면을 디자인하고 프로젝트를 관리. SLEEK_API_KEY 필요.' },
+      { name: 'brandkit', url: 'https://github.com/andrea-vertelya/brandkit-skill-lovable', desc: '브랜드 가이드 보드, 로고 시스템, 아이덴티티 덱 이미지를 만드는 스킬.' }
+    ]},
+    { name: '웹 품질', items: [
+      { name: 'web-quality-skills', url: 'https://github.com/addyosmani/web-quality-skills', desc: '접근성, 성능, Core Web Vitals, SEO, 모범 사례, 종합 점검까지 스킬 6개.' }
+    ]},
+    { name: '영상', items: [
+      { name: 'hyperframes', url: 'https://github.com/heygen-com/hyperframes', desc: 'HTML로 만든 장면을 영상으로 렌더링. 설명 영상, 자막, 차트, 전환 효과 등 스킬 9개.' },
+      { name: 'remotion', url: 'https://github.com/remotion-dev/skills', desc: 'React로 영상을 만드는 Remotion 공식 스킬 14개. 자막, 렌더링, 지도, 스튜디오 등.' }
+    ]},
+    { name: '애니메이션·3D', items: [
+      { name: 'gsap-skills', url: 'https://github.com/greensock/gsap-skills', desc: 'GSAP 공식 스킬 8개. 트윈, 타임라인, ScrollTrigger, React·Vue 연동, 성능.' },
+      { name: 'threejs-skills', url: 'https://github.com/cloudai-x/threejs-skills', desc: 'Three.js 기초, 지오메트리, 재질, 조명, 셰이더, React Three Fiber 등 스킬 13개.' }
+    ]},
+    { name: '도구', items: [
+      { name: 'find-skills', url: 'https://github.com/vercel-labs/skills', desc: '하고 싶은 일을 말하면 맞는 스킬을 찾아 설치하도록 도와줌.' }
+    ]}
+  ]}
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const repo = u => u.replace('https://github.com/', '');
+const norm = s => s.toLowerCase().normalize('NFC');
+const KEY = 'coding-skill:picked';
+const EMPTY_NOTE = '항목을 눌러 고르면 GitHub 주소를 한 번에 복사할 수 있어요.';
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const all = [];
+const itemHTML = (it, board) => {
+  const key = it.url + '#' + (it.cmd || it.name);
+  all.push({ ...it, key, board });
+  const id = 'p' + all.length;
+  return `<li class="item" data-key="${esc(key)}">
+    <label class="pick" for="${id}"><input type="checkbox" id="${id}" value="${esc(key)}"><span class="mark">${CHECK}</span><span class="name">${esc(it.name)}${it.cmd ? `<code class="cmd">${esc(it.cmd)}</code>` : ''}${it.opt ? '<span class="opt">선택</span>' : ''}</span><span class="lead" aria-hidden="true"></span><span class="desc">${esc(it.desc)}</span></label>
+    <a class="tag" href="${esc(it.url)}" target="_blank" rel="noopener" title="${esc(repo(it.url))}" aria-label="${esc(it.name)} 저장소 열기, ${esc(repo(it.url))}">GitHub${ARROW}</a>
+  </li>`;
+};
+$('#menu').innerHTML = MENU.map(g => `<section class="group" id="${g.id}" aria-labelledby="${g.id}-h"><div class="wrap">
+  <div class="group-head"><h2 class="display" id="${g.id}-h">${esc(g.title)}</h2><p>${esc(g.note)}</p></div>
+  <div class="boards">${g.boards.map(b => `<article class="plate"><div class="plate-head"><h3 class="display">${esc(b.name)}</h3>${g.fresh ? '<span class="stamp">신메뉴</span>' : ''}</div>
+    <ul class="items">${b.items.map(it => itemHTML(it, b.name)).join('')}</ul></article>`).join('')}</div>
+</div></section>`).join('');
+
+const items = [...document.querySelectorAll('.item')];
+items.forEach((li, i) => { const a = all[i]; li.dataset.hay = norm([a.name, a.cmd || '', a.desc, a.board, repo(a.url)].join(' ')); });
+
+let picked = new Set();
+try { picked = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { picked = new Set(); }
+picked = new Set([...picked].filter(k => all.some(a => a.key === k)));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...picked])); } catch (e) {} };
+const chosen = () => all.filter(a => picked.has(a.key));
+
+const syncItems = () => items.forEach(li => {
+  const on = picked.has(li.dataset.key);
+  li.querySelector('input').checked = on;
+  li.classList.toggle('on', on);
+});
+
+const renderSlip = () => {
+  const list = chosen();
+  $('#pickN').textContent = list.length;
+  $('#pickNames').textContent = list.length ? list.map(a => a.name + (a.cmd ? ' ' + a.cmd : '')).join(', ') : EMPTY_NOTE;
+  $('#copyUrls').disabled = $('#copyList').disabled = !list.length;
+  $('#pickAll').hidden = list.length > 0;
+  $('#pickNone').hidden = list.length === 0;
+  $('#slip').classList.toggle('has', list.length > 0);
+  if (!list.length) $('#manual').hidden = true;
+};
+
+$('#menu').addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox]');
+  if (!cb) return;
+  cb.checked ? picked.add(cb.value) : picked.delete(cb.value);
+  cb.closest('.item').classList.toggle('on', cb.checked);
+  save(); renderSlip();
+});
+
+const q = $('#q');
+const filter = () => {
+  const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  let total = 0;
+  document.querySelectorAll('.group').forEach(sec => {
+    let gc = 0;
+    sec.querySelectorAll('.plate').forEach(pl => {
+      let pc = 0;
+      pl.querySelectorAll('.item').forEach(li => {
+        const hit = words.every(w => li.dataset.hay.includes(w));
+        li.hidden = !hit;
+        if (hit) pc++;
+      });
+      pl.hidden = !pc;
+      gc += pc;
+    });
+    sec.hidden = !gc;
+    const c = document.querySelector(`[data-count="${sec.id}"]`);
+    if (c) c.textContent = gc;
+    total += gc;
+  });
+  $('#empty').hidden = total > 0;
+  $('#emptyq').textContent = q.value.trim();
+};
+q.addEventListener('input', filter);
+$('#clear').addEventListener('click', () => { q.value = ''; filter(); q.focus(); });
+
+document.addEventListener('keydown', e => {
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); q.focus(); }
+  else if (e.key === 'Escape' && document.activeElement === q && q.value) { q.value = ''; filter(); }
+});
+
+$('#pickAll').addEventListener('click', () => {
+  items.forEach(li => { if (!li.hidden) picked.add(li.dataset.key); });
+  save(); syncItems(); renderSlip();
+});
+$('#pickNone').addEventListener('click', () => { picked.clear(); save(); syncItems(); renderSlip(); });
+
+const flash = (btn, text) => {
+  clearTimeout(btn._t);
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.textContent = text;
+  btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; }, 1600);
+};
+const copy = async (text, btn, msg) => {
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { ok = false; }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+  }
+  const manual = $('#manual');
+  if (ok) { manual.hidden = true; $('#status').textContent = msg; flash(btn, '복사했어요'); }
+  else { manual.value = text; manual.hidden = false; manual.focus(); manual.select(); $('#status').textContent = '자동 복사가 막혀 있어요. 아래 칸에서 직접 복사하세요.'; }
+};
+$('#copyUrls').addEventListener('click', e => {
+  const urls = [...new Set(chosen().map(a => a.url))];
+  copy(urls.join('\n'), e.currentTarget, `GitHub 주소 ${urls.length}개를 복사했어요.`);
+});
+$('#copyList').addEventListener('click', e => {
+  const list = chosen();
+  copy(list.map(a => `- ${a.name}${a.cmd ? ` (${a.cmd})` : ''}: ${a.url}`).join('\n'), e.currentTarget, `이름과 주소 ${list.length}줄을 복사했어요.`);
+});
+
+syncItems(); renderSlip(); filter();
+}
+</script>
+</body>
+</html>
