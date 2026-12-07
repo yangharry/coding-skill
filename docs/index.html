@@ -139,7 +139,7 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 
 <footer class="foot wrap">
   <p>목록은 <code>docs/index.html</code> 안의 <code>MENU</code>에 한 줄씩 들어 있어요. <a href="https://github.com/yangharry/coding-skill/edit/main/docs/index.html" target="_blank" rel="noopener">GitHub에서 고치기</a></p>
-  <p>2026년 12월 6일 정리 · ‘사용해볼 것’은 ~/.claude/skills에 설치된 스킬 기준</p>
+  <p>2026년 12월 8일 정리</p>
 </footer>
 
 <aside class="slip" id="slip" aria-label="주문서">
@@ -181,28 +181,22 @@ const MENU = [
     ]},
     { name: '3D', items: [
       { name: 'cc-blender-skill', url: 'https://github.com/RobLe3/cc-blender-skill', desc: '자연어로 Blender 5.x 모델링, 재질, 조명, 카메라, 렌더, 애니메이션까지 진행하는 스킬 묶음.' }
+    ]},
+    { name: '스킬 묶음', items: [
+      { name: 'claude-code-skills', url: 'https://github.com/daymade/claude-code-skills', desc: '실전에서 다듬은 skill-creator를 중심으로 문서, GitHub, QA, 리서치, 오디오 등 플러그인 70여 개를 담은 마켓플레이스.' }
     ]}
   ]},
-  { id: 'trying', title: '사용해볼 것', note: '설치는 해 뒀는데 아직 안 써본 스킬. 저장소별로 묶었어요.', fresh: true, boards: [
-    { name: '디자인', items: [
-      { name: 'hallmark', url: 'https://github.com/Nutlope/hallmark', desc: '생성된 티가 아니라 디자인된 티가 나는 웹사이트와 새 페이지를 만드는 디자인 스킬.' },
-      { name: 'frontend-design', url: 'https://github.com/anthropics/skills', desc: 'Anthropic 공식 스킬. 흔한 AI 느낌을 피한 프로덕션급 프론트엔드 화면 제작.' },
-      { name: 'sleek-design-mobile-apps', url: 'https://github.com/sleekdotdesign/agent-skills', desc: 'Sleek에서 모바일 앱 화면을 디자인하고 프로젝트를 관리. SLEEK_API_KEY 필요.' },
-      { name: 'brandkit', url: 'https://github.com/andrea-vertelya/brandkit-skill-lovable', desc: '브랜드 가이드 보드, 로고 시스템, 아이덴티티 덱 이미지를 만드는 스킬.' }
-    ]},
-    { name: '웹 품질', items: [
-      { name: 'web-quality-skills', url: 'https://github.com/addyosmani/web-quality-skills', desc: '접근성, 성능, Core Web Vitals, SEO, 모범 사례, 종합 점검까지 스킬 6개.' }
+  { id: 'trying', title: '사용해볼 것', note: '아직 안 써봤지만 써보려고 찜해 둔 스킬과 도구.', fresh: true, boards: [
+    { name: '자료 수집', items: [
+      { name: 'agent-reach', url: 'https://github.com/Panniantong/Agent-Reach', desc: 'X, Reddit, YouTube, Bilibili, 샤오훙수 등을 에이전트가 직접 검색하고 읽게 해 주는 CLI. API 비용 없음.' },
+      { name: 'yt-dlp', url: 'https://github.com/yt-dlp/yt-dlp', desc: 'YouTube를 비롯한 수많은 사이트에서 영상, 오디오, 자막을 내려받는 명령줄 다운로더.' }
     ]},
     { name: '영상', items: [
-      { name: 'hyperframes', url: 'https://github.com/heygen-com/hyperframes', desc: 'HTML로 만든 장면을 영상으로 렌더링. 설명 영상, 자막, 차트, 전환 효과 등 스킬 9개.' },
-      { name: 'remotion', url: 'https://github.com/remotion-dev/skills', desc: 'React로 영상을 만드는 Remotion 공식 스킬 14개. 자막, 렌더링, 지도, 스튜디오 등.' }
+      { name: 'claude-video', cmd: '/watch', url: 'https://github.com/bradautomates/claude-video', desc: '영상 링크나 파일을 시간별 프레임과 자막으로 풀어 Claude가 영상을 볼 수 있게 함. 자막이 없으면 받아 적음.' },
+      { name: 'openmontage', url: 'https://github.com/OpenMontageInc/OpenMontage', desc: '코딩 에이전트를 영상 제작 스튜디오로 만드는 오픈소스 시스템. 조사, 대본, 소스 생성, 편집, 합성까지.' }
     ]},
-    { name: '애니메이션·3D', items: [
-      { name: 'gsap-skills', url: 'https://github.com/greensock/gsap-skills', desc: 'GSAP 공식 스킬 8개. 트윈, 타임라인, ScrollTrigger, React·Vue 연동, 성능.' },
-      { name: 'threejs-skills', url: 'https://github.com/cloudai-x/threejs-skills', desc: 'Three.js 기초, 지오메트리, 재질, 조명, 셰이더, React Three Fiber 등 스킬 13개.' }
-    ]},
-    { name: '도구', items: [
-      { name: 'find-skills', url: 'https://github.com/vercel-labs/skills', desc: '하고 싶은 일을 말하면 맞는 스킬을 찾아 설치하도록 도와줌.' }
+    { name: '소리', items: [
+      { name: 'earshot', url: 'https://github.com/Leonxlnx/earshot', desc: '말로 요청하면 효과음을 코드로 렌더링. 소리 900여 가지, MCP 서버와 플러그인 포함, CPU만 사용.' }
     ]}
   ]}
 ];
