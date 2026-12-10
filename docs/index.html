@@ -139,7 +139,7 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 
 <footer class="foot wrap">
   <p>목록은 <code>docs/index.html</code> 안의 <code>MENU</code>에 한 줄씩 들어 있어요. <a href="https://github.com/yangharry/coding-skill/edit/main/docs/index.html" target="_blank" rel="noopener">GitHub에서 고치기</a></p>
-  <p>2026년 12월 10일 정리</p>
+  <p>2026년 12월 11일 정리</p>
 </footer>
 
 <aside class="slip" id="slip" aria-label="주문서">
@@ -197,6 +197,9 @@ const MENU = [
       { name: 'Magnitude', url: 'https://github.com/magnitudedev/magnitude', desc: '모델을 GPU·RAM·SSD에 나눠 올려 평범한 Mac·PC에서 큰 MoE 모델을 돌리는 Rust 추론 엔진. 다음에 쓸 전문가를 미리 불러옴. 설치 프로그램 제공, Codex·OpenCode 같은 에이전트에 한 번에 연결.' },
       { name: 'FreeHand', url: 'https://github.com/microsoft/FreeHand', desc: 'Microsoft 리서치의 에이전트 하네스. bash 도구 하나와 약 200단어 프롬프트만 주고 판단은 모델에 맡김. 최상위 모델에선 Claude Code·Codex보다 싸고 빠르다고 함, 약한 모델에선 반대.' },
       { name: 'Cofounder', url: 'https://cofounder.co', desc: '사업 아이디어를 말하면 AI가 사이트·도메인·이메일·SNS를 만들고 광고와 영업 메일까지 돌리는 유료 서비스. 법인 설립 같은 중요한 일만 사람이 승인. 회사당 월 20달러부터.' }
+    ]},
+    { name: 'Claude Code 기능', items: [
+      { name: 'advisor', cmd: '/advisor opus', url: 'https://code.claude.com/docs/ko/advisor', desc: 'Claude Code에 들어 있는 실험 기능. Sonnet이 코드를 짜고, 계획을 세울 때·같은 오류가 반복될 때·끝내기 전 확인에만 Opus에 물어봐 비싼 모델 사용량을 줄임. Bedrock 등 일부 환경에선 안 됨.' }
     ]},
     { name: '코드 이해', items: [
       { name: 'Understand Anything', cmd: '/understand', url: 'https://github.com/Egonex-AI/Understand-Anything', desc: '코드와 문서를 눌러 보고 검색하고 질문할 수 있는 지식 그래프(코드 지도)로 바꿔 주는 Claude Code 플러그인. 가이드 투어, 변경 영향 분석, 한국어 설명 지원. 첫 분석은 토큰을 많이 씀.' }
