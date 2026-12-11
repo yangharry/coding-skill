@@ -189,14 +189,28 @@ const MENU = [
   { id: 'trying', title: '사용해볼 것', note: '아직 안 써봤지만 써보려고 찜해 둔 스킬과 도구.', fresh: true, boards: [
     { name: '자료 수집', items: [
       { name: 'agent-reach', url: 'https://github.com/Panniantong/Agent-Reach', desc: 'X, Reddit, YouTube, Bilibili, 샤오훙수 등을 에이전트가 직접 검색하고 읽게 해 주는 CLI. API 비용 없음.' },
-      { name: 'yt-dlp', url: 'https://github.com/yt-dlp/yt-dlp', desc: 'YouTube를 비롯한 수많은 사이트에서 영상, 오디오, 자막을 내려받는 명령줄 다운로더.' }
+      { name: 'yt-dlp', url: 'https://github.com/yt-dlp/yt-dlp', desc: 'YouTube를 비롯한 수많은 사이트에서 영상, 오디오, 자막을 내려받는 명령줄 다운로더.' },
+      { name: 'Crawl4AI', url: 'https://github.com/unclecode/crawl4ai', desc: '웹사이트를 LLM이 읽기 좋은 마크다운과 구조화 데이터로 긁어 오는 오픈소스 크롤러. 직접 설치하면 무료, 호스팅 API는 따로 있음.' },
+      { name: 'Maxun', url: 'https://github.com/getmaxun/maxun', desc: '코드 없이 화면을 눌러 가며 웹사이트를 API처럼 긁어 오는 노코드 스크래퍼. 수집, 자동화, 모니터링까지.' },
+      { name: 'Browser Use', url: 'https://github.com/browser-use/browser-use', desc: 'AI 에이전트가 브라우저를 직접 클릭하고 입력하게 해 주는 오픈소스 라이브러리. 봇 차단을 피하는 클라우드 브라우저도 제공.' }
     ]},
     { name: 'AI 도구', items: [
       { name: 'Strata', url: 'https://github.com/Niko1221/Strata', desc: '큰 AI 모델을 소비자 하드웨어(GPU·RAM·CPU)에 나눠 올려 로컬에서 돌리는 추론 엔진. Qwen4-35B가 6GB VRAM부터 실행 가능. OpenAI·Anthropic 호환 API로 Claude Code·Codex 연결.' },
       { name: 'colibri', url: 'https://github.com/JustVugg/colibri', desc: 'GPU 없이 노트북에서 744B급 MoE 모델을 돌리는 C 추론 엔진. 자주 쓰는 전문가만 RAM·GPU에 두고 나머지는 디스크에서 읽어 옴. 램 8GB부터, OpenAI·Anthropic 호환 API로 Claude Code 연결.' },
       { name: 'Magnitude', url: 'https://github.com/magnitudedev/magnitude', desc: '모델을 GPU·RAM·SSD에 나눠 올려 평범한 Mac·PC에서 큰 MoE 모델을 돌리는 Rust 추론 엔진. 다음에 쓸 전문가를 미리 불러옴. 설치 프로그램 제공, Codex·OpenCode 같은 에이전트에 한 번에 연결.' },
       { name: 'FreeHand', url: 'https://github.com/microsoft/FreeHand', desc: 'Microsoft 리서치의 에이전트 하네스. bash 도구 하나와 약 200단어 프롬프트만 주고 판단은 모델에 맡김. 최상위 모델에선 Claude Code·Codex보다 싸고 빠르다고 함, 약한 모델에선 반대.' },
-      { name: 'Cofounder', url: 'https://cofounder.co', desc: '사업 아이디어를 말하면 AI가 사이트·도메인·이메일·SNS를 만들고 광고와 영업 메일까지 돌리는 유료 서비스. 법인 설립 같은 중요한 일만 사람이 승인. 회사당 월 20달러부터.' }
+      { name: 'Cofounder', url: 'https://cofounder.co', desc: '사업 아이디어를 말하면 AI가 사이트·도메인·이메일·SNS를 만들고 광고와 영업 메일까지 돌리는 유료 서비스. 법인 설립 같은 중요한 일만 사람이 승인. 회사당 월 20달러부터.' },
+      { name: 'OpenHands', url: 'https://github.com/OpenHands/OpenHands', desc: '일을 맡기면 코드를 짜고 명령을 실행하며 끝까지 해내는 오픈소스 AI 개발 에이전트. 직접 설치해 원하는 모델로 돌림.' }
+    ]},
+    { name: 'AI 앱 빌더', items: [
+      { name: 'Dify', url: 'https://github.com/langgenius/dify', desc: '에이전트 워크플로와 RAG 앱을 화면에서 끌어다 놓기로 만드는 플랫폼. 여러 모델과 도구를 붙여 바로 배포.' },
+      { name: 'Langflow', url: 'https://github.com/langflow-ai/langflow', desc: 'AI 에이전트와 자동화 흐름을 블록 연결로 만들고 API로 내보내는 도구.' },
+      { name: 'Open WebUI', url: 'https://github.com/open-webui/open-webui', desc: 'Ollama나 OpenAI 호환 API에 붙여 내 컴퓨터에서 ChatGPT처럼 쓰는 채팅 화면.' }
+    ]},
+    { name: '셀프호스팅', items: [
+      { name: 'Supabase', url: 'https://github.com/supabase/supabase', desc: 'Postgres 위에 인증, 스토리지, 실시간, API를 얹은 백엔드 플랫폼. 직접 설치하거나 클라우드로 씀.' },
+      { name: 'Coolify', url: 'https://github.com/coollabsio/coolify', desc: '내 서버에 설치해 Vercel·Heroku·Netlify처럼 사이트, 앱, DB를 배포하는 오픈소스 PaaS.' },
+      { name: 'Stirling PDF', url: 'https://github.com/Stirling-Tools/Stirling-PDF', desc: '병합, 분할, 변환, OCR, 서명 등 PDF 작업을 Adobe 없이 처리하는 셀프호스팅 웹앱.' }
     ]},
     { name: 'Claude Code 기능', items: [
       { name: 'advisor', cmd: '/advisor opus', url: 'https://code.claude.com/docs/ko/advisor', desc: 'Claude Code에 들어 있는 실험 기능. Sonnet이 코드를 짜고, 계획을 세울 때·같은 오류가 반복될 때·끝내기 전 확인에만 Opus에 물어봐 비싼 모델 사용량을 줄임. Bedrock 등 일부 환경에선 안 됨.' }
