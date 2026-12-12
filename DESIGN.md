@@ -106,13 +106,13 @@ spacing:
   2xl: "32px"
   3xl: "48px"
   section: "clamp(36px, 5vw, 60px)"
-  gutter: "max(5vw, 16px)"
+  gutter: "max(min(4vw, 56px), 16px)"
 components:
   signboard:
     backgroundColor: "{colors.sign}"
     textColor: "{colors.on-wall}"
     typography: "{typography.display}"
-    padding: "clamp(28px, 5vw, 56px) max(5vw, 16px) 0"
+    padding: "clamp(28px, 5vw, 56px) max(min(4vw, 56px), 16px) 0"
   signboard-lede:
     textColor: "{colors.on-wall-2}"
     typography: "{typography.lede}"
@@ -338,9 +338,9 @@ Korean is set to break between words (`word-break: keep-all`); display lines are
 
 ## Layout
 
-Content sits in a centred wrap of at most 1240px with a fluid gutter of max(5vw, 16px), widened to the device's safe-area insets. The signboard is a full-bleed band; its tools row puts the search field (grows from 300px, caps at 520px) and the group chips side by side with a 12px gap, 24px under the lede, and wraps on narrow screens. The bulb strip sits 32px below the tools.
+Content sits in a centred wrap of at most 1600px with a fluid gutter of max(min(4vw, 56px), 16px), widened to the device's safe-area insets. The signboard is a full-bleed band; its tools row puts the search field (grows from 300px, caps at 520px) and the group chips side by side with a 12px gap, 24px under the lede, and wraps on narrow screens. The bulb strip sits 32px below the tools.
 
-Each group opens with section padding of clamp(36px, 5vw, 60px), a heading row baseline-aligned with its note (gaps 6px by 20px), then 24px of air before the boards. Boards are CSS multi-column, three columns at a 290px minimum width with 24px gaps (three-up holds down to about a 1,020px window); plates never split across columns and keep 24px between them, so the board reads three-up on desktop, two-up mid-width and one-up on a phone, where the first plate starts inside the first screen.
+Each group opens with section padding of clamp(36px, 5vw, 60px), a heading row baseline-aligned with its note (gaps 6px by 20px), then 24px of air before the boards. Boards are CSS multi-column, up to four columns at a 290px minimum width with 24px gaps (four-up from about a 1,340px window, three-up down to about 1,020px); plates never split across columns and keep 24px between them, so the board reads four-up on a laptop or wider, three-up on a small laptop, two-up mid-width and one-up on a phone, where the first plate starts inside the first screen.
 
 Inside a plate, a menu item is a four-track grid: the 22px pick box, the name at its natural width, the leader taking the rest, and an 86px column reserved for the price tag, with 10px between tracks. The description starts under the name and runs to the row end. Each plate is a size container; at 240px or narrower the leader drops out and the name takes the line.
 
