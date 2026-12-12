@@ -250,11 +250,15 @@ const MENU = [
       { name: 'emilkowalski/skills', url: 'https://github.com/emilkowalski/skills', desc: '디자이너·엔지니어를 위한 스킬 묶음. 애니메이션 이징·속도 판단부터 리뷰, 감사, 제스처, 성능까지 에이전트의 취향 실수를 교정.' }
     ]},
     { name: '게임', items: [
-      { name: 'awesome-gamedev-agent-skills', url: 'https://github.com/gamedev-skills/awesome-gamedev-agent-skills', desc: 'Godot·Unity·Unreal·three.js·Phaser 등 12개 엔진용 게임 개발 스킬 79개와 라우터 묶음. game-feel 스킬로 히트스톱·화면 흔들림·넉백 같은 타격감 이펙트를 세기까지 맞춰 넣음.' }
+      { name: 'awesome-gamedev-agent-skills', url: 'https://github.com/gamedev-skills/awesome-gamedev-agent-skills', desc: 'Godot·Unity·Unreal·three.js·Phaser 등 12개 엔진용 게임 개발 스킬 79개와 라우터 묶음. game-feel 스킬로 히트스톱·화면 흔들림·넉백 같은 타격감 이펙트를 세기까지 맞춰 넣음.' },
+      { name: 'Claude Code Game Studios', url: 'https://github.com/Donchitos/Claude-Code-Game-Studios', desc: 'Claude Code를 게임 스튜디오처럼 꾸리는 구성. 디렉터, 디자이너, 프로그래머, QA까지 에이전트 49명과 작업 스킬 75개가 실제 스튜디오 직급대로 일을 나눠 맡음.' },
+      { name: 'Unreal MCP', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor', desc: 'Epic이 언리얼 엔진 5.8에 넣은 공식 플러그인(아직 실험 기능). 에디터 안에 MCP 서버를 띄워 Claude Code가 언리얼 에디터를 직접 움직임. 플러그인 목록에서 Unreal MCP를 켜면 됨.' }
     ]},
     { name: '3D', items: [
       { name: 'Sculta', url: 'https://github.com/wrong-nebula/sculta', desc: '헤드리스 Blender 대신 쓰는 AI 에이전트용 1MB대 Rust 3D 모델링 엔진. 말로 부탁하면 부품·소품을 만들고 치수와 닫힌 모양을 검사해 .glb·.stl·.3mf로 내보냄. CLI·MCP 서버 제공, 캐릭터·조각은 대상 아님.' },
-      { name: 'Angelo', url: 'https://github.com/call-me-sensei-app/angelo', desc: 'Blender를 바탕으로 장면 안에서 바로 일하는 AI 에이전트를 넣은 3D 제작 앱. 기존 Blender와 따로 설치되고, 모델은 내 API 키(Kimi·MiniMax·fal 등)로 연결. 큰 장면 편집이 크게 빨라졌다고 함.' }
+      { name: 'Angelo', url: 'https://github.com/call-me-sensei-app/angelo', desc: 'Blender를 바탕으로 장면 안에서 바로 일하는 AI 에이전트를 넣은 3D 제작 앱. 기존 Blender와 따로 설치되고, 모델은 내 API 키(Kimi·MiniMax·fal 등)로 연결. 큰 장면 편집이 크게 빨라졌다고 함.' },
+      { name: 'Blender MCP', url: 'https://github.com/ahujasid/mcp-for-blender', desc: 'Claude가 Blender를 직접 움직이게 하는 MCP. 장면, 오브젝트, 재질을 만들고 Blender Python을 실행함. 사용하는 것의 cc-blender-skill도 이것이나 Blender 공식 MCP가 연결돼 있어야 돌아감.' },
+      { name: 'Audio2Face-3D', url: 'https://github.com/NVIDIA/Audio2Face-3D', desc: 'NVIDIA가 공개한 음성→3D 얼굴 애니메이션 도구. 대사에 맞춰 입 모양, 혀, 눈, 표정까지 움직임. SDK와 Maya·Unreal 플러그인 무료. NVIDIA GPU가 있는 Windows·Linux 전용이라 Mac에서는 안 됨.' }
     ]},
     { name: '영상', items: [
       { name: 'claude-video', cmd: '/watch', url: 'https://github.com/bradautomates/claude-video', desc: '영상 링크나 파일을 시간별 프레임과 자막으로 풀어 Claude가 영상을 볼 수 있게 함. 자막이 없으면 받아 적음.' },
@@ -265,7 +269,8 @@ const MENU = [
       { name: 'youtube-agent-skill', cmd: '/yt-script', url: 'https://github.com/Jakeschincariol/youtube-agent-skill', desc: 'YouTube 채널 운영용 스킬 11개. 훅 공식 21개로 대본을 쓰고 훅 점수를 매기며, 제목·썸네일 점검, 편집할 곳 타임코드, 시청 지속 분석, 쇼츠 자르기, 내 분야에서 유독 터진 영상 찾기(/yt-viral)까지. voice.md에 내 말투를 적어 두면 모든 스킬이 따름. API 키 없이 무료.' }
     ]},
     { name: '소리', items: [
-      { name: 'earshot', url: 'https://github.com/Leonxlnx/earshot', desc: '말로 요청하면 효과음을 코드로 렌더링. 소리 900여 가지, MCP 서버와 플러그인 포함, CPU만 사용.' }
+      { name: 'earshot', url: 'https://github.com/Leonxlnx/earshot', desc: '말로 요청하면 효과음을 코드로 렌더링. 소리 900여 가지, MCP 서버와 플러그인 포함, CPU만 사용.' },
+      { name: 'ACE-Step 1.5', url: 'https://github.com/ACE-Music/ACE-Step-1.5', desc: '내 컴퓨터에서 돌리는 오픈소스 음악 생성 모델. 가사와 스타일을 주면 노래나 배경음악을 만들고, 50개 넘는 언어의 가사와 커버·부분 다시 만들기를 지원. 품질은 Suno v4.5와 v5 사이라고 자체 주장. Mac도 지원.' }
     ]}
   ]}
 ];
