@@ -380,9 +380,9 @@ A painted shop sign with its marquee bulbs lit.
 - **Bulb strip:** 24px tall with a 1px rule of blush lamp at 30% alpha along its top, warm bulb-glow lamps repeated across the full width. Decorative and hidden from assistive tech.
 
 ### Group Chips (Navigation)
-The page's only navigation: two anchor chips to 사용하는 것 and 사용해볼 것.
+The page's only navigation: two anchor chips to 사용하는 것 and 사용해볼 것, then a third chip without a badge that opens the 출시 전 점검표 page.
 - **Style:** transparent pill with a 2px lamp-white border and lamp-white label, 44px tall, 0 16px padding, 8px apart.
-- **Count badge:** an inverted pill (lamp white with signboard-brick numerals, tabular) that live-updates with search.
+- **Count badge:** an inverted pill (lamp white with signboard-brick numerals, tabular) that live-updates with search. Chips that leave the page carry no badge.
 - **Hover:** fills danmuji yellow with an ink label; the badge inverts to ink with yellow numerals. Colour eases over 0.2s.
 - **Focus:** 3px danmuji ring, 3px offset.
 
@@ -439,6 +439,14 @@ A torn till receipt that rides at the bottom of the screen.
 - **Disabled:** 40% opacity with a not-allowed cursor.
 - **Focus:** 3px signpaint ring at 2px offset.
 - **On red:** the empty state's 검색 지우기 is a text button in lamp white at 800, underlined with a 3px offset.
+
+### Launch Checklist Page (출시 전 점검표)
+A second wall in the same shop, `docs/launch-check.html`: twenty things to check before a vibe-coded site or app goes live.
+- **Signboard:** the same band and bulbs; the masthead reads 출시 전 점검표 and the tools row holds one chip, 메뉴판으로, with a 16px back chevron.
+- **Plates:** five plates (약관·정책, 개인정보, 정직한 판매, 접근성, 저작권) with no 신메뉴 stamp. Items are menu items without a price tag: a three-track grid (pick box, name, leader to the row end), the description under the name, then a 14px soy-brown line, 맡길 스킬, naming the menu's skills that check that item in ink at 800 (each name kept on one line), or 없음, 직접 확인.
+- **Pick:** ticking an item marks it checked, with the same box and leader as the menu; checks persist under their own storage key.
+- **Slip:** the count reads N/20 확인했어요, the names line lists what is left, and the primary 요청문 복사 copies a Claude prompt built from the unchecked items (service-info blanks, one line per item, and how to report). It disables when all twenty are checked; 비우기 appears once anything is checked.
+- **Footer:** a not-legal-advice note (Korean rules, check other countries separately) and what 맡길 스킬 means.
 
 ### Named Rules
 **The State Is a Mark Rule.** Selection shows as marks, the checked danmuji box and the filled leader, never as a tinted row; board status shows as the rotated 신메뉴 stamp. Hover may warm a row, but only a mark means chosen.

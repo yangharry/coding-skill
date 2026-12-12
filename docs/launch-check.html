@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>출시 전 점검표 · coding-skill</title>
+<meta name="description" content="바이브 코딩으로 만든 웹사이트나 앱을 내놓기 전에 확인할 20가지. 남은 항목을 Claude에 맡길 요청문으로 복사할 수 있어요.">
+<meta property="og:title" content="출시 전 점검표 · coding-skill">
+<meta property="og:description" content="서비스를 내놓기 전에 확인할 20가지">
+<meta name="theme-color" content="#A92812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8321A'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 18h8' stroke='%231A1410' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--wall:#C8321A;--sign:#A92812;--plate:#FFFFFF;--plate-2:#FBF3EE;--paper:#FFF8E6;--ink:#1A1410;--ink-2:#5C4B43;--dot:#BFAEA5;--on-wall:#FFF7F2;--on-wall-2:#FFEFE8;--mustard:#FFD23F;--mustard-ink:#1A1410;--stamp:#C8321A;--shadow:rgba(80,14,0,.3)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--on-wall);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;padding-bottom:150px;scrollbar-color:var(--mustard) var(--wall)}
+::selection{background:var(--mustard);color:var(--mustard-ink)}
+a{color:inherit;text-underline-offset:3px}
+code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1600px;margin:0 auto;padding-left:max(min(4vw,56px),16px,env(safe-area-inset-left));padding-right:max(min(4vw,56px),16px,env(safe-area-inset-right))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--mustard);color:var(--mustard-ink);padding:10px 14px;border-radius:8px;font-weight:800}
+.skip:focus{top:12px}
+.display{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.sign{background:var(--sign);padding-top:clamp(28px,5vw,56px)}
+.sign h1{margin:0;font-size:clamp(52px,12vw,96px);color:var(--on-wall)}
+.lede{margin:12px 0 0;font-size:17px;color:var(--on-wall-2);max-width:46ch;text-wrap:pretty}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--on-wall);border-radius:999px;color:var(--on-wall);text-decoration:none;font-weight:800;transition:background-color .2s,color .2s,border-color .2s}
+.chip:hover{background:var(--mustard);border-color:var(--mustard);color:var(--mustard-ink)}
+.chip:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.chip svg{width:16px;height:16px}
+.bulbs{height:24px;margin-top:32px;border-top:1px solid rgba(255,239,232,.3);background:radial-gradient(circle,#FFE2B8 0 3.5px,transparent 4.5px) 12px 50%/26px 24px repeat-x}
+.group{padding-top:clamp(36px,5vw,60px)}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:24px}
+.group-head h2{margin:0;font-size:clamp(34px,5vw,48px);color:var(--on-wall)}
+.group-head p{margin:0;color:var(--on-wall-2)}
+.boards{columns:4 290px;column-gap:24px}
+.plate{break-inside:avoid;margin:0 0 24px;background:var(--plate);color:var(--ink);border-radius:8px;padding:18px 20px 12px;box-shadow:0 12px 26px -10px var(--shadow)}
+.plate-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:4px}
+.plate-head h3{margin:0;font-size:24px}
+.items{list-style:none;margin:0;padding:0}
+.item{position:relative;padding:12px 0;border-top:1px dashed var(--dot)}
+.item:first-child{border-top:0}
+.pick{position:relative;display:grid;grid-template-columns:22px minmax(0,max-content) minmax(0,1fr);column-gap:10px;align-items:center;margin:-6px -8px;padding:6px 8px;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pick:hover{background:var(--plate-2)}
+.pick:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:1px}
+.mark{align-self:start;margin-top:1px;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink-2);border-radius:6px;background:var(--plate);color:var(--mustard-ink)}
+.mark svg{width:14px;height:14px;opacity:0;scale:.3;transition:opacity .15s,scale .35s cubic-bezier(.16,1,.3,1)}
+.name{font-weight:800;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.lead{position:relative;align-self:start;height:3px;margin-top:16px;background:radial-gradient(circle,var(--ink-2) 1.4px,transparent 1.9px) 0 50%/7px 3px repeat-x}
+.lead::after{content:"";position:absolute;inset:0;background:var(--mustard);transform-origin:left;scale:0 1;transition:scale .55s cubic-bezier(.16,1,.3,1)}
+.item.on .lead::after{scale:1 1}
+@media (hover:hover){.item:hover .lead::after{scale:1 1}}
+.desc{grid-column:2/-1;margin-top:9px;color:var(--ink-2);font-size:15px;line-height:1.5;text-wrap:pretty}
+.desc code{font-size:13px;padding:2px 5px;border:1px solid var(--dot);border-radius:5px;background:var(--plate-2);color:var(--ink)}
+.by{grid-column:2/-1;margin-top:6px;color:var(--ink-2);font-size:14px;line-height:1.5}
+.by b{color:var(--ink);font-weight:800;white-space:nowrap}
+.item.on .mark{background:var(--mustard);border-color:var(--mustard-ink)}
+.item.on .mark svg{opacity:1;scale:1}
+.foot{padding-top:24px;padding-bottom:24px;color:var(--on-wall-2);font-size:14px}
+.foot p{margin:4px 0;max-width:72ch}
+.foot a:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.slip{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:10;width:min(760px,calc(100% - 24px));background:var(--paper);color:var(--ink);border-radius:0 0 14px 14px;box-shadow:0 22px 44px -12px rgba(0,0,0,.55)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:linear-gradient(-45deg,var(--paper) 5px,transparent 0) 0 100%/10px 10px repeat-x,linear-gradient(45deg,var(--paper) 5px,transparent 0) 0 100%/10px 10px repeat-x}
+.slip-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 16px 14px}
+.slip-count{margin:0;font-weight:800}
+.slip-count b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;color:var(--stamp);font-variant-numeric:tabular-nums;margin-right:2px}
+.slip-names{margin:0;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background-color .2s,opacity .2s}
+.btn.primary{background:var(--mustard);border-color:var(--mustard);color:var(--mustard-ink);min-width:7.5em}
+.btn.primary:hover:not(:disabled){background:#FFC414;border-color:#FFC414}
+.btn.ghost{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.manual{grid-column:1/-1;width:100%;height:96px;padding:10px;border:2px solid var(--ink);border-radius:8px;background:var(--plate-2);color:var(--ink);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.manual:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:600px){.slip-in{grid-template-columns:minmax(0,1fr)}.slip-names{display:none}.slip-btns{justify-content:flex-start}.btn.primary{flex:1}.btn{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#check">점검표로 건너뛰기</a>
+<header class="sign">
+  <div class="wrap">
+    <h1 class="display">출시 전 점검표</h1>
+    <p class="lede">바이브 코딩으로 만든 웹사이트나 앱을 내놓기 전에 확인할 20가지.</p>
+    <div class="tools">
+      <nav class="chips" aria-label="페이지">
+        <a class="chip" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메뉴판으로</a>
+      </nav>
+    </div>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<main id="check"></main>
+
+<footer class="foot wrap">
+  <p>법률 자문이 아니에요. 한국 기준으로 정리했고, 해외 이용자가 있으면 그 나라 규정도 따로 확인하세요. 결제·개인정보가 걸린 서비스는 출시 전에 전문가 검토를 받는 게 안전해요.</p>
+  <p>‘맡길 스킬’은 <a href="./">메뉴판</a>에 적힌 스킬 가운데 본문에 그 항목을 점검하라고 적혀 있는 것만 골랐어요. 괄호는 일부만 다룰 때예요. 약관·환불·사업자 정보·수신거부·이용권처럼 법과 계약이 걸린 항목을 다루는 스킬은 없어서 직접 확인해야 해요.</p>
+  <p>2026년 12월 12일 정리</p>
+</footer>
+
+<aside class="slip" id="slip" aria-label="점검 현황">
+  <div class="slip-in">
+    <div>
+      <p class="slip-count"><b id="doneN">0</b>/20 확인했어요</p>
+      <p class="slip-names" id="left"></p>
+    </div>
+    <div class="slip-btns">
+      <button class="btn primary" id="copyAsk" type="button">요청문 복사</button>
+      <button class="btn ghost" id="reset" type="button" hidden>비우기</button>
+    </div>
+    <textarea class="manual" id="manual" readonly hidden aria-label="복사할 내용"></textarea>
+    <p class="sr" id="status" aria-live="polite"></p>
+  </div>
+</aside>
+
+<script>
+{
+// name: 항목, desc: 왜·무엇을, ask: Claude에게 점검을 맡길 때 쓸 한 줄, by: 메뉴판에 적힌 스킬 가운데 이 항목을 직접 점검하는 것
+const GROUPS = [
+  { name: '약관·정책', items: [
+    { n: 1, name: '개인정보처리방침', desc: '무엇을 왜 모으고, 얼마나 보관하고, 어느 업체에 맡기는지 공개해요. 개인정보를 다루면 개인정보보호법상 공개 의무가 있어요.',
+      ask: '개인정보처리방침 페이지가 있는지, 코드에서 실제로 모으는 항목·보관 기간·외부 업체 전송과 내용이 맞는지' },
+    { n: 2, name: '이용약관', desc: '서비스 범위, 계정 정지와 해지, 책임 한계를 정해 둬요. 유료라면 결제와 자동결제 조건까지 적어요.',
+      ask: '이용약관 페이지가 있는지, 서비스 범위·계정 정지와 해지·책임 한계·유료 조건이 들어 있는지' },
+    { n: 3, name: '환불정책', desc: '청약철회 기간(보통 7일)과 예외, 구독 해지와 환불 방법을 결제 전에 보여 줘요. 디지털 상품 예외도 미리 알려야 인정돼요.',
+      ask: '환불정책이 결제 전에 보이는지, 청약철회 기간과 예외·구독 해지·환불 방법이 적혀 있는지' },
+    { n: 4, name: '쿠키정책', desc: '쿠키와 분석 도구를 왜 쓰는지, 어떻게 거부하는지 알려요. 한국은 개인정보처리방침의 ‘자동 수집 장치’ 항목에 적으면 돼요.',
+      ask: '쓰는 쿠키·로컬 저장소·분석 도구 목록과 거부 방법이 처리방침이나 별도 페이지에 적혀 있는지' },
+    { n: 5, name: '쿠키 동의 배너', desc: 'EU·영국 이용자가 있으면 분석·광고 쿠키는 동의를 받은 뒤에 켜요. ‘모두 거부’도 ‘모두 허용’만큼 쉬워야 해요.',
+      ask: '(EU·영국 이용자가 있다면) 분석·광고 쿠키가 동의 전에는 실행되지 않는지, ‘모두 거부’가 ‘모두 허용’만큼 쉬운지' }
+  ]},
+  { name: '개인정보', items: [
+    { n: 6, name: '양식의 동의 항목', desc: '필수와 선택 동의를 나누고, 마케팅 수신 같은 선택 항목은 미리 체크해 두지 않아요.',
+      ask: '가입·문의·결제 양식에서 필수와 선택 동의가 나뉘어 있고, 선택 항목이 미리 체크돼 있지 않은지' },
+    { n: 7, name: '필요 없는 정보 안 모으기', desc: '서비스에 꼭 필요한 것만 받아요. ‘혹시 몰라서’ 받는 생년월일, 주소, 전화번호는 유출 위험만 늘려요.',
+      ask: '양식과 DB 스키마에 서비스에서 쓰이지 않는 개인정보 필드가 있는지' },
+    { n: 8, name: '외부 SDK 점검', desc: '분석, 광고, 채팅, 에러 추적 SDK가 무엇을 어디로 보내는지 확인하고, 처리방침의 위탁·국외 이전 항목에 적어요.',
+      ask: '설치된 분석·광고·채팅·에러 추적 SDK와 외부 스크립트 목록, 각각이 보내는 데이터, 처리방침에 적혀 있는지' },
+    { n: 17, name: '아동 정보 수집 절차', desc: '만 14세 미만은 법정대리인 동의가 필요해요(미국은 13세 미만, COPPA). 아이가 쓸 수 있는 서비스라면 가입할 때 나이를 확인해요.',
+      ask: '만 14세 미만이 가입할 수 있다면 나이 확인과 법정대리인 동의 절차가 있는지' },
+    { n: 20, name: '개인정보 삭제 요청', desc: '탈퇴와 개인정보 삭제를 사용자가 직접 할 수 있게 해요. App Store와 Google Play도 계정 삭제 경로를 요구해요.',
+      ask: '사용자가 직접 탈퇴하고 개인정보를 지울 수 있는지, 지우면 DB와 외부 서비스에서도 실제로 지워지는지' }
+  ]},
+  { name: '정직한 판매', items: [
+    { n: 9, name: '원치 않는 선택으로 유도 안 하기', desc: '해지 버튼 숨기기, 미리 선택된 유료 옵션, 반복 팝업 같은 다크패턴은 전자상거래법으로도 규제돼요.',
+      ask: '해지·탈퇴를 어렵게 하는 흐름, 미리 선택된 유료 옵션, 거절을 부끄럽게 만드는 문구, 반복 팝업이 있는지' },
+    { n: 10, name: '숨겨진 요금 없애기', desc: '수수료와 배송비를 결제 마지막 단계에서 처음 보여 주지 않아요. 무료 체험 뒤 자동결제는 미리 알려요.',
+      ask: '결제 마지막 단계에서 처음 나타나는 요금이 있는지, 무료 체험 뒤 자동결제 안내가 빠졌는지' },
+    { n: 11, name: '가짜 후기 없애기', desc: 'AI가 채워 넣은 예시 후기, 별점, ‘1만 명이 사용 중’ 같은 숫자는 실제 데이터로 바꾸거나 지워요.',
+      ask: '실제 데이터가 아닌 후기·별점·이용자 수·고객사 로고가 코드나 문구에 하드코딩돼 있는지' },
+    { n: 12, name: '근거 없는 주장 없애기', desc: '‘업계 1위’, ‘100% 안전’은 근거를 댈 수 있을 때만 써요. 표시광고법상 입증 책임은 광고하는 쪽에 있어요.',
+      ask: '‘1위’, ‘100%’, ‘최고’처럼 입증하기 어려운 광고 문구가 있는지' },
+    { n: 16, name: '사업자 정보 표시', desc: '상호, 대표자, 주소, 연락처, 사업자등록번호, 통신판매업 신고번호를 첫 화면(보통 하단)에 적어요. 전자상거래법 의무예요.',
+      ask: '상호·대표자·주소·연락처·사업자등록번호·통신판매업 신고번호가 첫 화면 하단에 있는지' },
+    { n: 18, name: '이메일 수신거부 링크', desc: '광고성 메일은 미리 동의를 받고, 제목에 (광고)를 붙이고, 수신거부 방법을 넣어요. 정보통신망법 의무예요.',
+      ask: '광고성 메일·푸시에 사전 동의, 제목의 (광고) 표시, 수신거부 링크가 있는지' }
+  ]},
+  { name: '접근성', items: [
+    { n: 13, name: '이미지 대체 텍스트', desc: '뜻이 있는 이미지에는 내용을 설명하는 <code>alt</code>를, 장식용 이미지에는 빈 <code>alt=""</code>를 넣어요.',
+      ask: '모든 이미지에 알맞은 alt가 있고, 장식 이미지는 alt=""인지' },
+    { n: 14, name: '글자와 배경 색 대비', desc: '본문은 4.5:1, 큰 글자는 3:1 이상이어야 해요(WCAG AA). 흐린 회색 글씨가 가장 흔한 실수예요.',
+      ask: '글자와 배경 대비가 WCAG AA(본문 4.5:1, 큰 글자 3:1)를 넘는지' },
+    { n: 15, name: '키보드로만 이동하기', desc: 'Tab으로 모든 버튼과 링크에 닿고, 포커스 테두리가 보이고, 열린 창은 Esc로 닫혀야 해요.',
+      ask: 'Tab만으로 모든 기능을 쓸 수 있고, 포커스가 보이고, 모달이 Esc로 닫히는지' }
+  ]},
+  { name: '저작권', items: [
+    { n: 19, name: '이미지·글꼴 이용권', desc: '무료 글꼴도 상업 이용과 웹폰트 사용 범위를 확인해요. AI로 만든 이미지와 스톡 이미지는 라이선스를 보관해요.',
+      ask: '쓰는 글꼴·이미지·아이콘의 라이선스가 상업적 이용을 허용하는지, 출처를 기록해 두었는지' }
+  ]}
+];
+
+// 메뉴판에 기록된 스킬 가운데 본문에 해당 항목을 점검하라고 적힌 것. note는 일부만 다룰 때. 없으면 직접 확인.
+// 근거: gstack design-review/sections/craft-audit.md:27,29 · design-html/sections/craft.md:87 · docs/design-lint.md:229 (invented-proof) · qa/references/issue-taxonomy.md:66-72
+//       agent-browser skill-data/dogfood/references/issue-taxonomy.md:88-95 · ECC skills/browser-qa/SKILL.md:63-64,92 · skills/marketing-campaign/SKILL.md:67
+//       impeccable reference/audit.md:14-19, harden.md · claude-code-skills frontend-visual-qa/SKILL.md:487,611
+//       security-audit-skill skills/security-audit/CLIENT-SIDE.md:100-102 · modern-web-guidance guides/privacy/privacy.md:24,55,59,124, guides/accessibility/accessibility.md
+const A11Y = ['impeccable', 'ECC browser-qa', 'gstack /qa', 'agent-browser dogfood', 'Modern Web Guidance'];
+const BY = {
+  1: { s: ['gstack /design-review'], note: '푸터에 링크가 있는지만 봐요' },
+  2: { s: ['gstack /design-review'], note: '푸터에 링크가 있는지만 봐요' },
+  5: { s: ['gstack /design-review', 'gstack /design-html'], note: '필요한 지역에서 동의 배너가 뜨는지' },
+  7: { s: ['Modern Web Guidance'] },
+  8: { s: ['Modern Web Guidance', 'security-audit-skill'], note: 'security-audit-skill은 동의 전 전송, 입력값 수집 같은 보안 쪽' },
+  9: { s: ['Modern Web Guidance'], note: '동의를 속여 받는 패턴만' },
+  11: { s: ['gstack /design-html'], note: '지어낸 수치·후기·로고를 막아요' },
+  12: { s: ['gstack /design-html', 'ECC marketing-campaign'] },
+  13: { s: [...A11Y, 'claude-code-skills'] },
+  14: { s: [...A11Y, 'claude-code-skills'] },
+  15: { s: A11Y },
+  20: { s: ['Modern Web Guidance'], note: '탈퇴를 가입만큼 쉽게 하라는 지침' }
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KEY = 'coding-skill:launch';
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const all = GROUPS.flatMap(g => g.items).sort((a, b) => a.n - b.n);
+
+$('#check').innerHTML = `<section class="group" aria-labelledby="check-h"><div class="wrap">
+  <div class="group-head"><h2 class="display" id="check-h">점검할 20가지</h2><p>확인한 항목을 체크하면 남은 것만 Claude에 맡길 요청문으로 복사돼요.</p></div>
+  <div class="boards">${GROUPS.map(g => `<article class="plate"><div class="plate-head"><h3 class="display">${esc(g.name)}</h3></div>
+    <ul class="items">${g.items.map(it => {
+      const by = BY[it.n];
+      return `<li class="item" data-n="${it.n}">
+      <label class="pick" for="c${it.n}"><input type="checkbox" id="c${it.n}" value="${it.n}"><span class="mark">${CHECK}</span><span class="name">${esc(it.name)}</span><span class="lead" aria-hidden="true"></span><span class="desc">${it.desc}</span><span class="by">맡길 스킬: ${by ? by.s.map(s => `<b>${esc(s)}</b>`).join(', ') + (by.note ? ` (${esc(by.note)})` : '') : '없음, 직접 확인'}</span></label>
+    </li>`;
+    }).join('')}</ul></article>`).join('')}</div>
+</div></section>`;
+
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').map(Number)); } catch (e) { done = new Set(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+const items = [...document.querySelectorAll('.item')];
+
+const render = () => {
+  items.forEach(li => {
+    const on = done.has(+li.dataset.n);
+    li.querySelector('input').checked = on;
+    li.classList.toggle('on', on);
+  });
+  const left = all.filter(it => !done.has(it.n));
+  $('#doneN').textContent = done.size;
+  $('#left').textContent = left.length === all.length ? '확인한 항목을 체크하면 남은 것만 요청문에 넣어요.'
+    : left.length ? `남은 ${left.length}개: ${left.map(it => it.name).join(', ')}` : '20개를 모두 확인했어요.';
+  $('#copyAsk').disabled = !left.length;
+  $('#reset').hidden = !done.size;
+  if (!left.length) $('#manual').hidden = true;
+};
+
+$('#check').addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox]');
+  if (!cb) return;
+  cb.checked ? done.add(+cb.value) : done.delete(+cb.value);
+  save(); render();
+});
+$('#reset').addEventListener('click', () => { done.clear(); save(); render(); });
+
+const prompt = list => [
+  '내 서비스를 출시하기 전에 아래 항목을 코드와 화면에서 점검해 줘.',
+  '',
+  '서비스 정보',
+  '- 무엇을 하는 서비스인지:',
+  '- 모으는 개인정보:',
+  '- 결제·구독이 있는지:',
+  '- 주 이용자 국가와 나이대:',
+  '',
+  '점검할 항목',
+  ...list.map((it, i) => `${i + 1}. ${it.name}: ${it.ask}`),
+  '',
+  '항목마다 이렇게 해 줘.',
+  '- 지금 상태를 있음, 없음, 불충분 가운데 하나로 적고, 근거가 된 파일 경로나 화면을 알려 줘.',
+  '- 없거나 불충분하면 고칠 방법을 제안해 줘. 코드로 고칠 수 있는 건 계획을 먼저 보여 준 뒤 고쳐 줘.',
+  '- 법률 판단이 필요한 부분은 단정하지 말고 "전문가 확인 필요"로 표시해 줘.'
+].join('\n');
+
+const flash = (btn, text) => {
+  clearTimeout(btn._t);
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.textContent = text;
+  btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; }, 1600);
+};
+$('#copyAsk').addEventListener('click', async e => {
+  const btn = e.currentTarget;
+  const list = all.filter(it => !done.has(it.n));
+  const text = prompt(list);
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (err) { ok = false; }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    ta.remove();
+  }
+  const manual = $('#manual');
+  if (ok) { manual.hidden = true; $('#status').textContent = `${list.length}개 항목으로 요청문을 복사했어요.`; flash(btn, '복사했어요'); }
+  else { manual.value = text; manual.hidden = false; manual.focus(); manual.select(); $('#status').textContent = '자동 복사가 막혀 있어요. 아래 칸에서 직접 복사하세요.'; }
+});
+
+render();
+}
+</script>
+</body>
+</html>
