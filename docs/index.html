@@ -207,7 +207,8 @@ const MENU = [
       { name: 'Magnitude', url: 'https://github.com/magnitudedev/magnitude', desc: '모델을 GPU·RAM·SSD에 나눠 올려 평범한 Mac·PC에서 큰 MoE 모델을 돌리는 Rust 추론 엔진. 다음에 쓸 전문가를 미리 불러옴. 설치 프로그램 제공, Codex·OpenCode 같은 에이전트에 한 번에 연결.' },
       { name: 'AirLLM', url: 'https://github.com/lyogavin/airllm', desc: '모델을 층 하나씩 GPU에 올렸다 내리며 돌려 4GB 그래픽카드로 70B~2.8T 모델을 양자화 없이 실행하는 파이썬 라이브러리. 디스크에서 매번 읽어 느리고 빈 공간이 많이 필요함. NVIDIA GPU나 Apple 실리콘 Mac.' },
       { name: 'FreeHand', url: 'https://github.com/microsoft/FreeHand', desc: 'Microsoft 리서치의 에이전트 하네스. bash 도구 하나와 약 200단어 프롬프트만 주고 판단은 모델에 맡김. 최상위 모델에선 Claude Code·Codex보다 싸고 빠르다고 함, 약한 모델에선 반대.' },
-      { name: 'OpenHands', url: 'https://github.com/OpenHands/OpenHands', desc: '코딩 에이전트를 내 컴퓨터·Docker·서버에서 돌리고 관리하는 화면(Agent Canvas). 자체 OpenHands 에이전트 말고도 Claude Code·Codex·Gemini를 붙일 수 있고, Slack·GitHub와 이어 예약 작업도 자동화. 모델은 원하는 걸로.' }
+      { name: 'OpenHands', url: 'https://github.com/OpenHands/OpenHands', desc: '코딩 에이전트를 내 컴퓨터·Docker·서버에서 돌리고 관리하는 화면(Agent Canvas). 자체 OpenHands 에이전트 말고도 Claude Code·Codex·Gemini를 붙일 수 있고, Slack·GitHub와 이어 예약 작업도 자동화. 모델은 원하는 걸로.' },
+      { name: 'Paperclip', url: 'https://github.com/paperclipai/paperclip', desc: 'AI 에이전트 여러 개를 회사처럼 굴리는 오픈소스 관리 앱. 목표를 주면 CEO·CTO 같은 역할에 Claude Code·Codex 등을 앉히고, 할 일·승인·예산·비용을 대시보드 하나로 관리. AI 사용료는 따로.' }
     ]},
     { name: 'AI 모델', items: [
       { name: 'Nex N3-266B-Base', url: 'https://github.com/sii-nex/Nex-N3-266B-Base', desc: '상하이 SII가 공개한 266B(활성 13B) MoE 베이스 모델, 1M 컨텍스트. 학습 데이터 5천억 토큰과 처리 과정까지 공개. 지시 학습·안전 정렬 전이라 바로 대화용으로 쓰긴 어렵고 추가 학습용.' }
@@ -222,6 +223,11 @@ const MENU = [
       { name: 'Coolify', url: 'https://github.com/coollabsio/coolify', desc: '내 서버에 설치해 Vercel·Heroku·Netlify처럼 사이트, 앱, DB를 배포하는 오픈소스 PaaS.' },
       { name: 'Stirling PDF', url: 'https://github.com/Stirling-Tools/Stirling-PDF', desc: '병합, 분할, 변환, OCR, 서명 등 PDF 작업을 Adobe 없이 처리하는 셀프호스팅 웹앱.' }
     ]},
+    { name: '사업 운영', items: [
+      { name: 'Chatwoot', url: 'https://github.com/chatwoot/chatwoot', desc: 'Intercom·Zendesk를 대신하는 오픈소스 고객 상담 창구. 웹 채팅, 이메일, 왓츠앱 문의를 한곳에서 받음. AI 상담원(Captain)은 클라우드 유료 플랜·엔터프라이즈 기능이라 무료 셀프호스팅판엔 없음.' },
+      { name: 'Odoo', url: 'https://github.com/odoo/odoo', desc: 'CRM, 견적, 판매, 회계, 재고 등 사업용 앱을 모은 오픈소스 ERP. 고객을 파이프라인으로 관리하고, 견적서를 보내 온라인 서명을 받으면 주문으로 바뀜. 전자서명 등 일부 앱은 유료 엔터프라이즈 전용.' },
+      { name: 'Invoice Ninja', url: 'https://github.com/invoiceninja/invoiceninja', desc: '견적서, 청구서, 정기 결제, 지출, 작업 시간을 한곳에서 관리하는 청구 앱. 고객은 카드나 PayPal로 바로 결제. 소스 공개(Elastic 라이선스)라 셀프호스팅은 무료지만 서비스로 재판매는 제한.' }
+    ]},
     { name: 'Claude Code 기능', items: [
       { name: 'advisor', cmd: '/advisor opus', url: 'https://code.claude.com/docs/ko/advisor', desc: 'Claude Code에 들어 있는 실험 기능. Sonnet이 코드를 짜고, 계획을 세울 때·같은 오류가 반복될 때·끝내기 전 확인에만 Opus에 물어봐 비싼 모델 사용량을 줄임. Bedrock 등 일부 환경에선 안 됨.' }
     ]},
@@ -233,6 +239,10 @@ const MENU = [
     ]},
     { name: '웹 개발', items: [
       { name: 'Modern Web Guidance', cmd: 'legacy-scan', url: 'https://github.com/GoogleChrome/modern-web-guidance', desc: 'Chrome 팀이 만든 웹 최신 방식 가이드 스킬. 에이전트가 옛날식 자바스크립트 대신 브라우저 내장 기능을 쓰게 하고, legacy-scan으로 낡은 코드를 찾아 줌. Node.js 22 이상, 익명 사용 정보 전송은 끌 수 있음.' }
+    ]},
+    { name: '앱·사이트 복제', items: [
+      { name: 'Craft Anything', url: 'https://github.com/storytold/craft-anything', desc: '웹사이트·앱·게임을 가리키면 실제 검사 도구로 작동 방식을 분석하고, 코딩 에이전트가 내 버전을 새로 만든 뒤 원본과 비교해 다듬는 Rust 엔진. 데스크톱 앱과 CLI·MCP 도구 제공. 남의 디자인·상표를 그대로 상업적으로 쓰면 문제가 될 수 있음.' },
+      { name: 'Open Lovable', url: 'https://github.com/firecrawl/open-lovable', desc: '사이트 주소를 넣으면 페이지를 읽고 똑같이 작동하는 React 앱으로 다시 만들어 주는 Firecrawl의 오픈소스. 실행에 Firecrawl·AI 모델·샌드박스 API 키가 필요하고 쓴 만큼 요금이 나옴.' }
     ]},
     { name: '웹 애니메이션', items: [
       { name: 'web-animation-skills', url: 'https://github.com/iart-ai/web-animation-skills', desc: 'Claude Code용 웹 애니메이션 스킬 묶음. GSAP, SVG, Lottie, 마이크로 인터랙션, 페이지 전환과 60fps 최적화, 접근성까지.' },
@@ -248,6 +258,7 @@ const MENU = [
     { name: '영상', items: [
       { name: 'claude-video', cmd: '/watch', url: 'https://github.com/bradautomates/claude-video', desc: '영상 링크나 파일을 시간별 프레임과 자막으로 풀어 Claude가 영상을 볼 수 있게 함. 자막이 없으면 받아 적음.' },
       { name: 'openmontage', url: 'https://github.com/OpenMontageInc/OpenMontage', desc: '코딩 에이전트를 영상 제작 스튜디오로 만드는 오픈소스 시스템. 조사, 대본, 소스 생성, 편집, 합성까지.' },
+      { name: 'HyperFrames', url: 'https://github.com/heygen-com/hyperframes', desc: 'HeyGen이 공개한 오픈소스 AI 영상 편집기. 장면을 HTML로 쓰고 MP4로 렌더링해, Claude Code·Codex에 말로 광고·제품 영상을 만들게 함. 내 컴퓨터에서 렌더링하면 무료.' },
       { name: 'Higgsfield MCP', url: 'https://higgsfield.ai/mcp', desc: 'Claude에 Higgsfield 커넥터를 연결해 제품 사진 한 장으로 훅과 각도가 다른 광고 영상을 여러 개 만드는 유료 서비스. MAGI-2 같은 영상 모델을 대화로 바로 돌림.' }
     ]},
     { name: '소리', items: [
