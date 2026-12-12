@@ -340,7 +340,7 @@ Korean is set to break between words (`word-break: keep-all`); display lines are
 
 Content sits in a centred wrap of at most 1240px with a fluid gutter of max(5vw, 16px), widened to the device's safe-area insets. The signboard is a full-bleed band; its tools row puts the search field (grows from 300px, caps at 520px) and the group chips side by side with a 12px gap, 24px under the lede, and wraps on narrow screens. The bulb strip sits 32px below the tools.
 
-Each group opens with section padding of clamp(36px, 5vw, 60px), a heading row baseline-aligned with its note (gaps 6px by 20px), then 24px of air before the boards. Boards are CSS multi-column, three columns at a 320px minimum width with 24px gaps; plates never split across columns and keep 24px between them, so the board reads three-up on desktop, two-up mid-width and one-up on a phone, where the first plate starts inside the first screen.
+Each group opens with section padding of clamp(36px, 5vw, 60px), a heading row baseline-aligned with its note (gaps 6px by 20px), then 24px of air before the boards. Boards are CSS multi-column, three columns at a 290px minimum width with 24px gaps (three-up holds down to about a 1,020px window); plates never split across columns and keep 24px between them, so the board reads three-up on desktop, two-up mid-width and one-up on a phone, where the first plate starts inside the first screen.
 
 Inside a plate, a menu item is a four-track grid: the 22px pick box, the name at its natural width, the leader taking the rest, and an 86px column reserved for the price tag, with 10px between tracks. The description starts under the name and runs to the row end. Each plate is a size container; at 240px or narrower the leader drops out and the name takes the line.
 
