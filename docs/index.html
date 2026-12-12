@@ -105,6 +105,10 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .slip:not(.has) #copyUrls,.slip:not(.has) #copyList,.slip:not(.has) .slip-count{display:none}
 .slip:not(.has) .slip-names{white-space:normal;font-size:15px}
 @media (max-width:600px){.slip.has .slip-in{grid-template-columns:minmax(0,1fr)}.slip.has .slip-names{display:none}.slip-btns{justify-content:flex-start}.slip.has .btn.primary{flex:1}.btn{padding:0 12px}}
+.marquee{position:fixed;z-index:5;pointer-events:none;border:2px dashed var(--ink);border-radius:6px;background:rgba(255,210,63,.3)}
+body.dragging{-webkit-user-select:none;user-select:none;cursor:crosshair}
+body.dragging .item:hover .lead::after{scale:0 1}
+body.dragging .item.on .lead::after{scale:1 1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -168,6 +172,9 @@ const MENU = [
       { name: 'agent-browser', cmd: 'dogfood', url: 'https://github.com/vercel-labs/agent-browser', desc: '웹앱을 직접 돌아다니며 버그와 UX 문제를 찾고, 재현 스크린샷과 영상이 담긴 리포트를 만듦.' },
       { name: 'ECC', cmd: 'browser-qa', opt: true, url: 'https://github.com/affaan-m/everything-claude-code', desc: '배포 뒤 콘솔 오류, Core Web Vitals, 화면 크기별 스크린샷, 접근성을 점검하고 출시 여부를 판정.' }
     ]},
+    { name: '보안', items: [
+      { name: 'security-audit-skill', url: 'https://github.com/cloudflare/security-audit-skill', desc: 'Cloudflare가 공개한 다단계 보안 감사 스킬. 정찰부터 사냥, 독립 검증까지 6단계로 진행하고 확정·검토 필요·기각을 기계가 읽을 수 있는 findings로 분리.' }
+    ]},
     { name: '기기 제어', items: [
       { name: 'agent-browser', url: 'https://github.com/vercel-labs/agent-browser', desc: '에이전트용 브라우저 자동화 CLI. 페이지 이동, 클릭, 입력, 스크린샷, 데이터 추출.' },
       { name: 'agent-desktop', url: 'https://github.com/vercel-labs/agent-desktop', desc: '접근성 트리로 macOS·Windows·Linux 데스크톱 앱의 버튼, 메뉴, 입력창을 조작.' },
@@ -222,7 +229,6 @@ const MENU = [
       { name: 'Understand Anything', cmd: '/understand', url: 'https://github.com/Egonex-AI/Understand-Anything', desc: '코드와 문서를 눌러 보고 검색하고 질문할 수 있는 지식 그래프(코드 지도)로 바꿔 주는 Claude Code 플러그인. 가이드 투어, 변경 영향 분석, 한국어 설명 지원. 첫 분석은 토큰을 많이 씀.' }
     ]},
     { name: '보안', items: [
-      { name: 'security-audit-skill', url: 'https://github.com/cloudflare/security-audit-skill', desc: 'Cloudflare가 공개한 다단계 보안 감사 스킬. 정찰부터 사냥, 독립 검증까지 6단계로 진행하고 확정·검토 필요·기각을 기계가 읽을 수 있는 findings로 분리.' },
       { name: 'BLA', url: 'https://github.com/qybaihe/bla', desc: '출시 빌드에 미끼 코드와 가짜 데이터를 심어 AI 에이전트의 역설계·복제를 늦추는 MCP 서버·CLI. JS·Electron·WASM·Python·네이티브 빌드 지원, 사용자 체감 속도는 그대로.' }
     ]},
     { name: '웹 개발', items: [
@@ -256,7 +262,8 @@ const gh = u => u.startsWith('https://github.com/');
 const repo = u => u.replace('https://github.com/', '').replace(/^https:\/\//, '');
 const norm = s => s.toLowerCase().normalize('NFC');
 const KEY = 'coding-skill:picked';
-const EMPTY_NOTE = '항목을 눌러 고르면 GitHub 주소를 한 번에 복사할 수 있어요.';
+const FINE = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+const EMPTY_NOTE = FINE ? '항목을 누르거나 끌어서 고르면 GitHub 주소를 한 번에 복사할 수 있어요.' : '항목을 눌러 고르면 GitHub 주소를 한 번에 복사할 수 있어요.';
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -309,6 +316,85 @@ $('#menu').addEventListener('change', e => {
   cb.closest('.item').classList.toggle('on', cb.checked);
   save(); renderSlip();
 });
+
+// Drag to pick: with a mouse, drag across the menu to draw a box; every item it touches
+// takes the opposite of the starting item's state (picks by default). Touch keeps scrolling.
+(() => {
+  const menu = $('#menu');
+  const EDGE = 56, START = 6;
+  let d = null, skipClick = false;
+  const box = document.createElement('div');
+  box.className = 'marquee'; box.hidden = true;
+  document.body.appendChild(box);
+
+  const rectOf = () => {
+    const x2 = d.cx + scrollX, y2 = d.cy + scrollY;
+    return { l: Math.min(d.x, x2), t: Math.min(d.y, y2), r: Math.max(d.x, x2), b: Math.max(d.y, y2) };
+  };
+  const paint = () => {
+    const r = rectOf();
+    box.style.left = r.l - scrollX + 'px'; box.style.top = r.t - scrollY + 'px';
+    box.style.width = r.r - r.l + 'px'; box.style.height = r.b - r.t + 'px';
+    d.touched = 0;
+    items.forEach(li => {
+      const k = li.dataset.key;
+      const was = d.before.has(k);
+      let on = was;
+      if (li.offsetParent) {
+        const b = li.getBoundingClientRect();
+        const l = b.left + scrollX, t = b.top + scrollY;
+        if (l < r.r && l + b.width > r.l && t < r.b && t + b.height > r.t) { on = d.mode; if (on !== was) d.touched++; }
+      }
+      on ? picked.add(k) : picked.delete(k);
+    });
+    syncItems(); renderSlip();
+  };
+  const tick = () => {
+    if (!d || !d.live) return;
+    const y = d.cy, h = innerHeight;
+    const v = y < EDGE ? -(EDGE - y) : y > h - EDGE ? y - (h - EDGE) : 0;
+    if (v) { scrollBy(0, Math.round(v / 4)); paint(); }
+    d.raf = requestAnimationFrame(tick);
+  };
+  const end = e => {
+    if (!d) return;
+    if (d.live) {
+      cancelAnimationFrame(d.raf);
+      box.hidden = true;
+      document.body.classList.remove('dragging');
+      skipClick = true; setTimeout(() => { skipClick = false; }, 0);
+      save();
+      if (d.touched) $('#status').textContent = `${d.touched}개를 ${d.mode ? '골랐어요' : '뺐어요'}.`;
+    }
+    try { menu.releasePointerCapture(d.id); } catch (err) {}
+    d = null;
+  };
+
+  menu.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('a, .tag')) return;
+    e.preventDefault();
+    const li = e.target.closest('.item');
+    d = { id: e.pointerId, x: e.clientX + scrollX, y: e.clientY + scrollY, cx: e.clientX, cy: e.clientY,
+          sx: e.clientX, sy: e.clientY, mode: li ? !picked.has(li.dataset.key) : true, before: new Set(picked), live: false };
+  });
+  menu.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    d.cx = e.clientX; d.cy = e.clientY;
+    if (!d.live) {
+      if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < START) return;
+      d.live = true;
+      try { menu.setPointerCapture(d.id); } catch (err) {}
+      document.body.classList.add('dragging');
+      box.hidden = false;
+      d.raf = requestAnimationFrame(tick);
+    }
+    paint();
+  });
+  menu.addEventListener('pointerup', end);
+  menu.addEventListener('pointercancel', end);
+  menu.addEventListener('lostpointercapture', end);
+  menu.addEventListener('click', e => { if (skipClick) { e.preventDefault(); e.stopPropagation(); skipClick = false; } }, true);
+})();
 
 const q = $('#q');
 const filter = () => {

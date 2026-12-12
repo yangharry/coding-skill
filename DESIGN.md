@@ -256,7 +256,7 @@ components:
 
 The page is the wall of a Korean 분식집. A gochujang-red painted field carries a deeper red signboard across the top, its marquee bulbs lit, and below it white enamel menu plates hang in columns. Categories are plates, skills are menu items, and each item's GitHub link sits where the price would, at the end of a dotted leader. The reader's only question is "which skill, and where is it?", so the field is loud and the plates are calm: everything that is read sits on white enamel or receipt paper, and the red is only ground and signage.
 
-Density is a real menu's: many short lines per plate, names in heavy sans, a one-line description under each, plates flowing like newspaper columns and sized to their content. Interaction borrows the counter: you pick items the way you order, with a checkbox mark and a leader that fills yellow, and a torn receipt, the 주문서, rides at the bottom of the screen to count the order and copy the links. One yellow, danmuji yellow, belongs to everything you can act on.
+Density is a real menu's: many short lines per plate, names in heavy sans, a one-line description under each, plates flowing like newspaper columns and sized to their content. Interaction borrows the counter: you pick items the way you order, one tap at a time or by dragging a box across several, with a checkbox mark and a leader that fills yellow, and a torn receipt, the 주문서, rides at the bottom of the screen to count the order and copy the links. One yellow, danmuji yellow, belongs to everything you can act on.
 
 The world is painted, so it is light-only; there is no dark theme. It refuses the default docs layout: no sidebar tree, no grey cards, no pale ground.
 
@@ -409,6 +409,7 @@ A line on a menu: name, dots, price.
 - **Divider:** 1px dashed leader dust between items.
 - **Pick:** the whole row except the tag is the label for a hidden checkbox. Hover warms the row to warm enamel over 0.2s; keyboard focus draws a 3px signpaint ring.
 - **Selected:** the 22px pick box (2px soy-brown border, 6px radius) fills danmuji yellow with an ink border and its ink check pops in (opacity over 0.15s, scale 0.3 to 1 over 0.35s on cubic-bezier(.16,1,.3,1)); the leader fills yellow from the left over 0.55s on the same curve. On hover-capable pointers, hovering previews the leader fill; only selection fills the box. Selections persist across visits.
+- **Drag to pick:** with a mouse or pen, pressing anywhere on the menu (not on a price tag) and moving 6px draws a marquee: a 2px dashed ink box with a 30% danmuji fill and 6px radius, kept under the order slip. Every item the box touches takes the opposite of the starting item's state, so a drag that starts on a picked item unpicks; starting on the wall picks. Items outside the box return to where they were when the drag began. Near the top or bottom 56px of the window the page scrolls. Text selection is off during the drag, the release does not toggle the starting item, and the live region says how many were picked or removed. Touch keeps scrolling and is not affected.
 
 ### Price Tag
 - **Shape:** danmuji pill, 86px wide, 30px tall, 0 10px padding.
