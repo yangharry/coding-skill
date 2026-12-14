@@ -209,7 +209,8 @@ const MENU = [
       { name: 'AirLLM', url: 'https://github.com/lyogavin/airllm', desc: '모델을 층 하나씩 GPU에 올렸다 내리며 돌려 4GB 그래픽카드로 70B~2.8T 모델을 양자화 없이 실행하는 파이썬 라이브러리. 디스크에서 매번 읽어 느리고 빈 공간이 많이 필요함. NVIDIA GPU나 Apple 실리콘 Mac.' },
       { name: 'FreeHand', url: 'https://github.com/microsoft/FreeHand', desc: 'Microsoft 리서치의 에이전트 하네스. bash 도구 하나와 약 200단어 프롬프트만 주고 판단은 모델에 맡김. 최상위 모델에선 Claude Code·Codex보다 싸고 빠르다고 함, 약한 모델에선 반대.' },
       { name: 'OpenHands', url: 'https://github.com/OpenHands/OpenHands', desc: '코딩 에이전트를 내 컴퓨터·Docker·서버에서 돌리고 관리하는 화면(Agent Canvas). 자체 OpenHands 에이전트 말고도 Claude Code·Codex·Gemini를 붙일 수 있고, Slack·GitHub와 이어 예약 작업도 자동화. 모델은 원하는 걸로.' },
-      { name: 'Paperclip', url: 'https://github.com/paperclipai/paperclip', desc: 'AI 에이전트 여러 개를 회사처럼 굴리는 오픈소스 관리 앱. 목표를 주면 CEO·CTO 같은 역할에 Claude Code·Codex 등을 앉히고, 할 일·승인·예산·비용을 대시보드 하나로 관리. AI 사용료는 따로.' }
+      { name: 'Paperclip', url: 'https://github.com/paperclipai/paperclip', desc: 'AI 에이전트 여러 개를 회사처럼 굴리는 오픈소스 관리 앱. 목표를 주면 CEO·CTO 같은 역할에 Claude Code·Codex 등을 앉히고, 할 일·승인·예산·비용을 대시보드 하나로 관리. AI 사용료는 따로.' },
+      { name: 'Prime Agent', url: 'https://github.com/PrimeIntellect-ai/prime-agent', desc: 'Prime Intellect가 만든 오픈소스 코딩·리서치 에이전트. 파이썬 REPL 안에서 파일, 명령, 하위 에이전트를 코드로 다루고, 터미널을 닫아도 뒤에서 계속 돌며, /refine으로 일하며 배운 요령을 스스로 쌓음. 사용 통계 전송이 기본으로 켜져 있어 /telemetry off로 끔. Claude Pro/Max 로그인 메뉴가 있지만 Anthropic 약관 위반이라 API 키로 연결.' }
     ]},
     { name: 'AI 모델', items: [
       { name: 'Nex N3-266B-Base', url: 'https://github.com/sii-nex/Nex-N3-266B-Base', desc: '상하이 SII가 공개한 266B(활성 13B) MoE 베이스 모델, 1M 컨텍스트. 학습 데이터 5천억 토큰과 처리 과정까지 공개. 지시 학습·안전 정렬 전이라 바로 대화용으로 쓰긴 어렵고 추가 학습용.' }
@@ -243,6 +244,12 @@ const MENU = [
     ]},
     { name: '코드 이해', items: [
       { name: 'Understand Anything', cmd: '/understand', url: 'https://github.com/Egonex-AI/Understand-Anything', desc: '코드와 문서를 눌러 보고 검색하고 질문할 수 있는 지식 그래프(코드 지도)로 바꿔 주는 Claude Code 플러그인. 가이드 투어, 변경 영향 분석, 한국어 설명 지원. 첫 분석은 토큰을 많이 씀.' }
+    ]},
+    { name: '언어 전환', items: [
+      { name: 'rust-anything', url: 'https://github.com/erkamyaman/rust-anything', desc: '앱을 Rust로 조금씩 옮길 때, 원래 프로그램의 동작을 녹화해 두고 Rust 버전에 같은 입력을 넣어 달라진 곳을 찾아 주는 검증 도구. 에이전트가 Rust를 짜면 이게 채점함. TypeScript·Python·Go 등 12개 언어, Claude Code 플러그인·MCP 제공. 계정 없이 내 컴퓨터에서만 돌고 Cargo가 필요.' }
+    ]},
+    { name: '편집기', items: [
+      { name: 'RSCode', url: 'https://github.com/rokartur/rscode', desc: 'AI 에이전트들이 VS Code 1.150을 Rust로 통째로 다시 짠 편집기. 생김새, 단축키, 설정이 같고 확장도 그대로 돌아감(Open VSX에서 받음). 켜지는 데 1.9초(VS Code 12.6초), 메모리 199MB(1,153MB). AI 기능, 텔레메트리, 원격 개발은 뺐고, 한국어 화면은 절반쯤만 번역됨. Mac은 brew install --cask rscode.' }
     ]},
     { name: '보안', items: [
       { name: 'BLA', url: 'https://github.com/qybaihe/bla', desc: '출시 빌드에 미끼 코드와 가짜 데이터를 심어 AI 에이전트의 역설계·복제를 늦추는 MCP 서버·CLI. JS·Electron·WASM·Python·네이티브 빌드 지원, 사용자 체감 속도는 그대로.' }
