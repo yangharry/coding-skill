@@ -191,6 +191,12 @@ const MENU = [
     { name: '3D', items: [
       { name: 'cc-blender-skill', url: 'https://github.com/RobLe3/cc-blender-skill', desc: '자연어로 Blender 5.x 모델링, 재질, 조명, 카메라, 렌더, 애니메이션까지 진행하는 스킬 묶음.' }
     ]},
+    { name: '게임', items: [
+      { name: 'pixelfx', url: 'https://github.com/patch-gg/pixelfx', desc: '불, 폭발, 마법, 날씨, UI, 아이템 줍기 등 픽셀아트 효과 244개를 코드 한 파일씩으로 모은 라이브러리. 브라우저 게임에 바로 넣거나 Godot·Unity용 스프라이트 시트로 내보내고, Claude Code 스킬로 새 효과를 그려 보고 다듬으며 만듦. 의존성 없음, 무료.' },
+      { name: 'awesome-gamedev-agent-skills', url: 'https://github.com/gamedev-skills/awesome-gamedev-agent-skills', desc: 'Godot·Unity·Unreal·three.js·Phaser 등 12개 엔진용 게임 개발 스킬 79개와 라우터 묶음. game-feel 스킬로 히트스톱·화면 흔들림·넉백 같은 타격감 이펙트를 세기까지 맞춰 넣음.' },
+      { name: 'Claude Code Game Studios', url: 'https://github.com/Donchitos/Claude-Code-Game-Studios', desc: 'Claude Code를 게임 스튜디오처럼 꾸리는 구성. 디렉터, 디자이너, 프로그래머, QA까지 에이전트 49명과 작업 스킬 75개가 실제 스튜디오 직급대로 일을 나눠 맡음.' },
+      { name: 'Unreal MCP', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor', desc: 'Epic이 언리얼 엔진 5.8에 넣은 공식 플러그인(아직 실험 기능). 에디터 안에 MCP 서버를 띄워 Claude Code가 언리얼 에디터를 직접 움직임. 플러그인 목록에서 Unreal MCP를 켜면 됨.' }
+    ]},
     { name: '스킬 묶음', items: [
       { name: 'claude-code-skills', url: 'https://github.com/daymade/claude-code-skills', desc: '실전에서 다듬은 skill-creator를 중심으로 문서, GitHub, QA, 리서치, 오디오 등 플러그인 70여 개를 담은 마켓플레이스.' }
     ]}
@@ -265,11 +271,6 @@ const MENU = [
     { name: '웹 애니메이션', items: [
       { name: 'web-animation-skills', url: 'https://github.com/iart-ai/web-animation-skills', desc: 'Claude Code용 웹 애니메이션 스킬 묶음. GSAP, SVG, Lottie, 마이크로 인터랙션, 페이지 전환과 60fps 최적화, 접근성까지.' },
       { name: 'emilkowalski/skills', url: 'https://github.com/emilkowalski/skills', desc: '디자이너·엔지니어를 위한 스킬 묶음. 애니메이션 이징·속도 판단부터 리뷰, 감사, 제스처, 성능까지 에이전트의 취향 실수를 교정.' }
-    ]},
-    { name: '게임', items: [
-      { name: 'awesome-gamedev-agent-skills', url: 'https://github.com/gamedev-skills/awesome-gamedev-agent-skills', desc: 'Godot·Unity·Unreal·three.js·Phaser 등 12개 엔진용 게임 개발 스킬 79개와 라우터 묶음. game-feel 스킬로 히트스톱·화면 흔들림·넉백 같은 타격감 이펙트를 세기까지 맞춰 넣음.' },
-      { name: 'Claude Code Game Studios', url: 'https://github.com/Donchitos/Claude-Code-Game-Studios', desc: 'Claude Code를 게임 스튜디오처럼 꾸리는 구성. 디렉터, 디자이너, 프로그래머, QA까지 에이전트 49명과 작업 스킬 75개가 실제 스튜디오 직급대로 일을 나눠 맡음.' },
-      { name: 'Unreal MCP', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor', desc: 'Epic이 언리얼 엔진 5.8에 넣은 공식 플러그인(아직 실험 기능). 에디터 안에 MCP 서버를 띄워 Claude Code가 언리얼 에디터를 직접 움직임. 플러그인 목록에서 Unreal MCP를 켜면 됨.' }
     ]},
     { name: '3D', items: [
       { name: 'Sculta', url: 'https://github.com/wrong-nebula/sculta', desc: '헤드리스 Blender 대신 쓰는 AI 에이전트용 1MB대 Rust 3D 모델링 엔진. 말로 부탁하면 부품·소품을 만들고 치수와 닫힌 모양을 검사해 .glb·.stl·.3mf로 내보냄. CLI·MCP 서버 제공, 캐릭터·조각은 대상 아님.' },
