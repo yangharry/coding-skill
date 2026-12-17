@@ -234,7 +234,8 @@ const MENU = [
       { name: 'FreeHand', url: 'https://github.com/microsoft/FreeHand', desc: 'Microsoft 리서치의 에이전트 하네스. bash 도구 하나와 약 200단어 프롬프트만 주고 판단은 모델에 맡김. 최상위 모델에선 Claude Code·Codex보다 싸고 빠르다고 함, 약한 모델에선 반대.' },
       { name: 'OpenHands', url: 'https://github.com/OpenHands/OpenHands', desc: '코딩 에이전트를 내 컴퓨터·Docker·서버에서 돌리고 관리하는 화면(Agent Canvas). 자체 OpenHands 에이전트 말고도 Claude Code·Codex·Gemini를 붙일 수 있고, Slack·GitHub와 이어 예약 작업도 자동화. 모델은 원하는 걸로.' },
       { name: 'Paperclip', url: 'https://github.com/paperclipai/paperclip', desc: 'AI 에이전트 여러 개를 회사처럼 굴리는 오픈소스 관리 앱. 목표를 주면 CEO·CTO 같은 역할에 Claude Code·Codex 등을 앉히고, 할 일·승인·예산·비용을 대시보드 하나로 관리. AI 사용료는 따로.' },
-      { name: 'Prime Agent', url: 'https://github.com/PrimeIntellect-ai/prime-agent', desc: 'Prime Intellect가 만든 오픈소스 코딩·리서치 에이전트. 파이썬 REPL 안에서 파일, 명령, 하위 에이전트를 코드로 다루고, 터미널을 닫아도 뒤에서 계속 돌며, /refine으로 일하며 배운 요령을 스스로 쌓음. 사용 통계 전송이 기본으로 켜져 있어 /telemetry off로 끔. Claude Pro/Max 로그인 메뉴가 있지만 Anthropic 약관 위반이라 API 키로 연결.' }
+      { name: 'Prime Agent', url: 'https://github.com/PrimeIntellect-ai/prime-agent', desc: 'Prime Intellect가 만든 오픈소스 코딩·리서치 에이전트. 파이썬 REPL 안에서 파일, 명령, 하위 에이전트를 코드로 다루고, 터미널을 닫아도 뒤에서 계속 돌며, /refine으로 일하며 배운 요령을 스스로 쌓음. 사용 통계 전송이 기본으로 켜져 있어 /telemetry off로 끔. Claude Pro/Max 로그인 메뉴가 있지만 Anthropic 약관 위반이라 API 키로 연결.' },
+      { name: 'ilogs', cmd: 'pip install ilogs', url: 'https://github.com/voyage-ai/ilogs', desc: 'LLM으로 텍스트 로그를 무손실 압축하는 도구. 작은 전용 모델로 gzip보다 훨씬 작게 줄이고(1,000줄 로그 실측 gzip 14KB → 7.7KB), 바이트 단위로 똑같이 복원됨. GPU(약 12GB)·애플 실리콘·CPU에서 돌고 어디서 돌려도 결과 파일이 동일, 프레임마다 길이·CRC로 검증. 에이전트 로그가 폭증할 상황을 겨냥한 Voyage AI의 초기 연구. Apache-2.0.' }
     ]},
     { name: 'AI 모델', items: [
       { name: 'Nex N3-266B-Base', url: 'https://github.com/sii-nex/Nex-N3-266B-Base', desc: '상하이 SII가 공개한 266B(활성 13B) MoE 베이스 모델, 1M 컨텍스트. 학습 데이터 5천억 토큰과 처리 과정까지 공개. 지시 학습·안전 정렬 전이라 바로 대화용으로 쓰긴 어렵고 추가 학습용.' }
