@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바이브코딩용 모션디자인 용어 5 · 블로그</title>
+<meta name="description" content="Morph·Rolling numbers·Staggering·Anticipation·Shared element — 모션디자인 용어 5개와 AI에게 그대로 시키는 프롬프트, 실제 구현 힌트.">
+<meta property="og:title" content="바이브코딩용 모션디자인 용어 5">
+<meta property="og:description" content="모션 용어 5개 + AI 프롬프트 + 구현 힌트">
+<meta name="theme-color" content="#A92812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8321A'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 18h8' stroke='%231A1410' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="sign">
+  <div class="wrap">
+    <h1 class="display">바이브코딩용<br>모션디자인 용어 5</h1>
+    <p class="lede">"AI가 모션디자인을 못 만드는 게 아니다. 내가 <strong>용어</strong>를 몰랐던 것." 모션도 용어를 알아야 AI에게 정확히 시킬 수 있다.</p>
+    <div class="tools">
+      <nav class="chips" aria-label="바로가기">
+        <a class="chip" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+        <a class="chip" href="../index.html">메뉴판으로</a>
+      </nav>
+    </div>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="main">
+  <article class="article">
+    <div class="prose">
+      <p class="lead-note">출처: 인스타그램 "UX기획자 제이크 · 슈퍼플래닝(SUPERPLANNING)" 캐러셀(8장). 각 슬라이드가 짧은 모션 데모 영상이라, 프레임을 뽑아 읽어 정리함. · 2026-12-17</p>
+
+      <blockquote>각 항목 — <strong>용어(영문/한글)</strong>: 무엇인지 → 슬라이드 속 예시 → AI에게 시키는 말 → 실제 구현 힌트.</blockquote>
+
+      <h2>01. Morph (모프)</h2>
+      <ul>
+        <li><strong>무엇:</strong> 버튼이 사라졌다 다시 생기는 게 아니라, 그 모양 <strong>그대로</strong> 다른 요소로 변함.</li>
+        <li><strong>예시:</strong> "결제하기" 버튼이 눌리면 그대로 <strong>로딩 스피너</strong>로 변형.</li>
+        <li><strong>AI에게:</strong> "결제 버튼을 스피너로 Morph"</li>
+        <li><strong>구현 힌트:</strong> 같은 DOM/뷰를 유지한 채 <code>border-radius</code>·<code>width</code>를 원형으로 좁히며 전환(Flutter <code>AnimatedContainer</code>, CSS transition, Android Container transform). 요소를 지웠다 새로 그리지 말 것.</li>
+      </ul>
+
+      <h2>02. Rolling numbers (롤링 넘버)</h2>
+      <ul>
+        <li><strong>무엇:</strong> 바뀌는 숫자가 툭 바뀌지 않고 <strong>슬롯머신처럼 굴러서</strong> 바뀜.</li>
+        <li><strong>예시:</strong> 가격이 ₩28,900 → ₩24,900으로 자릿수가 롤링(−4,000원 배지와 함께).</li>
+        <li><strong>AI에게:</strong> "가격이 바뀔 때 Rolling numbers로"</li>
+        <li><strong>구현 힌트:</strong> odometer / count-up 방식. 자리별 숫자를 세로로 쌓아 <code>translateY</code>로 굴림(라이브러리: <code>react-countup</code>, odometer.js, Flutter <code>AnimatedFlipCounter</code>).</li>
+      </ul>
+
+      <h2>03. Staggering (스태거링)</h2>
+      <ul>
+        <li><strong>무엇:</strong> 목록이 한꺼번에 뜨지 않고 <strong>하나씩 시차를 두고</strong> 차례로 등장.</li>
+        <li><strong>예시:</strong> 추천 상품 리스트가 위에서부터 한 줄씩 나타남.</li>
+        <li><strong>AI에게:</strong> "상품 목록은 Staggering으로 하나씩"</li>
+        <li><strong>구현 힌트:</strong> 각 항목에 지연(delay)을 <code>index * 50ms</code>처럼 주기(Framer Motion <code>staggerChildren</code>, CSS <code>animation-delay</code>, Flutter <code>flutter_staggered_animations</code>).</li>
+      </ul>
+
+      <h2>04. Anticipation (앤티시페이션)</h2>
+      <ul>
+        <li><strong>무엇:</strong> 본 동작 전에 반대 방향으로 <strong>살짝 움츠리는 예비 동작</strong>. (디즈니 12 애니메이션 원칙 중 하나)</li>
+        <li><strong>예시:</strong> "보내기"(종이비행기) 버튼이 날아가기 직전 살짝 뒤로 당겨짐.</li>
+        <li><strong>AI에게:</strong> "보내기 버튼에 Anticipation 동작 넣기"</li>
+        <li><strong>구현 힌트:</strong> 키프레임을 <code>[제자리 → 반대로 살짝 → 목표]</code> 3단으로. 스프링의 overshoot과 짝으로 쓰면 자연스러움.</li>
+      </ul>
+
+      <h2>05. Shared element transition (공유 요소 전환)</h2>
+      <ul>
+        <li><strong>무엇:</strong> 목록의 썸네일이 상세 화면에서 <strong>그대로 이어져 커지는</strong> 전환(요소가 화면을 넘어 연속).</li>
+        <li><strong>예시:</strong> 사진 목록의 작은 사진을 누르면 그 사진이 상세 화면 대표 이미지로 확대.</li>
+        <li><strong>AI에게:</strong> "사진은 Shared element transition으로"</li>
+        <li><strong>구현 힌트:</strong> 두 화면에 같은 식별자를 붙여 위치·크기를 보간(Android/Flutter <code>Hero</code>, iOS matched geometry / <code>matchedGeometryEffect</code>, 웹 View Transitions API).</li>
+      </ul>
+
+      <hr>
+
+      <h2>한 장 요약 (복사용 프롬프트)</h2>
+      <pre><code>- 버튼 → 로딩:   "결제 버튼을 스피너로 Morph"
+- 숫자 변경:     "가격이 바뀔 때 Rolling numbers로"
+- 리스트 등장:   "상품 목록은 Staggering으로 하나씩"
+- 버튼 반응:     "보내기 버튼에 Anticipation 동작 넣기"
+- 상세 진입:     "사진은 Shared element transition으로"</code></pre>
+    </div>
+  </article>
+  <nav class="article-foot" aria-label="글 이동">
+    <a class="btn-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+    <a class="btn-back" href="career-papers.html">다음 글: 커리어에 영향 준 논문 5편</a>
+  </nav>
+  <footer class="foot">
+    <div class="wrap"><p><a href="../index.html">coding-skill 메뉴판</a>의 뒷방.</p></div>
+  </footer>
+</main>
+</body>
+</html>
