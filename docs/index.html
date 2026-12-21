@@ -278,7 +278,10 @@ const MENU = [
     ]},
     { name: '보안', items: [
       { name: 'BLA', url: 'https://github.com/qybaihe/bla', desc: '출시 빌드에 미끼 코드와 가짜 데이터를 심어 AI 에이전트의 역설계·복제를 늦추는 MCP 서버·CLI. JS·Electron·WASM·Python·네이티브 빌드 지원, 사용자 체감 속도는 그대로.' },
-      { name: 'Decepticon', cmd: 'decepticon', url: 'https://github.com/BitterSecurity/Decepticon', desc: '실제 공격자처럼 정찰·초기 침투·권한 상승·횡이동·C2까지 공격 체인을 자율로 수행하는 오픈소스 레드팀 에이전트. 킬체인 단계별 전문 에이전트 16개가 격리된 Kali 샌드박스(관리망과 분리)에서 일하고, 명령을 내리기 전 운영자가 검토한 범위(roe.json)만 공격함. 방어 관찰용 Blue 셀, BloodHound·Sliver C2·REA(Ghidra) 연동. Docker Compose로 로컬 실행, 모델은 Anthropic·OpenAI·Ollama 등. Apache-2.0. 내가 권한을 가진 대상에만 쓰는 도구.' }
+      { name: 'Decepticon', cmd: 'decepticon', url: 'https://github.com/BitterSecurity/Decepticon', desc: '실제 공격자처럼 정찰·초기 침투·권한 상승·횡이동·C2까지 공격 체인을 자율로 수행하는 오픈소스 레드팀 에이전트. 킬체인 단계별 전문 에이전트 16개가 격리된 Kali 샌드박스(관리망과 분리)에서 일하고, 명령을 내리기 전 운영자가 검토한 범위(roe.json)만 공격함. 방어 관찰용 Blue 셀, BloodHound·Sliver C2·REA(Ghidra) 연동. Docker Compose로 로컬 실행, 모델은 Anthropic·OpenAI·Ollama 등. Apache-2.0. 내가 권한을 가진 대상에만 쓰는 도구.' },
+      { name: 'Gitleaks', cmd: 'brew install gitleaks', url: 'https://github.com/gitleaks/gitleaks', desc: 'Git 저장소에 들어간 API 키·토큰·비밀번호를 찾는 시크릿 탐지기. 파일에서 지우고 다시 커밋해도 히스토리에 남은 키까지 커밋 전체를 훑어 잡아냄(gitleaks git). pre-commit 훅이나 GitHub Actions에 붙여 푸시 전에 막을 수 있음. MIT.' },
+      { name: 'TruffleHog', cmd: 'brew install trufflehog', url: 'https://github.com/trufflesecurity/trufflehog', desc: '시크릿 탐지에 더해, 찾은 키가 지금도 살아 있는지 해당 서비스에 실제로 확인해 주는 도구. Git 히스토리뿐 아니라 GitHub 조직, S3, Docker 이미지, Slack 등도 스캔. 검증할 때 찾은 키로 해당 서비스 API를 호출하니 끄려면 --no-verification. AGPL-3.0.' },
+      { name: 'dotenvx', cmd: 'npx @dotenvx/dotenvx encrypt', url: 'https://github.com/dotenvx/dotenvx', desc: 'dotenv 제작자가 만든 .env 암호화 도구. dotenvx encrypt 한 줄로 .env 값을 공개키로 암호화해 실수로 커밋돼도 읽을 수 없게 하고, 복호화 키(.env.keys)만 따로 보관. 앱은 dotenvx run -- <명령>으로 그대로 실행. BSD-3-Clause.' }
     ]},
     { name: '웹 개발', items: [
       { name: 'Modern Web Guidance', cmd: 'legacy-scan', url: 'https://github.com/GoogleChrome/modern-web-guidance', desc: 'Chrome 팀이 만든 웹 최신 방식 가이드 스킬. 에이전트가 옛날식 자바스크립트 대신 브라우저 내장 기능을 쓰게 하고, legacy-scan으로 낡은 코드를 찾아 줌. Node.js 22 이상, 익명 사용 정보 전송은 끌 수 있음.' }
