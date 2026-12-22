@@ -266,7 +266,8 @@ const MENU = [
     ]},
     { name: 'Claude Code 기능', items: [
       { name: 'advisor', cmd: '/advisor opus', url: 'https://code.claude.com/docs/ko/advisor', desc: 'Claude Code에 들어 있는 실험 기능. Sonnet이 코드를 짜고, 계획을 세울 때·같은 오류가 반복될 때·끝내기 전 확인에만 Opus에 물어봐 비싼 모델 사용량을 줄임. Bedrock 등 일부 환경에선 안 됨.' },
-      { name: 'Superpowers', cmd: '/plugin install superpowers@claude-plugins-official', url: 'https://github.com/obra/superpowers', desc: 'Claude가 바로 코드를 짜지 않고 일하는 순서를 지키게 하는 스킬 묶음 플러그인. 원하는 걸 먼저 묻고(brainstorming), 2~5분짜리 작은 단계로 계획을 쪼개고(writing-plans), 테스트부터 만들어 통과할 때까지 고치고(TDD), 단계마다 스스로 검토·검증한 뒤에야 끝났다고 함. 원인 모를 버그 추적, git worktree, 서브에이전트 분업 스킬도 포함. Anthropic 공식 플러그인 장터에 등록, 별 34만. MIT.' }
+      { name: 'Superpowers', cmd: '/plugin install superpowers@claude-plugins-official', url: 'https://github.com/obra/superpowers', desc: 'Claude가 바로 코드를 짜지 않고 일하는 순서를 지키게 하는 스킬 묶음 플러그인. 원하는 걸 먼저 묻고(brainstorming), 2~5분짜리 작은 단계로 계획을 쪼개고(writing-plans), 테스트부터 만들어 통과할 때까지 고치고(TDD), 단계마다 스스로 검토·검증한 뒤에야 끝났다고 함. 원인 모를 버그 추적, git worktree, 서브에이전트 분업 스킬도 포함. Anthropic 공식 플러그인 장터에 등록, 별 34만. MIT.' },
+      { name: 'UFE', cmd: 'npx skills add Miyamoto-Renya/UFE', url: 'https://github.com/Miyamoto-Renya/UFE', desc: '에이전트가 코드를 짤 때 다섯 가지 원칙을 지키게 하는 스킬. 논문과 검증된 라이브러리부터 찾기, 하드코딩과 땜질 if 대신 일반 구조로 풀기, 임시 코드 없이 가장 어려운 핵심부터 완성하기, 실패해도 상태가 깨지지 않게 하기, 반례로 확인하고 끝내기 전 한 번 더 검토하기. SKILL.md 한 장짜리 글이라 실행되는 코드는 없음. 프로토타입과 단계별 개발을 금지하고 모든 코드 작업에 켜지므로, 가볍게 시험하는 작업이나 Superpowers의 테스트 우선 방식과 부딪힐 수 있음. 2026-12-21 공개. README에 MIT로 표기.' }
     ]},
     { name: '코드 이해', items: [
       { name: 'Understand Anything', cmd: '/understand', url: 'https://github.com/Egonex-AI/Understand-Anything', desc: '코드와 문서를 눌러 보고 검색하고 질문할 수 있는 지식 그래프(코드 지도)로 바꿔 주는 Claude Code 플러그인. 가이드 투어, 변경 영향 분석, 한국어 설명 지원. 첫 분석은 토큰을 많이 씀.' }
