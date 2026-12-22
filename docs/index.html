@@ -265,7 +265,8 @@ const MENU = [
       { name: 'App Screenshots', url: 'https://github.com/ParthJadhav/app-store-screenshots', desc: '앱 화면 캡처를 App Store·Google Play용 광고형 스크린샷으로 만드는 스킬. Next.js 편집기를 만들어 기기 틀과 큰 문구를 얹고, 스토어마다 필요한 크기의 PNG로 한 번에 내보냄.' }
     ]},
     { name: 'Claude Code 기능', items: [
-      { name: 'advisor', cmd: '/advisor opus', url: 'https://code.claude.com/docs/ko/advisor', desc: 'Claude Code에 들어 있는 실험 기능. Sonnet이 코드를 짜고, 계획을 세울 때·같은 오류가 반복될 때·끝내기 전 확인에만 Opus에 물어봐 비싼 모델 사용량을 줄임. Bedrock 등 일부 환경에선 안 됨.' }
+      { name: 'advisor', cmd: '/advisor opus', url: 'https://code.claude.com/docs/ko/advisor', desc: 'Claude Code에 들어 있는 실험 기능. Sonnet이 코드를 짜고, 계획을 세울 때·같은 오류가 반복될 때·끝내기 전 확인에만 Opus에 물어봐 비싼 모델 사용량을 줄임. Bedrock 등 일부 환경에선 안 됨.' },
+      { name: 'Superpowers', cmd: '/plugin install superpowers@claude-plugins-official', url: 'https://github.com/obra/superpowers', desc: 'Claude가 바로 코드를 짜지 않고 일하는 순서를 지키게 하는 스킬 묶음 플러그인. 원하는 걸 먼저 묻고(brainstorming), 2~5분짜리 작은 단계로 계획을 쪼개고(writing-plans), 테스트부터 만들어 통과할 때까지 고치고(TDD), 단계마다 스스로 검토·검증한 뒤에야 끝났다고 함. 원인 모를 버그 추적, git worktree, 서브에이전트 분업 스킬도 포함. Anthropic 공식 플러그인 장터에 등록, 별 34만. MIT.' }
     ]},
     { name: '코드 이해', items: [
       { name: 'Understand Anything', cmd: '/understand', url: 'https://github.com/Egonex-AI/Understand-Anything', desc: '코드와 문서를 눌러 보고 검색하고 질문할 수 있는 지식 그래프(코드 지도)로 바꿔 주는 Claude Code 플러그인. 가이드 투어, 변경 영향 분석, 한국어 설명 지원. 첫 분석은 토큰을 많이 씀.' }
