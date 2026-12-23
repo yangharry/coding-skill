@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2023년 Vue 프로젝트에서 막혔던 것들 · 블로그</title>
+<meta name="description" content="공개 저장소 yangheeil/front의 커밋 34개를 다시 읽고 정리한 문제와 해결. axios post 인자 순서, script setup의 this, 거꾸로 잠기는 버튼, GitHub Pages 하위 경로.">
+<meta property="og:title" content="2023년 Vue 프로젝트에서 막혔던 것들">
+<meta property="og:description" content="axios 한 줄에 52분 막혔다. 다시 돌려 보고 정리한 문제와 해결">
+<meta name="theme-color" content="#A92812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8321A'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 18h8' stroke='%231A1410' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="sign">
+  <div class="wrap">
+    <h1 class="display">2023년 Vue에서<br>막혔던 것들</h1>
+    <p class="lede">3년 전 커밋을 다시 읽었다. 그때 무엇에 막혔고, 어떻게 풀었고, <strong>아직 안 고쳐진 것</strong>은 무엇인지 적었다.</p>
+    <div class="tools">
+      <nav class="chips" aria-label="바로가기">
+        <a class="chip" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+        <a class="chip" href="../index.html">메뉴판으로</a>
+      </nav>
+    </div>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="main">
+  <article class="article">
+    <div class="prose">
+      <p class="lead-note">공개 저장소 <a href="https://github.com/yangheeil/front">yangheeil/front</a>(2023-05-11 ~ 05-16, 커밋 34개)를 다시 읽고 정리했다. Vue 3와 Quasar로 만든 커뮤니티 화면이다. 아래 결과는 같은 코드를 지금 다시 돌려 확인한 것이다. · 2026-12-24</p>
+
+      <h2>한 줄 요약</h2>
+      <p>가장 오래 막힌 곳은 <strong>회원가입 요청 한 줄</strong>이었다. 52분 동안 여러 번 고쳤고, 마지막 커밋에도 <strong>오타 때문에 아무 값도 안 가는 코드</strong>가 남아 있다. 서버로 실제로 무엇이 갔는지 봤다면 바로 찾았을 문제다.</p>
+
+      <h2>1. 회원가입 값이 서버에 안 간다</h2>
+      <p>axios의 <code>post</code>는 인자 순서가 정해져 있다. 두 번째가 본문, 세 번째가 설정이다.</p>
+      <pre class="wrap-pre"><code>axios.post(url, data, config)
+
+// 1. 본문으로 보내기
+axios.post('/sign_up', { userId, password });
+
+// 2. 주소 뒤에 붙이기: /sign_up?userId=kim&amp;password=...
+axios.post('/sign_up', null, { params: { userId, password } });</code></pre>
+      <p>당시 고친 순서대로 다시 돌려 봤다. 값은 모두 <code>kim</code>을 넣었다.</p>
+      <table>
+        <thead><tr><th>고친 코드</th><th>서버가 실제로 받은 것</th></tr></thead>
+        <tbody>
+          <tr><td><code>{ userId: userid.value }</code></td><td>본문 <code>{"userId":"kim"}</code>. <strong>정상</strong></td></tr>
+          <tr><td><code>{ params: {…} }</code>를 두 번째에</td><td>본문 <code>{"params":{"userId":"kim"}}</code>. 한 겹 더 싸여서 서버가 못 찾는다</td></tr>
+          <tr><td><code>null, { params: {…} }</code></td><td>주소 <code>/sign_up?userId=kim</code>, 본문은 비어 있음</td></tr>
+          <tr><td><code>get</code>으로 바꿈</td><td>주소에 붙는 것은 같고, 방식만 GET</td></tr>
+          <tr><td><code>null, { parmas: {…} }</code><br>마지막 커밋</td><td><strong>아무것도 안 감.</strong> <code>params</code>의 오타인데, 모르는 설정이라 에러 없이 무시된다</td></tr>
+        </tbody>
+      </table>
+      <p>첫 번째 코드가 이미 맞는 모양이었다. 왜 바꿨는지는 커밋에 없지만, 서버가 본문이 아니라 주소의 값을 기다렸던 것으로 보인다.</p>
+      <h3>지금이라면</h3>
+      <ul>
+        <li><strong>비밀번호는 본문으로 보낸다.</strong> <code>params</code>로 보내면 주소에 붙어서 서버 접속 기록에 남기 쉽다. 서버를 본문에 맞추는 쪽이 옳다.</li>
+        <li><strong>개발자 도구의 Network 탭부터 연다.</strong> 요청의 주소와 본문을 보면 위 표가 한눈에 보인다.</li>
+        <li><strong>이런 오타는 TypeScript가 잡는다.</strong> <code>parmas</code>는 axios 설정에 없는 이름이라 에디터에 바로 빨간 줄이 뜬다.</li>
+      </ul>
+
+      <h2>2. <code>this.$axios</code>가 없다</h2>
+      <p>처음에는 <code>&lt;script setup&gt;</code> 안에서 <code>this.$axios</code>를 불렀다. 여기에는 <code>this</code>가 없어서 버튼을 누르면 에러가 난다. 값도 <code>userid</code>를 통째로 넘겼는데, <code>ref</code>는 상자라서 안의 값은 <code>.value</code>로 꺼내야 한다.</p>
+      <p><strong>해결:</strong> axios를 직접 불러오고 <code>.value</code>를 붙였다.</p>
+      <pre class="wrap-pre"><code>import axios from 'axios';
+import { ref } from 'vue';
+
+const userId = ref('');
+const signup = () =&gt; axios.post('/sign_up', { userId: userId.value });</code></pre>
+      <p><code>.value</code>를 빼먹으면 <code>"kim"</code> 대신 Vue 내부 정보가 담긴 객체가 전송된다. 템플릿에서는 Vue가 알아서 꺼내 주므로 안 붙여도 된다. 그래서 더 헷갈린다.</p>
+
+      <h2>3. 다 채우면 버튼이 잠긴다</h2>
+      <p>아이디와 비밀번호를 채워야 로그인 버튼이 눌리게 하려고 <code>:disable="userId &amp;&amp; password"</code>라고 썼다. 뜻은 반대다. <strong>둘 다 채우면 잠긴다.</strong></p>
+      <p>회원가입 화면에서는 요청이 안 가는 문제를 잡던 중에 이 줄을 지웠다가, 나중에 같은 모양으로 다시 넣었다. 마지막 커밋에도 두 화면 모두 거꾸로다. 고치려면 앞에 <code>!</code>를 붙인다.</p>
+      <pre class="wrap-pre"><code>&lt;q-btn label="로그인" :disable="!(userId &amp;&amp; password)" /&gt;</code></pre>
+
+      <h2>4. GitHub Pages에 올리니 파일을 못 찾는다</h2>
+      <p>GitHub Pages의 프로젝트 사이트는 <code>/front/</code>처럼 저장소 이름 아래에 열린다. 빌드 결과는 기본값으로 <code>/</code>에서 파일을 찾기 때문에 맞지 않는다.</p>
+      <p><strong>해결:</strong> 첫 빌드를 올린 지 21분 뒤 <code>publicPath: '/front'</code>를 넣었고, 이어서 빌드 결과를 Pages가 읽는 <code>docs/</code> 폴더로 옮겼다. <a href="https://yangheeil.github.io/front/">지금도 열린다</a>.</p>
+      <p><strong>다시 배포하면 깨질 곳:</strong> 그 뒤에 <code>publicPath</code>를 다시 지웠고, 주소 방식도 <code>#/login</code>에서 <code>/login</code>으로 바꿨다. 지금 사이트는 바꾸기 전 빌드라 멀쩡하다. 새로 올리려면 <code>publicPath</code>를 되살리고 <code>createWebHistory('/front/')</code>로 맞춘다. 그래도 <code>/front/login</code>을 바로 열면 404가 나므로, 서버 설정을 못 바꾸는 Pages에서는 <code>#</code> 방식이 편하다.</p>
+
+      <h2>5. 휴대폰에서 메뉴가 화면을 밀어낸다</h2>
+      <p>옆 메뉴의 <code>breakpoint</code>가 <code>0</code>이라 좁은 화면에서도 PC처럼 자리를 차지했다. <strong>600</strong>으로 바꿔 그보다 좁으면 내용 위에 겹쳐 뜨게 했고, 휴대폰에서는 메뉴 맨 위에 닫기 단추를 넣었다.</p>
+
+      <hr>
+
+      <h2>돌아보니</h2>
+      <ul>
+        <li><strong>추측으로 고치지 말고 먼저 본다.</strong> 요청 하나를 여러 번 고치는 동안, 코드에 남은 확인 수단은 <code>console.log</code>뿐이었다.</li>
+        <li><strong>실패도 받아 둔다.</strong> 모든 요청에 <code>.then</code>만 있고 <code>.catch</code>가 없다. 서버가 거절해도 화면에는 아무 일도 안 일어난다.</li>
+        <li><strong>커밋 메시지에 이유를 적는다.</strong> 가장 헤맨 시간의 커밋 7개가 모두 <code>asdfasdf</code>다. 그래서 왜 GET으로 바꿨는지 지금은 알 수 없다.</li>
+      </ul>
+
+      <h2>참고</h2>
+      <ul>
+        <li>axios: <a href="https://axios-http.com/docs/req_config">Request Config</a> · Vue Router: <a href="https://router.vuejs.org/guide/essentials/history-mode.html">History Modes</a></li>
+      </ul>
+    </div>
+  </article>
+  <nav class="article-foot" aria-label="글 이동">
+    <a class="btn-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+    <a class="btn-back" href="fake-agent-skills.html">다음 글: 인기 1위 AI 스킬이 악성코드였다</a>
+  </nav>
+  <footer class="foot">
+    <div class="wrap"><p><a href="../index.html">coding-skill 메뉴판</a>의 뒷방.</p></div>
+  </footer>
+</main>
+</body>
+</html>
