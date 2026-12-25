@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>진짜처럼 대신 쓰는 게임 그래픽 용어 12 · 블로그</title>
+<meta name="description" content="노이즈, 노멀 맵, AO, 블룸, ACES 톤 매핑까지. AI에게 사실적인 3D 화면을 시킬 때 쓰는 용어 12개와 요청 문장, three.js r188에서 달라진 점.">
+<meta property="og:title" content="진짜처럼 대신 쓰는 게임 그래픽 용어 12">
+<meta property="og:description" content="그래픽 용어 12개 + AI 요청 문장 + three.js r188 코드">
+<meta name="theme-color" content="#A92812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8321A'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 18h8' stroke='%231A1410' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="sign">
+  <div class="wrap">
+    <h1 class="display">"진짜처럼" 대신 쓰는<br>그래픽 용어 12</h1>
+    <p class="lede">AI에게 "진짜처럼 만들어 줘"라고 해도 화면이 밋밋하다면, <strong>무엇을 넣을지</strong> 말하지 않아서다. 3D 게임 화면에 바로 쓰는 용어 12개와 요청 문장.</p>
+    <div class="tools">
+      <nav class="chips" aria-label="바로가기">
+        <a class="chip" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+        <a class="chip" href="../index.html">메뉴판으로</a>
+      </nav>
+    </div>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="main">
+  <article class="article">
+    <div class="prose">
+      <p class="lead-note">출처: 인스타그램 <a href="https://www.instagram.com/reel/DhYTV9Xo5b1/">밤달곰(@bamdalbear) 릴스</a>. 용어 12개와 순서는 릴스에서 가져왔고, 요청 문장과 구현 설명은 three.js r188(2026-12-21) 기준으로 새로 썼다. · 2026-12-26</p>
+
+      <h2>한 줄 요약</h2>
+      <p>"진짜처럼 만들어 줘"라고 하면 AI는 무엇을 고쳐야 할지 모른다. <strong>어디에, 무엇을</strong> 넣을지 용어로 짚어 주면 된다. 아래는 같은 장면이다. 첫 화면은 효과를 끈 것이고, 둘째 화면은 1, 3, 4, 5, 9, 11, 12번과 요철, 일반 안개를 켠 것이다.</p>
+      <figure>
+        <img src="img/graphics-terms-off.webp" width="1200" height="675" alt="효과를 끈 장면. 바닥은 단색이고 돌무더기, 파란 공, 간판이 그림자 없이 떠 있는 것처럼 보인다." decoding="async">
+        <figcaption>끔: 물체가 바닥에 붙어 보이지 않는다.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/graphics-terms-on.webp" width="1200" height="675" alt="효과를 켠 장면. 바닥에 결이 생기고 물체마다 그림자가 있으며, 간판 불빛이 번지고 공 가장자리에 빛 테두리가 있다." decoding="async" loading="lazy">
+        <figcaption>켬: 모델은 그대로 두고 재질, 빛, 후처리만 바꿨다. three.js r188로 직접 돌려 캡처했다.</figcaption>
+      </figure>
+
+      <h2>먼저 알아 둘 것: 예전 코드는 깨진다</h2>
+      <p>12월 21일에 나온 three.js r188에서 이 목록에 쓰던 예전 파일 몇 개가 <strong>삭제됐다</strong>. AI는 예전 예제를 보고 배웠기 때문에 아직 이 이름으로 코드를 쓸 수 있다.</p>
+      <ul>
+        <li><code>GTAOPass</code>, <code>SSAOPass</code>, <code>SAOPass</code>(4번 AO) → <code>WebGPURenderer</code>에서 <code>GTAONode</code>나 <code>SSAONode</code></li>
+        <li><code>SubsurfaceScatteringShader</code>(6번) → <code>WebGPURenderer</code>에서 <code>MeshSSSNodeMaterial</code></li>
+        <li><code>PCFSoftShadowMap</code>(5번) → <code>PCFShadowMap</code>. 이제 이쪽도 부드럽다. 예전 이름을 쓰면 경고가 나오고 자동으로 바뀐다.</li>
+      </ul>
+      <p><code>WebGPURenderer</code>는 WebGPU가 없는 브라우저에서 WebGL 2로 돌아간다. 위 장면도 WebGL 2로 강제해 돌려 봤는데 같은 화면이 나왔다. 이미 <code>WebGLRenderer</code>로 만든 게임이라면 버전을 r187에 묶어 두는 방법도 있다.</p>
+
+      <h2>표면: 1~3</h2>
+
+      <h3>1. 바닥에 얼룩과 결 (Procedural Noise, 절차적 노이즈)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 그림 파일 없이 계산으로 만든 불규칙한 무늬. 단색 바닥이 흙이나 돌처럼 보인다.</li>
+        <li><strong>AI에게:</strong> "흙바닥이 단색이라 밋밋해. Procedural Noise로 큰 얼룩과 잔결을 겹쳐 넣고, 같은 무늬가 반복되어 보이지 않게 해 줘."</li>
+        <li><strong>three.js:</strong> <code>mx_fractal_noise_float(positionWorld)</code> 값으로 두 색을 섞어 <code>colorNode</code>에 넣는다. <a href="https://threejs.org/examples/webgpu_procedural_texture.html">공식 예제</a></li>
+        <li><strong>주의:</strong> <code>positionWorld</code>는 바닥처럼 안 움직이는 것에만 쓴다. 움직이는 물체에 쓰면 무늬가 표면 위로 미끄러지므로 <code>positionLocal</code>로 바꾼다.</li>
+      </ul>
+
+      <h3>2. 바위 틈까지 울퉁불퉁하게 (Normal Mapping, 노멀 맵)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 표면이 빛을 받는 방향만 바꿔 요철이 있는 것처럼 보이게 한다. 폴리곤은 늘지 않는다.</li>
+        <li><strong>AI에게:</strong> "바위 표면에 Normal Mapping으로 갈라진 틈과 거친 결을 넣어 줘. 모델은 바꾸지 마."</li>
+        <li><strong>three.js:</strong> <code>material.normalMap</code>과 <code>normalScale</code>. 이미지가 없으면 1번 노이즈를 <code>bumpMap()</code>에 넣는다. 위 화면도 이 방법을 썼다. <a href="https://threejs.org/examples/webgl_materials_normalmap.html">공식 예제</a></li>
+        <li><strong>주의:</strong> 실제 모양은 그대로라 윤곽선은 여전히 매끈하다. 들어간 곳이 튀어나와 보이면 <code>normalScale</code>의 y 부호를 뒤집는다. 노멀 맵과 거칠기 맵에는 <code>SRGBColorSpace</code>를 지정하지 않는다.</li>
+      </ul>
+
+      <h3>3. 반들거리는 곳과 거친 곳 나누기 (Roughness Map, 거칠기 맵)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 0이면 거울처럼 매끈하고 1이면 무광이다. 한 물체 안에서도 부위마다 다르게 줄 수 있다.</li>
+        <li><strong>AI에게:</strong> "차체는 반들거리게, 범퍼와 흙 묻은 아래쪽은 거칠게 Roughness Map으로 나눠 줘."</li>
+        <li><strong>three.js:</strong> <code>material.roughnessMap</code>. 이미지의 초록 채널을 읽는다. <a href="https://threejs.org/examples/webgl_materials_car.html">자동차 예제</a></li>
+        <li><strong>주의:</strong> 비칠 주변 풍경이 없으면 차이가 잘 안 보인다. <code>scene.environment</code>에 환경맵을 같이 넣어 달라고 한다.</li>
+      </ul>
+
+      <h2>빛과 그림자: 4~6</h2>
+
+      <h3>4. 틈새와 구석을 어둡게 (Ambient Occlusion, 주변광 차폐)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 빛이 잘 못 들어가는 틈, 모서리, 물체와 바닥이 닿는 곳을 어둡게 한다. 물체가 떠 보이는 느낌이 줄어든다.</li>
+        <li><strong>AI에게:</strong> "돌 사이 틈과 물체가 바닥에 닿는 곳을 Ambient Occlusion으로 어둡게 해 줘."</li>
+        <li><strong>three.js:</strong> <code>GTAONode</code>의 <code>ao()</code>. <a href="https://threejs.org/examples/webgpu_postprocessing_ao.html">공식 예제</a></li>
+        <li><strong>주의:</strong> r188부터 AO가 전보다 약하게 나온다. 직접 돌려 보니 기본값으로는 차이가 작았다. 약하면 <code>scale</code>을 올린다. <code>WebGLRenderer</code>를 계속 쓴다면 미리 구운 <code>aoMap</code>을 쓴다.</li>
+      </ul>
+
+      <h3>5. 빛 방향대로 부드러운 그림자 (Soft Directional Shadows)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 해처럼 한 방향에서 오는 빛의 그림자. 가장자리가 살짝 흐려야 자연스럽다.</li>
+        <li><strong>AI에게:</strong> "해가 왼쪽 위에 있어. Soft Directional Shadows로 모든 물체에 부드러운 그림자를 만들어 줘."</li>
+        <li><strong>three.js:</strong> <code>DirectionalLight.castShadow</code>와 <code>shadow.radius</code>. 넓은 맵은 가까운 곳과 먼 곳을 나눠 그리는 CSM을 쓴다. <a href="https://threejs.org/examples/webgpu_shadowmap_csm.html">CSM 예제</a></li>
+        <li><strong>주의:</strong> 그림자 영역 기본값은 <strong>가로세로 10(three.js 단위)</strong>뿐이다. 멀리 있는 물체의 그림자가 안 보이면 대부분 이것 때문이다. <code>shadow.camera</code>의 left, right, top, bottom을 넓힌다.</li>
+      </ul>
+
+      <h3>6. 빛이 속까지 비쳐 보이게 (Subsurface Scattering, 표면하 산란)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 빛이 얇은 물체 속으로 들어갔다 퍼져 나오는 효과. 햇빛을 등진 단풍잎, 귀, 양초에서 보인다.</li>
+        <li><strong>AI에게:</strong> "해를 등진 단풍잎이 환하게 비쳐 보이게 Subsurface Scattering을 넣어 줘."</li>
+        <li><strong>three.js:</strong> <code>MeshSSSNodeMaterial</code>의 <code>thicknessColorNode</code>. <a href="https://threejs.org/examples/webgpu_materials_sss.html">공식 예제</a></li>
+        <li><strong>주의:</strong> 공식 문서에 실험 기능이라고 적혀 있다. 빛이 물체 <strong>뒤에서</strong> 올 때 티가 난다.</li>
+      </ul>
+
+      <h2>물: 7~8</h2>
+
+      <h3>7. 물 위에 풍경이 비치게 (Planar Reflection, 평면 반사)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 평평한 면을 거울로 보고 장면을 뒤집어 한 번 더 그린다. 웅덩이나 잔잔한 호수에 맞다.</li>
+        <li><strong>AI에게:</strong> "길 위 웅덩이에 가게 간판과 하늘이 Planar Reflection으로 비치게 해 줘. 반사 해상도는 절반으로."</li>
+        <li><strong>three.js:</strong> <code>reflector({ resolutionScale: 0.5 })</code>. <code>WebGLRenderer</code>에서는 <code>Reflector</code>. <a href="https://threejs.org/examples/webgpu_reflection.html">공식 예제</a></li>
+        <li><strong>주의:</strong> 장면을 한 번 더 그리므로 무겁다. 웅덩이마다 따로 만들지 말고, 높이가 같으면 하나로 합친다.</li>
+      </ul>
+
+      <h3>8. 물결 빛무늬가 일렁이게 (Water Caustics, 커스틱)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 물을 통과한 빛이 바닥에 모여 만드는 그물 모양 빛. 얕은 물이나 수영장 바닥에서 보인다.</li>
+        <li><strong>AI에게:</strong> "얕은 물 바닥에 Water Caustics 빛무늬가 천천히 일렁이게 해 줘. 물 밖 땅에는 나오면 안 돼."</li>
+        <li><strong>three.js:</strong> 바로 쓰는 클래스는 없다. <a href="https://threejs.org/examples/webgpu_caustics.html">공식 예제</a>는 유리 오리의 그림자에 커스틱 무늬를 입히는 방식이다.</li>
+        <li><strong>주의:</strong> 게임에서는 정확히 계산하기보다 무늬 이미지 두 장을 다른 속도로 흘려 겹치는 방법을 많이 쓴다. "가벼운 방식으로"라고 덧붙이면 된다.</li>
+      </ul>
+
+      <h2>테두리, 공기, 화면: 9~12</h2>
+
+      <h3>9. 가장자리에 빛 테두리 (Fresnel Rim Light, 프레넬 림 라이트)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 비스듬히 보이는 가장자리일수록 밝게 한다. 어두운 배경에서 캐릭터가 또렷해진다.</li>
+        <li><strong>AI에게:</strong> "뒤에서 노을을 받는 것처럼 오토바이 탄 사람 가장자리에 주황색 Fresnel Rim Light를 넣어 줘."</li>
+        <li><strong>three.js:</strong> 아래 두 줄이면 된다. <code>pow</code> 값이 클수록 테두리가 얇다.</li>
+        <li><strong>주의:</strong> 세게 넣으면 플라스틱처럼 보인다. 납작한 면이 많은 상자 모양에는 잘 안 맞는다.</li>
+      </ul>
+<pre class="wrap-pre"><code>import { float, color, normalView, positionViewDirection } from 'three/tsl';
+
+const rim = float(1).sub(normalView.dot(positionViewDirection).saturate()).pow(3);
+material.emissiveNode = color(0xffb27a).mul(rim).mul(0.9);</code></pre>
+
+      <h3>10. 빛줄기가 보이는 안개 (Volumetric Fog, 볼류메트릭 포그)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 안개 속 빛과 그림자를 계산해 나무 사이로 빛줄기가 보이게 한다.</li>
+        <li><strong>AI에게:</strong> "아침 숲처럼 나무 사이로 빛줄기가 보이게 Volumetric Fog를 깔아 줘. 거리에 따라 흐려지기만 하는 기본 Fog 말고."</li>
+        <li><strong>three.js:</strong> <code>godrays()</code>나 볼륨 조명. <a href="https://threejs.org/examples/webgpu_postprocessing_godrays.html">빛줄기 예제</a>, <a href="https://threejs.org/examples/webgpu_volume_lighting.html">볼륨 조명 예제</a></li>
+        <li><strong>주의:</strong> <code>FogExp2</code>는 멀수록 색을 섞을 뿐이라 빛줄기가 안 생긴다. <code>godrays()</code>는 그림자가 켜져 있어야 하고, 방향광과 점광원만 된다.</li>
+      </ul>
+
+      <h3>11. 간판 불빛이 번지게 (Emissive Bloom, 발광 블룸)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 아주 밝은 부분의 빛이 주변으로 번진다. 네온사인, 전조등, 용암에 쓴다.</li>
+        <li><strong>AI에게:</strong> "간판 글자와 전조등만 Emissive Bloom으로 번지게 해 줘. 하늘이나 흰 벽은 번지면 안 돼."</li>
+        <li><strong>three.js:</strong> <code>emissiveIntensity</code>를 1보다 크게 하고 <code>bloom()</code>을 더한다. <code>WebGLRenderer</code>에서는 <code>UnrealBloomPass</code>. <a href="https://threejs.org/examples/webgpu_postprocessing_bloom_emissive.html">발광 부분만 번지는 예제</a></li>
+        <li><strong>주의:</strong> <code>bloom()</code>은 기준값(threshold)이 0이라 그대로 쓰면 <strong>화면 전체가 뿌예진다</strong>. 1 근처로 올리거나 발광 부분만 따로 넘긴다.</li>
+      </ul>
+
+      <h3>12. 영화 필름처럼 밝기 맞추기 (ACES Filmic Tone Mapping, 필름 톤 매핑)</h3>
+      <ul>
+        <li><strong>무엇:</strong> 화면이 표현할 수 있는 것보다 밝은 빛을 자연스럽게 눌러 준다. 밝은 곳이 하얗게 날아가지 않는다.</li>
+        <li><strong>AI에게:</strong> "ACES Filmic Tone Mapping을 켜고, 노출은 노을 장면에 맞게 조절해 줘."</li>
+        <li><strong>three.js:</strong> <code>renderer.toneMapping = THREE.ACESFilmicToneMapping</code>. 기본값은 꺼짐이다. <a href="https://threejs.org/examples/webgl_tonemapping.html">방식별 비교 예제</a></li>
+        <li><strong>주의:</strong> <code>WebGLRenderer</code>에서 <code>EffectComposer</code>를 쓰면 이 설정만으로는 적용되지 않는다. 맨 끝에 <code>OutputPass</code>를 넣어야 한다. 색이 틀어져 보이면 <code>AgXToneMapping</code>과 비교해 본다.</li>
+      </ul>
+
+      <h2>무엇부터 넣을까</h2>
+      <p>릴스에는 순서가 없어서 내 기준으로 정했다. <strong>그림자(5)와 톤 매핑(12)</strong>은 장면 전체에 한 번에 걸리므로 먼저 한다. 그다음 AO(4), 바닥과 바위 표면(1, 2), 빛 번짐(11) 순서로 간다. 반사(7)와 빛줄기 안개(10)는 무거우니 꼭 필요한 장면에만 쓴다.</p>
+      <p>아래는 4, 5, 11, 12번을 한꺼번에 켜는 코드다. three.js r188에서 오류 없이 도는 것을 확인했다.</p>
+      <pre class="wrap-pre"><code>import * as THREE from 'three/webgpu';
+import { pass, mrt, normalView, screenUV, builtinAOContext } from 'three/tsl';
+import { ao } from 'three/addons/tsl/display/GTAONode.js';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+
+// renderer = new THREE.WebGPURenderer({ antialias: true })
+// sun = new THREE.DirectionalLight(...)
+
+// 12. 톤 매핑
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+
+// 5. 부드러운 그림자 (물체마다 castShadow, receiveShadow도 켜기)
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.radius = 3;
+sun.shadow.normalBias = 0.03;
+Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 });
+
+// 4. 틈새 어둡게 (AO)
+const prePass = pass(scene, camera);
+prePass.transparent = false;
+prePass.setMRT(mrt({ output: normalView }));
+const aoPass = ao(prePass.getTextureNode('depth'), prePass.getTextureNode(), camera);
+const scenePass = pass(scene, camera);
+scenePass.contextNode = builtinAOContext(aoPass.getTextureNode().sample(screenUV).r);
+
+// 11. 빛 번짐 (세기 0.5, 반경 0.4, 밝기 1 넘는 곳만)
+const sceneColor = scenePass.getTextureNode('output');
+const pipeline = new THREE.RenderPipeline(renderer);
+pipeline.outputNode = sceneColor.add(bloom(sceneColor, 0.5, 0.4, 1));
+
+renderer.setAnimationLoop(() =&gt; pipeline.render());</code></pre>
+
+      <h2>복사용 프롬프트</h2>
+      <pre class="wrap-pre"><code>이 three.js 장면을 더 사실적으로 만들어 줘. 한 번에 다 넣지 말고, 하나 넣을 때마다 켜고 끈 화면을 캡처해서 비교해 줘.
+
+먼저 설치된 three.js 버전을 확인해. r188 이상이면 GTAOPass, SSAOPass, SubsurfaceScatteringShader는 삭제됐으니 쓰지 말고, WebGPURenderer와 TSL로 만들어 줘.
+
+순서:
+1. Soft Directional Shadows: 해 방향대로 부드러운 그림자. 화면에 보이는 범위까지 그림자 영역을 넓혀 줘.
+2. ACES Filmic Tone Mapping: 밝은 곳이 하얗게 날아가지 않게.
+3. Ambient Occlusion: 바위 틈과 물체가 바닥에 닿는 곳을 어둡게.
+4. Procedural Noise + Normal Mapping: 바닥과 바위에 얼룩, 결, 요철.
+5. Emissive Bloom: 간판과 전조등만 번지게. 화면 전체가 뿌예지면 안 돼.
+
+효과마다 켜고 끄는 스위치를 만들고, 프레임이 얼마나 떨어지는지도 알려 줘.</code></pre>
+
+      <h2>참고</h2>
+      <ul>
+        <li><a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide">three.js Migration Guide</a> — 187 → 188에 삭제된 파일 목록이 있다.</li>
+        <li><a href="https://github.com/mrdoob/three.js/releases/tag/r188">three.js r188 릴리스 노트</a></li>
+        <li><a href="motion-design-terms.html">바이브코딩용 모션디자인 용어 5</a> — 화면 움직임을 시킬 때 쓰는 용어.</li>
+      </ul>
+    </div>
+  </article>
+  <nav class="article-foot" aria-label="글 이동">
+    <a class="btn-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+    <a class="btn-back" href="vue-front-2023.html">다음 글: 2023년 Vue에서 막혔던 것들</a>
+  </nav>
+  <footer class="foot">
+    <div class="wrap"><p><a href="../index.html">coding-skill 메뉴판</a>의 뒷방.</p></div>
+  </footer>
+</main>
+</body>
+</html>

@@ -54,6 +54,9 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .prose pre.wrap-pre code{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .prose small{color:var(--ink-2);font-size:13px;font-variant-numeric:tabular-nums}
 .prose blockquote{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--dot);color:var(--ink-2)}
+.prose figure{margin:18px 0 0}
+.prose img{display:block;width:100%;height:auto;border-radius:8px}
+.prose figcaption{margin-top:8px;font-size:14px;color:var(--ink-2)}
 .prose hr{margin:34px 0 0;border:0;border-top:1px dashed var(--dot)}
 .prose table{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:15px}
 .prose th,.prose td{text-align:left;padding:8px 10px;border-bottom:1px dashed var(--dot);vertical-align:top}
