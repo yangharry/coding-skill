@@ -243,6 +243,10 @@ const MENU = [
       { name: 'Nex N3-266B-Base', url: 'https://github.com/sii-nex/Nex-N3-266B-Base', desc: '상하이 SII가 공개한 266B(활성 13B) MoE 베이스 모델, 1M 컨텍스트. 학습 데이터 5천억 토큰과 처리 과정까지 공개. 지시 학습·안전 정렬 전이라 바로 대화용으로 쓰긴 어렵고 추가 학습용.'},
       { name: 'TimesFM', cmd: 'pip install timesfm[torch]', url: 'https://github.com/google-research/timesfm', desc: 'Google Research의 시계열 예측 기반 모델. 주가·매출·수면 점수처럼 시간순으로 쌓인 숫자를 따로 학습시키지 않고 바로 예측하고, 값 하나가 아니라 분위수로 낙관~비관 범위를 같이 줌. 3.0은 여러 변수를 함께 예측. BigQuery의 AI.FORECAST 한 줄이나 BigQuery에 연결한 Google 시트에서 코드 없이도 사용. 코드와 2.5까지 가중치는 Apache-2.0, 3.0 가중치는 비상업 라이선스(상업용은 Google Cloud 경유).' }
     ]},
+    { name: '기기 제어', items: [
+      { name: 'agent-galaxy', cmd: 'agent-galaxy setup claude', url: 'https://github.com/axwith/agent-galaxy', desc: '에이전트가 갤럭시 같은 실제 안드로이드 폰(11 이상)을 보고 누르고 한글까지 입력하게 하는 도구. 맥에서 USB나 무선 adb로 연결하고 폰에는 앱을 안 깔아도 됨. 여러 단계를 스크립트 하나로 묶어 한 번에 실행해 빠름. 기본은 읽기 전용이고, 송금·결제·삭제·전송 버튼은 승인해야 누르며 금융·인증 앱은 막음. 설치에 Rust 필요. MIT.' },
+      { name: 'iphone-cli', cmd: 'iph setup', url: 'https://github.com/HyunSeob/iphone-cli', desc: '에이전트가 실제 아이폰의 화면 구조를 읽고 누르고 입력하게 하는 CLI·MCP 서버. Xcode나 개발자 서명 없이 맥과 Windows에서 USB나 Wi-Fi로 연결. iOS 27 이상만 되고 아이폰에서 개발자 모드를 켜야 함. 결제·송금·주문 버튼도 가리지 않고 누르므로, 누르기 전에 묻도록 에이전트에 따로 정해 두고 쓸 것. MIT.' }
+    ]},
     { name: 'AI 앱 빌더', items: [
       { name: 'Dify', url: 'https://github.com/langgenius/dify', desc: '에이전트 워크플로와 RAG 앱을 화면에서 끌어다 놓기로 만드는 플랫폼. 여러 모델과 도구를 붙여 바로 배포.' },
       { name: 'Langflow', url: 'https://github.com/langflow-ai/langflow', desc: 'AI 에이전트와 자동화 흐름을 블록 연결로 만들고 API로 내보내는 도구.' },
