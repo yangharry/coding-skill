@@ -62,6 +62,28 @@ code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .prose th,.prose td{text-align:left;padding:8px 10px;border-bottom:1px dashed var(--dot);vertical-align:top}
 .prose thead th{border-bottom:3px solid var(--ink);font-weight:800}
 .prose .lead-note{margin:0 0 4px;font-size:14px;color:var(--ink-2)}
+/* ---- interactive figure ---- */
+.lab{margin:18px 0 0;padding:16px;background:var(--plate-2);border-radius:8px}
+.lab-ctl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.lab-ctl label{font-weight:800;font-variant-numeric:tabular-nums}
+.lab-ctl output{display:inline-block;min-width:2.4em}
+.lab-ctl input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--stamp)}
+.lab-check{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px}
+.lab-check input{width:20px;height:20px;margin:0;accent-color:var(--stamp)}
+.lab :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.prose .lab-out{margin:8px 0 0;min-height:3.4em}
+.lab-out span{display:block;color:var(--ink-2);font-size:14px}
+.lab-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.prose .lab-figs figure{margin:6px 0 0}
+.lab svg{display:block;width:100%;height:auto;background:var(--plate);border-radius:8px}
+.lab svg text{font-size:13px;fill:var(--ink-2)}
+.lab .grid{stroke:var(--dot);stroke-width:1;stroke-dasharray:2 4}
+.lab .goal{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}
+.lab .axis{stroke:var(--ink);stroke-width:2}
+.lab .bad{fill:var(--stamp);opacity:.12}
+.lab .curve{fill:none;stroke:var(--stamp);stroke-width:2.5;stroke-linejoin:round}
+.lab .pole{stroke:var(--stamp);stroke-width:3.5;stroke-linecap:round}
+
 .article-foot{max-width:760px;margin:24px auto 0;display:flex;gap:8px;flex-wrap:wrap}
 .btn-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--on-wall);border-radius:999px;color:var(--on-wall);text-decoration:none;font-weight:800;transition:background-color .2s,color .2s,border-color .2s}
 .btn-back:hover{background:var(--mustard);border-color:var(--mustard);color:var(--mustard-ink)}
