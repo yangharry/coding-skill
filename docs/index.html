@@ -224,7 +224,8 @@ const MENU = [
       { name: 'yt-dlp', url: 'https://github.com/yt-dlp/yt-dlp', desc: 'YouTube를 비롯한 수많은 사이트에서 영상, 오디오, 자막을 내려받는 명령줄 다운로더.' },
       { name: 'Crawl4AI', url: 'https://github.com/unclecode/crawl4ai', desc: '웹사이트를 LLM이 읽기 좋은 마크다운과 구조화 데이터로 긁어 오는 오픈소스 크롤러. 직접 설치하면 무료, 호스팅 API는 따로 있음.' },
       { name: 'Maxun', url: 'https://github.com/getmaxun/maxun', desc: '코드 없이 화면을 눌러 가며 웹사이트를 API처럼 긁어 오는 노코드 스크래퍼. 수집, 자동화, 모니터링까지.' },
-      { name: 'Browser Use', url: 'https://github.com/browser-use/browser-use', desc: 'AI 에이전트가 브라우저를 직접 클릭하고 입력하게 해 주는 오픈소스 라이브러리. 봇 차단을 피하는 클라우드 브라우저도 제공.' }
+      { name: 'Browser Use', url: 'https://github.com/browser-use/browser-use', desc: 'AI 에이전트가 브라우저를 직접 클릭하고 입력하게 해 주는 오픈소스 라이브러리. 봇 차단을 피하는 클라우드 브라우저도 제공.' },
+      { name: 'firecrawl-blood', url: 'https://github.com/firecrawl/firecrawl-blood', desc: '웹페이지를 AI가 읽기 좋은 마크다운으로 바꾸는 Firecrawl Local을 Blood 언어로 다시 만든 실험판. 내 컴퓨터에 저장된 페이지 1,000장 실측 1.4초·51MB로 공식 Rust판(16초·600MB)보다 훨씬 빠르지만, 실제 웹에서는 인터넷 속도에 묶여 거의 비김. 자바스크립트로 그리는 페이지는 못 읽으니 그때는 공식판(cargo install firecrawl-local). 막힌 페이지는 주소를 Firecrawl 클라우드로 보내므로 싫으면 FIRECRAWL_CLOUD=off. 보안 연결 코드가 검증을 안 받아 공개 페이지에만 쓸 것. AGPL-3.0.' }
     ]},
     { name: 'AI 도구', items: [
       { name: 'Strata', url: 'https://github.com/Niko1221/Strata', desc: '큰 AI 모델을 소비자 하드웨어(GPU·RAM·CPU)에 나눠 올려 로컬에서 돌리는 추론 엔진. Qwen4-35B가 6GB VRAM부터 실행 가능. OpenAI·Anthropic 호환 API로 Claude Code·Codex 연결.' },
@@ -241,7 +242,8 @@ const MENU = [
     ]},
     { name: 'AI 모델', items: [
       { name: 'Nex N3-266B-Base', url: 'https://github.com/sii-nex/Nex-N3-266B-Base', desc: '상하이 SII가 공개한 266B(활성 13B) MoE 베이스 모델, 1M 컨텍스트. 학습 데이터 5천억 토큰과 처리 과정까지 공개. 지시 학습·안전 정렬 전이라 바로 대화용으로 쓰긴 어렵고 추가 학습용.'},
-      { name: 'TimesFM', cmd: 'pip install timesfm[torch]', url: 'https://github.com/google-research/timesfm', desc: 'Google Research의 시계열 예측 기반 모델. 주가·매출·수면 점수처럼 시간순으로 쌓인 숫자를 따로 학습시키지 않고 바로 예측하고, 값 하나가 아니라 분위수로 낙관~비관 범위를 같이 줌. 3.0은 여러 변수를 함께 예측. BigQuery의 AI.FORECAST 한 줄이나 BigQuery에 연결한 Google 시트에서 코드 없이도 사용. 코드와 2.5까지 가중치는 Apache-2.0, 3.0 가중치는 비상업 라이선스(상업용은 Google Cloud 경유).' }
+      { name: 'TimesFM', cmd: 'pip install timesfm[torch]', url: 'https://github.com/google-research/timesfm', desc: 'Google Research의 시계열 예측 기반 모델. 주가·매출·수면 점수처럼 시간순으로 쌓인 숫자를 따로 학습시키지 않고 바로 예측하고, 값 하나가 아니라 분위수로 낙관~비관 범위를 같이 줌. 3.0은 여러 변수를 함께 예측. BigQuery의 AI.FORECAST 한 줄이나 BigQuery에 연결한 Google 시트에서 코드 없이도 사용. 코드와 2.5까지 가중치는 Apache-2.0, 3.0 가중치는 비상업 라이선스(상업용은 Google Cloud 경유).' },
+      { name: 'LocateAnything', url: 'https://github.com/NVlabs/Eagle/tree/main/Embodied', desc: '사진이나 화면에서 말로 설명한 물건·버튼·글자를 찾아 네모 상자로 표시하는 NVIDIA의 3B 모델. 좌표를 하나씩 쓰지 않고 상자를 통째로 예측해 H100에서 초당 12.7개로 Qwen3-VL(1.1개)보다 빠름(NVIDIA 측정). 코드는 Apache-2.0이지만 모델은 연구·평가용만 되고 상업적 사용 금지. Mac에서도 mlx-vlm 변환판으로 돌아가지만, 빠른 모드가 같은 상자를 끝없이 반복해 일반 모드로 써야 함.' }
     ]},
     { name: '기기 제어', items: [
       { name: 'agent-galaxy', cmd: 'agent-galaxy setup claude', url: 'https://github.com/axwith/agent-galaxy', desc: '에이전트가 갤럭시 같은 실제 안드로이드 폰(11 이상)을 보고 누르고 한글까지 입력하게 하는 도구. 맥에서 USB나 무선 adb로 연결하고 폰에는 앱을 안 깔아도 됨. 여러 단계를 스크립트 하나로 묶어 한 번에 실행해 빠름. 기본은 읽기 전용이고, 송금·결제·삭제·전송 버튼은 승인해야 누르며 금융·인증 앱은 막음. 설치에 Rust 필요. MIT.' },
