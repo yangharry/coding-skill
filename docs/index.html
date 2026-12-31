@@ -272,6 +272,7 @@ const MENU = [
     { name: 'Claude Code 기능', items: [
       { name: 'advisor', cmd: '/advisor opus', url: 'https://code.claude.com/docs/ko/advisor', desc: 'Claude Code에 들어 있는 실험 기능. Sonnet이 코드를 짜고, 계획을 세울 때·같은 오류가 반복될 때·끝내기 전 확인에만 Opus에 물어봐 비싼 모델 사용량을 줄임. Bedrock 등 일부 환경에선 안 됨.' },
       { name: 'Superpowers', cmd: '/plugin install superpowers@claude-plugins-official', url: 'https://github.com/obra/superpowers', desc: 'Claude가 바로 코드를 짜지 않고 일하는 순서를 지키게 하는 스킬 묶음 플러그인. 원하는 걸 먼저 묻고(brainstorming), 2~5분짜리 작은 단계로 계획을 쪼개고(writing-plans), 테스트부터 만들어 통과할 때까지 고치고(TDD), 단계마다 스스로 검토·검증한 뒤에야 끝났다고 함. 원인 모를 버그 추적, git worktree, 서브에이전트 분업 스킬도 포함. Anthropic 공식 플러그인 장터에 등록, 별 34만. MIT.' },
+      { name: 'addyosmani/agent-skills', cmd: 'npx skills add addyosmani/agent-skills', url: 'https://github.com/addyosmani/agent-skills', desc: 'Google Chrome 팀에서 웹 성능을 알려 온 Addy Osmani가 만든 개발 전 과정 스킬 26개. 기획서 쓰기, 작업 쪼개기, 구현, 테스트, 리뷰, 출시까지 단계마다 지킬 기준을 정해 줌. 플러그인으로 깔면 /spec, /plan, /ship과 속도를 재고 고치는 /webperf 같은 명령 10개도 생김. Superpowers와 하는 일이 많이 겹쳐서 둘 중 하나만 켜는 게 좋음. MIT.' },
       { name: 'UFE', cmd: 'npx skills add Miyamoto-Renya/UFE', url: 'https://github.com/Miyamoto-Renya/UFE', desc: '에이전트가 코드를 짤 때 다섯 가지 원칙을 지키게 하는 스킬. 논문과 검증된 라이브러리부터 찾기, 하드코딩과 땜질 if 대신 일반 구조로 풀기, 임시 코드 없이 가장 어려운 핵심부터 완성하기, 실패해도 상태가 깨지지 않게 하기, 반례로 확인하고 끝내기 전 한 번 더 검토하기. SKILL.md 한 장짜리 글이라 실행되는 코드는 없음. 프로토타입과 단계별 개발을 금지하고 모든 코드 작업에 켜지므로, 가볍게 시험하는 작업이나 Superpowers의 테스트 우선 방식과 부딪힐 수 있음. 2026-12-21 공개. README에 MIT로 표기.' }
     ]},
     { name: '코드 이해', items: [
@@ -292,7 +293,8 @@ const MENU = [
       { name: 'Stop Artex Against', cmd: 'python3 tools/artex_hunt.py access.log', url: 'https://github.com/JoasASantos/Stop-Artex-Against', desc: 'ARTEX 같은 AI 자동 해킹 도구에 대비하는 방어 자료 모음. PROMPT.md를 Claude Code에 붙여 넣으면 내 환경을 10개 영역으로 나눠 읽기 전용으로 점검하고 대책을 정리해 줌. artex_hunt.py는 웹 서버 접속 로그에서 AI 공격 흔적을 찾고, 모의 공격 로그로 어느 단계를 놓치는지 점수표도 볼 수 있음. nginx·Apache 등 웹 서버 설정, 미끼 서버, 탐지 규칙 포함. 차단 목록은 파일로만 만들어 주고 적용은 사람이 함. Python 3.9 이상, MIT. 내가 관리하는 서버에만 쓰는 도구.' }
     ]},
     { name: '웹 개발', items: [
-      { name: 'Modern Web Guidance', cmd: 'legacy-scan', url: 'https://github.com/GoogleChrome/modern-web-guidance', desc: 'Chrome 팀이 만든 웹 최신 방식 가이드 스킬. 에이전트가 옛날식 자바스크립트 대신 브라우저 내장 기능을 쓰게 하고, legacy-scan으로 낡은 코드를 찾아 줌. Node.js 22 이상, 익명 사용 정보 전송은 끌 수 있음.' }
+      { name: 'Modern Web Guidance', cmd: 'legacy-scan', url: 'https://github.com/GoogleChrome/modern-web-guidance', desc: 'Chrome 팀이 만든 웹 최신 방식 가이드 스킬. 에이전트가 옛날식 자바스크립트 대신 브라우저 내장 기능을 쓰게 하고, legacy-scan으로 낡은 코드를 찾아 줌. Node.js 22 이상, 익명 사용 정보 전송은 끌 수 있음.' },
+      { name: 'vercel-labs/agent-skills', cmd: 'npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill web-design-guidelines', url: 'https://github.com/vercel-labs/agent-skills', desc: 'Vercel 공식 스킬 9개. vercel-react-best-practices는 React·Next.js가 느려지는 원인을 영향이 큰 순서로 정리한 규칙 70개로 코드를 고치고, web-design-guidelines는 화면 코드의 접근성과 사용성을 파일과 줄 번호로 짚어 줌. 배포, 비용 줄이기, 화면 전환 스킬도 있음. 이름을 베낀 가짜가 있었으니 꼭 이 저장소에서 설치. MIT.' }
     ]},
     { name: '앱·사이트 복제', items: [
       { name: 'Craft Anything', url: 'https://github.com/storytold/craft-anything', desc: '웹사이트·앱·게임을 가리키면 실제 검사 도구로 작동 방식을 분석하고, 코딩 에이전트가 내 버전을 새로 만든 뒤 원본과 비교해 다듬는 Rust 엔진. 데스크톱 앱과 CLI·MCP 도구 제공. 남의 디자인·상표를 그대로 상업적으로 쓰면 문제가 될 수 있음.' },
