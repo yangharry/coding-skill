@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시스템 설계 7단계, 언제 다음으로 넘어갈까 · 블로그</title>
+<meta name="description" content="서버 한 대에서 로드밸런서, 캐시, 큐, CDN, 복제본, 샤드까지 커지는 7단계. 단계마다 넘어갈 신호와 새로 생기는 문제, 작은 서비스에 맞는 순서, 지역별 지연 실측.">
+<meta property="og:title" content="시스템 설계 7단계, 언제 다음으로 넘어갈까">
+<meta property="og:description" content="부품마다 문제를 하나 풀고 새 문제를 하나 만든다. 넘어갈 신호와 작은 서비스에 맞는 순서.">
+<meta name="theme-color" content="#A92812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8321A'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 18h8' stroke='%231A1410' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="sign">
+  <div class="wrap">
+    <h1 class="display">시스템 설계<br>7단계</h1>
+    <p class="lede">서버 한 대가 수백만 명을 받기까지 붙는 부품 7가지. 언제 붙이고, 붙이면 무엇이 새로 골치 아파지는지 정리했다.</p>
+    <div class="tools">
+      <nav class="chips" aria-label="바로가기">
+        <a class="chip" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+        <a class="chip" href="../index.html">메뉴판으로</a>
+      </nav>
+    </div>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="main">
+  <article class="article">
+    <div class="prose">
+      <p class="lead-note">출처: 인스타그램 <a href="https://www.instagram.com/reel/DgfQhtjAQ05/">@algorithmswithpeterbackup 릴스</a> "The 7 levels of system design". 7단계는 영상에서 가져왔다. 넘어갈 신호, 새로 생기는 문제, 실측은 따로 더했다. · 2027-01-01</p>
+
+      <h2>한 줄 요약</h2>
+      <p>서비스가 커지면 서버 한 대에서 시작해 부품을 하나씩 붙인다. 부품마다 <strong>문제를 하나 풀고 새 문제를 하나 만든다</strong>. 그래서 미리 다 붙이지 않고, 신호가 보일 때 하나만 붙인다.</p>
+
+      <h2>영상의 7단계</h2>
+      <table>
+        <thead><tr><th>단계</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td>1. 서버 한 대</td><td>코드, DB, 파일을 한곳에 둔다</td></tr>
+          <tr><td>2. DB 분리</td><td>DB에 전용 서버를 준다</td></tr>
+          <tr><td>3. 로드밸런서</td><td>앱을 5벌 띄우고, 한가한 쪽으로 요청을 보낸다</td></tr>
+          <tr><td>4. 캐시</td><td>자주 묻는 답을 메모리에 둔다</td></tr>
+          <tr><td>5. 큐</td><td>이메일, 사진 처리처럼 느린 일은 뒤로 미룬다</td></tr>
+          <tr><td>6. CDN</td><td>이미지 복사본을 세계 곳곳에 둔다</td></tr>
+          <tr><td>7. 복제본과 샤드</td><td>읽기는 복사본이 맡고, 그래도 넘치면 데이터를 여러 대로 나눈다</td></tr>
+        </tbody>
+      </table>
+      <p>영상도 마지막에 첫날부터 7개를 다 만들지 말라고 한다. 그런데 <strong>언제 다음 단계로 가는지</strong>는 말해 주지 않는다.</p>
+
+      <h2>언제 넘어가고, 무엇이 새로 생기나</h2>
+      <table>
+        <thead><tr><th>붙일 것</th><th>넘어갈 신호</th><th>새로 생기는 문제</th></tr></thead>
+        <tbody>
+          <tr><td>DB 분리</td><td>앱과 DB가 CPU나 메모리를 서로 뺏는다</td><td>둘이 멀면 조회마다 느려진다</td></tr>
+          <tr><td>로드밸런서</td><td>앱 서버 CPU가 꽉 찬다. 배포할 때마다 끊긴다</td><td>서버 메모리에 둔 로그인과 올린 파일이 다른 서버에는 없다</td></tr>
+          <tr><td>캐시</td><td>같은 조회가 반복되고, 잠깐 옛값이 보여도 된다</td><td>옛값이 보이고, 만료 순간 DB로 몰린다</td></tr>
+          <tr><td>큐</td><td>사용자가 메일 발송이나 사진 처리를 기다린다</td><td>같은 일이 두 번 실행될 수 있다</td></tr>
+          <tr><td>CDN</td><td>이미지가 느리거나 전송 요금이 크다</td><td>바꾼 파일이 바로 안 보인다. 파일 이름에 버전을 넣는다</td></tr>
+          <tr><td>복제본</td><td>색인과 캐시를 고쳐도 읽기가 DB를 채운다</td><td>방금 쓴 글이 새로고침하면 안 보일 수 있다</td></tr>
+          <tr><td>샤드</td><td>쓰기나 용량이 DB 한 대의 한계에 닿는다</td><td>여러 대에 걸친 조회와 이사가 어렵다</td></tr>
+        </tbody>
+      </table>
+      <p>로드밸런서를 붙일 때는 <strong>DB 연결 수</strong>도 같이 센다. 앱 5벌이 연결을 20개씩 잡으면 100개다. PostgreSQL의 기본 한도가 보통 100개라 여기서 바로 막힌다.</p>
+
+      <h2>작은 서비스는 순서가 다르다</h2>
+
+      <h3>1. 단계를 올리기 전에 지금 단계를 고친다</h3>
+      <p>1단계는 생각보다 오래간다. CPU 1개짜리 서버 한 대로 동시 접속 64,000명을 버틴 기록도 있다. 평범한 Node.js 서버도 색인, 연결 재사용, 저장 방식을 고치니 초당 22건이 13,000건이 됐다. <a href="twelve-dollar-server.html">12달러 서버 글</a>에 과정이 있다.</p>
+
+      <h3>2. 2단계와 6단계는 이미 끝나 있을 수 있다</h3>
+      <p>Vercel이나 Cloudflare Pages에 올렸다면 CDN은 이미 쓰고 있다. Supabase를 쓴다면 DB도 분리돼 있다. 이때 확인할 것은 <strong>앱과 DB 사이의 거리</strong>다.</p>
+      <p>Vercel의 서버 코드는 따로 정하지 않으면 <strong>미국 워싱턴</strong>에서 실행된다. 한국에서 각 지역의 AWS 서버에 연결하는 데 걸린 시간을 쟀다.</p>
+      <table>
+        <thead><tr><th>어디까지</th><th>연결 한 번</th></tr></thead>
+        <tbody>
+          <tr><td>서울</td><td>19ms</td></tr>
+          <tr><td>도쿄</td><td>49ms</td></tr>
+          <tr><td>미국 동부</td><td><strong>200ms</strong></td></tr>
+          <tr><td>아일랜드</td><td>294ms</td></tr>
+        </tbody>
+      </table>
+      <p>DB는 서울에 있는데 서버 코드가 워싱턴에서 돌면 조회할 때마다 이 거리를 오간다. 차례로 5번 조회하면 그것만 약 1초다. 캐시를 붙이기 전에 지역부터 맞춘다. DB가 서울이라면 이렇게 한다.</p>
+<pre class="wrap-pre"><code>// vercel.json
+{ "regions": ["icn1"] }</code></pre>
+
+      <h3>3. 복제본과 샤드는 한 단계가 아니다</h3>
+      <p>영상은 둘을 7단계로 묶었지만 난이도가 전혀 다르다. 복제본은 읽기를 옮기면 되고, 샤드는 코드 곳곳을 고쳐야 한다. OpenAI는 쓰기를 받는 PostgreSQL 한 대와 복제본 약 50대로 ChatGPT 사용자 8억 명을 받친다. 쓰기가 많은 일만 골라 다른 DB로 옮겼다. 자세한 내용은 <a href="openai-postgres-single-primary.html">ChatGPT의 PostgreSQL 글</a>에 있다.</p>
+
+      <h2>샤드를 이름순으로 나누면 안 되는 이유</h2>
+      <p>영상은 A~M과 N~Z로 나누는 예를 든다. 이해하기는 쉽지만 실제로 이렇게 나누면 한쪽에 몰린다. 2015년 인구조사의 성씨를 DB 4대에 나눠 봤다. 가나다순은 첫 자음을 ㄱ~ㄹ, ㅁ~ㅅ, ㅇ~ㅊ, ㅋ~ㅎ으로 묶었다. 비율은 반올림했다.</p>
+      <table>
+        <thead><tr><th>나누는 방법</th><th>1번</th><th>2번</th><th>3번</th><th>4번</th></tr></thead>
+        <tbody>
+          <tr><td>성씨 가나다순</td><td>31%</td><td>20%</td><td><strong>44%</strong></td><td>6%</td></tr>
+          <tr><td>회원 번호를 해시로 섞기</td><td>25%</td><td>25%</td><td>25%</td><td>25%</td></tr>
+        </tbody>
+      </table>
+      <p>섞는 방법에도 함정이 있다. 번호를 DB 수로 나눈 나머지로 자리를 정하면, 2대에서 3대로 늘릴 때 <strong>데이터의 67%가 이사</strong>해야 한다. 처음부터 1,024칸처럼 잘게 나눠 두고 칸을 DB에 배정하면, 한 대를 더할 때 필요한 만큼인 33%만 옮긴다.</p>
+
+      <h2>새 문제를 푸는 글</h2>
+      <ul>
+        <li>서버가 여러 대일 때 로그인: <a href="session-vs-jwt.html">세션과 JWT 중 무엇을 쓸까</a></li>
+        <li>캐시가 한꺼번에 비었을 때: <a href="cache-stampede.html">캐시가 만료되면 DB가 느려지는 이유</a></li>
+        <li>큐가 결제를 두 번 할 때: <a href="deploy-500-rollback.html">배포 직후 500 에러</a>의 4번</li>
+      </ul>
+
+      <h2>면접에서 30초로 답한다면</h2>
+      <blockquote>서버 한 대로 시작하고, 먼저 어디가 막히는지 재겠습니다. DB가 느리면 색인과 쿼리를 고치고, 같은 조회가 반복되면 캐시를 붙입니다. 앱 서버가 막히면 로그인과 파일을 밖으로 빼고 여러 대로 늘립니다. 오래 걸리는 일은 큐로 보내고 두 번 실행돼도 괜찮게 만듭니다. 읽기가 넘치면 복제본을 두고, 쓰기가 한 대의 한계에 닿을 때만 샤드로 나눕니다. 붙일 때마다 새로 생기는 문제도 같이 말씀드리겠습니다.</blockquote>
+
+      <h2>Claude Code에 점검시키기</h2>
+<pre class="wrap-pre"><code>이 프로젝트가 아래 7단계 가운데 어디까지 와 있는지 표로 보고해 줘. 코드와 설정은 고치지 마.
+
+단계: 서버 한 대, DB 분리, 로드밸런서(또는 서버리스), 캐시, 큐, CDN, 복제본과 샤드
+
+1. 단계마다 쓰는 서비스와 근거 파일을 적어.
+2. 서버 코드가 실행되는 지역과 DB 지역이 같은지 확인해. 다르면 요청 하나가 DB를 차례로 몇 번 조회하는지 세어 줘.
+3. 서버가 여러 대가 되면 깨질 것을 찾아. 서버 메모리에 둔 로그인 정보, 서버 디스크에 저장한 파일, 앱 안에서 도는 예약 작업.
+4. DB 최대 연결 수와 앱이 잡을 수 있는 연결 수를 비교해.
+5. 다음 단계가 지금 필요한지 판단해. 근거가 되는 숫자가 없으면 "아직 모름"이라고 적고, 무엇을 재야 하는지 알려 줘.
+
+새 부품을 붙이기 전에 지금 단계에서 고칠 것부터 적어.</code></pre>
+      <h2>원문</h2>
+      <ul>
+        <li>Vercel: <a href="https://vercel.com/docs/functions/configuring-functions/region">함수가 실행되는 지역 정하기</a>(기본값 iad1)</li>
+        <li>PostgreSQL: <a href="https://www.postgresql.org/docs/current/runtime-config-connection.html">max_connections</a> · Supabase: <a href="https://supabase.com/docs/guides/database/replication/read-replicas">Read replicas</a>(복제 지연)</li>
+        <li>OpenAI: <a href="https://openai.com/index/scaling-postgresql/">Scaling PostgreSQL to power 800 million ChatGPT users</a></li>
+        <li>성씨 인구: <a href="https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%AD%EC%9D%98_%EC%84%B1%EC%94%A8">위키백과 한국의 성씨</a>(2015년 인구주택총조사)</li>
+      </ul>
+    </div>
+  </article>
+  <nav class="article-foot" aria-label="글 이동">
+    <a class="btn-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+    <a class="btn-back" href="session-vs-jwt.html">다음 글: 로그인 유지, 세션과 JWT 중 무엇을 쓸까</a>
+  </nav>
+  <footer class="foot">
+    <div class="wrap"><p><a href="../index.html">coding-skill 메뉴판</a>의 뒷방.</p></div>
+  </footer>
+</main>
+</body>
+</html>
