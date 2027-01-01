@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12달러 서버로 동시 접속 6만 4천 명, 무엇을 배울까 · 블로그</title>
+<meta name="description" content="12달러 서버 한 대로 동시 접속 64,000명을 버틴 Rust 대회 기록. 1등이 한 일, 숨은 한도, 그리고 평범한 Node.js와 SQLite에서 직접 재 본 개선 효과.">
+<meta property="og:title" content="12달러 서버로 동시 접속 6만 4천 명, 무엇을 배울까">
+<meta property="og:description" content="초당 22건이 13,000건으로. 1등의 기술 대신 색인, 연결 재사용, 저장 방식부터 고쳐 본 결과.">
+<meta name="theme-color" content="#A92812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8321A'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 18h8' stroke='%231A1410' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="sign">
+  <div class="wrap">
+    <h1 class="display">12달러 서버로<br>6만 4천 명</h1>
+    <p class="lede">CPU 1개짜리 서버 한 대로 동시 접속 64,000명을 버틴 대회 기록을 뜯어보고, 보통 서비스에 옮길 수 있는 것만 골라 직접 재 봤다.</p>
+    <div class="tools">
+      <nav class="chips" aria-label="바로가기">
+        <a class="chip" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+        <a class="chip" href="../index.html">메뉴판으로</a>
+      </nav>
+    </div>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="main">
+  <article class="article">
+    <div class="prose">
+      <p class="lead-note">출처: 인스타그램 <a href="https://www.instagram.com/reel/Deh4spFuAdz/">Arjay McCandless(@arjay_the_dev) 릴스</a>와 <a href="https://github.com/arjaythedev/twelve-dollar-server-challenge">대회 저장소</a>(2026-12-23 기준). Node.js로 잰 숫자는 따로 더했다. · 2027-01-01</p>
+
+      <h2>한 줄 요약</h2>
+      <p>월 12달러 서버 한 대로 동시 접속 64,000명을 버틴 기록이다. 기술은 대단하지만 <strong>보통 서비스가 가져올 것은 따로 있다</strong>. 색인, 연결 재사용, 저장 방식만 고쳐도 내 실험에서는 초당 22건이 13,000건이 됐다.</p>
+
+      <h2>무슨 대회인가</h2>
+      <p>짧은 글을 올리고, 읽고, 좋아요를 누르는 작은 API를 만든다. 서버는 CPU 1개에 메모리 2GB, 데이터베이스는 SQLite다. 글 50만 개와 좋아요 약 200만 개가 들어 있다. 5분 동안 버틴 최대 인원이 점수다.</p>
+      <ul>
+        <li>요청의 95%가 0.5초 안에, 99%가 1초 안에 끝나야 한다. 오류는 1% 미만이어야 한다.</li>
+        <li>응답을 캐시하면 안 된다. 매번 데이터베이스에서 읽는다.</li>
+        <li>"저장됨"이라고 답하기 전에 정말로 저장을 마쳐야 한다.</li>
+      </ul>
+      <p>영상 주인이 Rust 웹 프레임워크 Axum으로 평범하게 만든 것이 약 14,000명이었다. Rust 참가작 1등은 같은 서버에서 64,000명을 버텼다.</p>
+
+      <h2>64,000명은 초당 6,000건이다</h2>
+      <p>여기서 한 명은 쉬지 않고 요청을 보내는 프로그램이 아니다. 목록을 보고, 몇 초 읽고, 글을 하나 열고, 가끔 좋아요를 누르는 사람을 흉내 낸다. 한 명이 <strong>약 11초에 한 번</strong> 요청하므로 64,000명이 초당 5,950건이다.</p>
+      <p>출발점인 14,000명도 적지 않다. 하루 10만 명이 5분씩 쓰고, 붐비는 시간에 평균의 5배가 몰린다고 치면 동시 접속은 약 1,700명이다.</p>
+
+      <h2>1등은 무엇을 했나</h2>
+      <table>
+        <thead><tr><th>한 일</th><th>왜 빨라지나</th><th>내 서비스에도?</th></tr></thead>
+        <tbody>
+          <tr><td>Nginx와 웹 프레임워크를 빼고 HTTP 서버를 직접 작성</td><td>요청이 거치는 층이 줄어든다</td><td>아니오. 보안과 유지보수를 다 떠안는다</td></tr>
+          <tr><td>리눅스 io_uring으로 통신</td><td>요청 여러 개를 모아 한 번에 처리한다</td><td>아니오. 필요하면 지원하는 런타임을 쓴다</td></tr>
+          <tr><td>연결 하나를 64바이트로 줄이고 메모리 재사용</td><td>연결이 많아도 메모리를 덜 쓴다</td><td>아니오</td></tr>
+          <tr><td>SQLite를 직접 빌드</td><td>이 서버에 맞춰 최적화한다</td><td>아니오</td></tr>
+          <tr><td>준비한 쿼리와 연결을 계속 재사용</td><td>매번 준비하는 시간이 사라진다</td><td><strong>예</strong></td></tr>
+          <tr><td>여러 쓰기를 한 번에 저장</td><td>디스크를 기다리는 횟수가 줄어든다</td><td><strong>쓰기가 많으면 예</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h2>마지막에 막은 것은 프로그램이 아니었다</h2>
+      <p>64,000명일 때도 CPU는 52%만 썼다. 65,000명으로 올리자 리눅스가 연결을 버리기 시작했다. 방화벽(UFW)이 연결을 하나하나 기록하는데, 그 표가 <strong>65,536칸</strong>이었다. 프로그램이 열 수 있는 연결 수도 거의 같은 값으로 묶여 있었다.</p>
+      <p>CPU가 남는데 접속이 끊긴다면 이런 한도부터 본다. 직접 관리하는 리눅스 서버에서는 이렇게 확인한다.</p>
+<pre class="wrap-pre"><code># 방화벽이 기록 중인 연결 수와 최대치
+sudo sysctl net.netfilter.nf_conntrack_count net.netfilter.nf_conntrack_max
+
+# 이미 넘친 적이 있는지
+sudo dmesg | grep "table full"
+
+# 프로그램이 열 수 있는 연결과 파일 수 (&lt;PID&gt;는 서버 프로세스 번호)
+grep "open files" /proc/&lt;PID&gt;/limits</code></pre>
+      <p>Vercel 같은 서버리스를 쓴다면 이 표를 볼 일은 거의 없다. 대신 <strong>데이터베이스 최대 연결 수</strong>가 같은 역할을 한다.</p>
+
+      <h2>그 뒤 기록은 32만 명까지 올랐다</h2>
+      <p>주최자는 시험 서버를 바꿨다. 크기는 같지만(CPU 1개, 메모리 2GB) 약 2배 빠르고, 방화벽이 꺼져 있어 연결 기록표도 없다. 그래서 64,000명과 아래 숫자를 바로 비교하면 안 된다. 아래는 모두 새 서버에서 잰 것이다.</p>
+      <table>
+        <thead><tr><th>만든 방법</th><th>버틴 인원</th><th>요청당 CPU</th></tr></thead>
+        <tbody>
+          <tr><td>현재 1위 (FicshScript, io_uring)</td><td>320,000</td><td>0.02ms</td></tr>
+          <tr><td>Bun</td><td>90,000</td><td>0.09ms</td></tr>
+          <tr><td>Spring Boot (Netty)</td><td>90,000</td><td>0.09ms</td></tr>
+          <tr><td>Rust Axum</td><td>76,000</td><td>0.11ms</td></tr>
+          <tr><td>Node.js Fastify</td><td>57,000</td><td>0.13ms</td></tr>
+          <tr><td>Python FastAPI</td><td>48,000</td><td>0.18ms</td></tr>
+          <tr><td>Ruby on Rails</td><td>9,000</td><td>1.04ms</td></tr>
+          <tr><td>PHP Laravel</td><td>2,500</td><td>3.25ms</td></tr>
+        </tbody>
+      </table>
+      <p>언어 순위표로 읽으면 안 된다. 한 사람이 만든 결과 하나씩이고, 공들인 정도가 다르다. Laravel은 일부러 거의 손대지 않은 비교용이다. 같은 FastAPI라도 Nginx 뒤에 평범하게 둔 것은 15,000명, FastAPI의 중간 단계를 걷어낸 것은 48,000명이었다.</p>
+      <p>상위권은 대부분 SQL도 실행하지 않는다. SQLite 내부 함수를 직접 불러 데이터를 꺼낸다. 기록을 위한 기술이지 따라 할 방법은 아니다.</p>
+
+      <h2>평범한 Node.js로 해 보니</h2>
+      <p>대회의 데이터를 그대로 쓰고, 프레임워크 없이 Node.js 기본 기능만으로 같은 API를 만들었다. 로그인 확인은 뺐다. 흔한 첫 버전에서 시작해 하나씩 고쳤다.</p>
+      <table>
+        <thead><tr><th>고친 것 (위에서부터 쌓음)</th><th>초당 처리</th><th>느린 5%의 응답</th></tr></thead>
+        <tbody>
+          <tr><td>첫 버전</td><td>22건</td><td>9.6초</td></tr>
+          <tr><td>+ 최신순 정렬에 색인 추가</td><td>640건</td><td>0.16초</td></tr>
+          <tr><td>+ WAL 저장 방식과 연결 재사용</td><td><strong>13,400건</strong></td><td>0.006초</td></tr>
+          <tr><td>+ 글마다 따로 하던 조회를 하나로</td><td>24,200건</td><td>0.003초</td></tr>
+          <tr><td>+ 2ms 동안 들어온 쓰기를 묶어 저장</td><td>26,000건</td><td>0.004초</td></tr>
+        </tbody>
+      </table>
+      <p>첫 버전은 색인이 없고, 요청마다 데이터베이스를 새로 열고, 글 20개의 작성자와 좋아요 수를 하나씩 따로 조회한다. AI에게 빨리 만들어 달라고 하면 나오기 쉬운 모양이다.</p>
+
+      <h3>둘 중 하나만 고치면 소용없었다</h3>
+      <p>WAL은 바뀐 내용을 별도 파일에 먼저 적어 두는 SQLite의 저장 방식이다. WAL만 켰을 때는 초당 460건으로 나아지지 않았다. 연결 재사용과 조회 합치기만 했을 때는 830건이었다. WAL과 연결 재사용을 <strong>같이 했을 때</strong> 비로소 만 건을 넘었다.</p>
+      <p>SQLite는 마지막 연결이 닫힐 때 밀린 내용을 본 파일로 옮기고 WAL 파일을 지운다. 요청마다 열고 닫으면 이 정리를 매번 하게 된다.</p>
+
+      <h3>쓰기만 따로 재면</h3>
+      <table>
+        <thead><tr><th>저장 방식</th><th>초당 쓰기</th></tr></thead>
+        <tbody>
+          <tr><td>SQLite 기본값</td><td>73건</td></tr>
+          <tr><td>WAL, 매번 디스크까지 확인(FULL)</td><td>190건</td></tr>
+          <tr><td>WAL, FULL, 50건씩 묶기</td><td>9,600건</td></tr>
+          <tr><td>WAL, 디스크 확인을 미룸(NORMAL)</td><td>11,600건</td></tr>
+          <tr><td>WAL, NORMAL, 50건씩 묶기</td><td>112,000건</td></tr>
+        </tbody>
+      </table>
+      <p>NORMAL은 빠른 대신 <strong>정전이나 강제 재부팅 때 마지막 몇 건이 사라질 수 있다</strong>. 데이터베이스가 깨지지는 않는다. 좋아요라면 괜찮고, 주문이나 결제 기록은 FULL로 둔다. 쓰기가 몰리면 FULL에서 묶는다.</p>
+
+      <h3>이 숫자의 한계</h3>
+      <p>M1 Max 맥에서 동시 연결 64개로 2.5~4초씩 재고, 단계마다 3번 이상 잰 가운데 값이다. 다른 작업도 돌고 있어서 마지막 단계는 16,000~28,000건으로 들쭉날쭉했다. 대회 서버보다 훨씬 빠른 컴퓨터라 동시 접속 인원으로 바꿔 읽으면 안 된다. 디스크에 확실히 쓰게 설정해서 저장 방식의 차이가 크게 나왔다. 서버 디스크에 따라 이 차이는 달라진다.</p>
+
+      <h2>내 서비스에 옮기면</h2>
+      <ol>
+        <li><strong>색인부터 본다.</strong> 목록을 정렬하거나 거르는 열에 색인이 있는지 확인한다. 어떤 데이터베이스든 같다.</li>
+        <li><strong>연결을 재사용한다.</strong> SQLite는 서버가 켜질 때 한 번만 연다. PostgreSQL이나 Supabase라면 연결 풀을 쓴다.</li>
+        <li><strong>목록 안에서 하나씩 조회하지 않는다.</strong> SQLite는 이런 조회에 강한 편인데도 1.8배 차이가 났다. 조회마다 네트워크를 다녀오는 PostgreSQL이나 MySQL에서는 더 느려지기 쉽다.</li>
+        <li><strong>SQLite라면 WAL을 켠다.</strong> 네트워크 드라이브에서는 쓸 수 없다. PostgreSQL은 원래 이런 방식이라 할 일이 없다.</li>
+        <li>여기까지 하고도 느리면 그때 재서 가장 느린 곳을 고친다. 언어를 바꾸는 것은 맨 마지막이다.</li>
+      </ol>
+      <p>SQLite와 Node.js라면 1~4번이 이 정도 코드다.</p>
+<pre class="wrap-pre"><code>import { DatabaseSync } from 'node:sqlite';
+
+// 서버가 켜질 때 한 번만 연다
+const db = new DatabaseSync('app.db');
+db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;');
+db.exec('CREATE INDEX IF NOT EXISTS posts_newest ON posts (created_at DESC, id DESC)');
+
+// 글 20개와 작성자, 좋아요 수를 한 번에
+const feed = db.prepare(`
+  SELECT p.id, p.body, u.username,
+         (SELECT count(*) FROM likes l WHERE l.post_id = p.id) AS likes
+  FROM posts p JOIN users u ON u.id = p.user_id
+  ORDER BY p.created_at DESC, p.id DESC LIMIT 20`);
+
+const getFeed = () =&gt; feed.all();   // 요청마다 이것만 실행</code></pre>
+      <h2>Claude Code에 점검시키기</h2>
+<pre class="wrap-pre"><code>이 프로젝트에서 사용자가 늘면 먼저 느려질 곳을 찾아 줘. 코드와 데이터베이스는 고치지 말고 표로 보고해.
+
+1. 목록을 정렬하거나 거르는 쿼리를 모두 찾아, 맞는 색인이 있는지 봐. 가능하면 EXPLAIN으로 확인해.
+2. 요청마다 데이터베이스 연결을 새로 여는 곳이 있는지 봐. 서버리스라면 연결 풀을 쓰는지 봐.
+3. 반복문 안에서 하나씩 조회하거나 저장하는 곳을 찾아.
+4. SQLite라면 journal_mode와 synchronous 값을 확인하고, 잃으면 안 되는 데이터가 있는지 적어.
+5. 연결 수 한도를 적어. 데이터베이스 최대 연결 수, 서버가 열 수 있는 파일 수.
+
+효과가 클 것 같은 순서로 정렬하고, 파일과 줄 번호를 적어. 재 보지 않은 것은 "추정"이라고 적어.</code></pre>
+      <h2>원문</h2>
+      <ul>
+        <li><a href="https://github.com/arjaythedev/twelve-dollar-server-challenge">대회 저장소</a>: <a href="https://github.com/arjaythedev/twelve-dollar-server-challenge/blob/main/LEADERBOARD.md">현재 순위표</a>, <a href="https://github.com/arjaythedev/twelve-dollar-server-challenge/blob/main/benchmarks/batch-1.md">64,000명이 나온 첫 측정</a>, <a href="https://github.com/arjaythedev/twelve-dollar-server-challenge/pull/19">영상에 나온 1등 코드</a></li>
+        <li>SQLite: <a href="https://www.sqlite.org/wal.html">Write-Ahead Logging</a>(WAL의 장단점, 마지막 연결이 닫힐 때), <a href="https://www.sqlite.org/np1queryprob.html">Many Small Queries Are Efficient In SQLite</a></li>
+        <li>리눅스: <a href="https://docs.kernel.org/networking/nf_conntrack-sysctl.html">연결 기록표 설정</a></li>
+      </ul>
+    </div>
+  </article>
+  <nav class="article-foot" aria-label="글 이동">
+    <a class="btn-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>글 목록</a>
+    <a class="btn-back" href="company-ai-8-layers.html">다음 글: 사내 AI가 커지는 8단계, 작게 만들어 보니</a>
+  </nav>
+  <footer class="foot">
+    <div class="wrap"><p><a href="../index.html">coding-skill 메뉴판</a>의 뒷방.</p></div>
+  </footer>
+</main>
+</body>
+</html>
